@@ -9,10 +9,18 @@ AW		= 16
 
 APP		= p2mos
 
-all: p2mos.asc p2mos.cdb
+OBJECTS		= sim.p2o
+
+all: lib $(APP).asc $(APP).cdb
 
 $(APP).p2h: $(APP).asm $(LIB)/plib.p2l
-	php $(TOOLS)/p2as.php -l -o $@ $^
+	php $(TOOLS)/p2as.php -l -o $@ lib.p2l $^
+
+
+lib: lib.p2l
+
+lib.p2l: $(OBJECTS)
+	php $(TOOLS)/p2as.php -c -l -dd -o $@ $^
 
 
 emu: all
