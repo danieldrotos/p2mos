@@ -1,0 +1,2097 @@
+//U P2
+
+//; SEGMENTS
+//T Sd531c03e265b _lib_segment_itobcd noload=0 abs=0
+//T See247b6aabae _lib_segment_div noload=0 abs=0
+//T S4409b24e6933 _lib_segment_rand noload=0 abs=0
+//T S63a629e8fbd2 _lib_segment_rand_max noload=0 abs=0
+//T S31101a23a5c9 _lib_segment_dtoi noload=0 abs=0
+//T S217d4dafe3b7 _lib_segment_htoi noload=0 abs=0
+//T S583de92f36d7 _lib_segment_str_chr noload=0 abs=0
+//T S286f6ff43840 _lib_segment_str_eq noload=0 abs=0
+//T S25c0c154d888 _lib_segment_str_ieq noload=0 abs=0
+//T S34d939a057aa _lib_segment_str_len noload=0 abs=0
+//T S567327a934fa _lib_segment_str_size noload=0 abs=0
+//T Seadf58f14681 _lib_segment_str_getchar noload=0 abs=0
+//T Sa4931ac4bd2b _lib_segment_str_setchar noload=0 abs=0
+//T S49fec6c69836 _lib_segment_str_packed noload=0 abs=0
+//T Sef28270f9ca2 _lib_segment_str_unpack noload=0 abs=0
+//T S076743026b6e _lib_segment_str_pack noload=0 abs=0
+//T S04329ddac45c _lib_segment_regs_of_clock noload=0 abs=0
+//T Sa411eceff553 _lib_segment_regs_of_gpio noload=0 abs=0
+//T S46fdc4b5360f _lib_segment_regs_of_timer noload=0 abs=0
+//T S4f218f59d393 _lib_segment_regs_of_uart noload=0 abs=0
+//T Sae1ca10791e7 _lib_segment_brd_ctrl noload=0 abs=0
+//T Sd16739ba0c69 _lib_segment_regs_of_simif noload=0 abs=0
+//T S00a9d8cfb1a8 _lib_segment_character_fn noload=0 abs=0
+//T S2a0e56958c63 _lib_segment_isdigit noload=0 abs=0
+//T S371228d536b6 _lib_segment_islower noload=0 abs=0
+//T Se6ff2fa7768d _lib_segment_isupper noload=0 abs=0
+//T S37f1ded32809 _lib_segment_isalpha noload=0 abs=0
+//T S77aa0566c50d _lib_segment_isalnum noload=0 abs=0
+//T S7bc411585637 _lib_segment_isblank noload=0 abs=0
+//T Sf0d0e15e1cf7 _lib_segment_isprint noload=0 abs=0
+//T S03a84ea8dbc5 _lib_segment_ispunct noload=0 abs=0
+//T Sdaa76e5e9fc9 _lib_segment_isspace noload=0 abs=0
+//T Se27ff431acc1 _lib_segment_isxdigit noload=0 abs=0
+//T S3281923dca1f _lib_segment_tolower noload=0 abs=0
+//T Sfba786449cf6 _lib_segment_toupper noload=0 abs=0
+//T S43d46a2b42dd _lib_segment_putchar noload=0 abs=0
+//T S1e38a68b7d77 _lib_segment_prints noload=0 abs=0
+//T S183ded2d9b52 _lib_segment_printsnl noload=0 abs=0
+//T S7e08dceada72 _lib_segment_printh noload=0 abs=0
+//T S18a1da0a4103 _lib_segment_printd noload=0 abs=0
+//T S69e0fd4e967f _lib_segment_eprints noload=0 abs=0
+//T Se19daa475522 _lib_segment_printf noload=0 abs=0
+//T S734df2b547a6 _lib_segment_eprintf noload=0 abs=0
+//T S84e209a67f03 _lib_segment_input_avail noload=0 abs=0
+//T S4c2262720806 _lib_segment_getchar noload=0 abs=0
+//T S63292e86ca03 _lib_segment_read noload=0 abs=0
+//T S700d5af66ffb _lib_segment_line_editor noload=0 abs=0
+//T S0405114f3c84 _lib_segment_pmon noload=0 abs=0
+//T S0d02d69215b4 _lib_segment_nr_to_mask noload=0 abs=0
+//T S95fb12c070e3 _lib_segment_led noload=0 abs=0
+//T S6ea560b7b8c3 _lib_segment_edge noload=0 abs=0
+//T Sd5aab4c11aa2 _lib_segment_btn noload=0 abs=0
+//T S7dfbcf80b648 _lib_segment_sw noload=0 abs=0
+//T S728eea114b27 _lib_segment_display noload=0 abs=0
+//T Sc3bc5075ac86 _lib_segment_tu_input noload=0 abs=0
+//T S78ba9ad254b9 _lib_segment_tu_cursor noload=0 abs=0
+//T Sca2dbea597d2 _lib_segment_tu_clear noload=0 abs=0
+//T Sf3611ae3f14a _lib_segment_tu_moving noload=0 abs=0
+//T Sfc0f01d3dd45 _lib_segment_tu_color noload=0 abs=0
+
+//; SYMBOLS
+//L itobcd itobcd 00000000 Sd531c03e265b _
+//L div div 00000006 See247b6aabae _
+//L See247b6aabaediv_dok div_dok 0000000d s See247b6aabae
+//L See247b6aabaediv_dummy div_dummy 0000000d s See247b6aabae
+//L See247b6aabaediv_cyc div_cyc 00000011 s See247b6aabae
+//L See247b6aabaediv_cyc_next div_cyc_next 0000001c s See247b6aabae
+//L See247b6aabaediv_ret div_ret 0000001e s See247b6aabae
+//L S4409b24e6933seed seed 00000020 s S4409b24e6933
+//L srand srand 00000021 S4409b24e6933 _
+//L rand rand 00000023 S4409b24e6933 _
+//L S4409b24e6933c1 c1 00000029 s S4409b24e6933
+//L S4409b24e6933c2 c2 0000002f s S4409b24e6933
+//L S4409b24e6933c3 c3 00000035 s S4409b24e6933
+//L rand_max rand_max 0000003e S63a629e8fbd2 _
+//L dtoi dtoi 0000004f S31101a23a5c9 _
+//L S31101a23a5c9dtoi_cyc dtoi_cyc 0000005a s S31101a23a5c9
+//L S31101a23a5c9dtoi_byte dtoi_byte 0000005e s S31101a23a5c9
+//L S31101a23a5c9dtoi_true dtoi_true 0000006a s S31101a23a5c9
+//L S31101a23a5c9dtoi_false dtoi_false 0000006c s S31101a23a5c9
+//L S31101a23a5c9dtoi_ret dtoi_ret 0000006d s S31101a23a5c9
+//L htoi htoi 00000073 S217d4dafe3b7 _
+//L str_chr str_chr 0000007d S583de92f36d7 _
+//L str_eq str_eq 0000008d S286f6ff43840 _
+//L str_ieq str_ieq 00000093 S25c0c154d888 _
+//L str_len str_len 00000099 S34d939a057aa _
+//L str_size str_size 0000009a S567327a934fa _
+//L S567327a934fap2_next p2_next 000000a3 s S567327a934fa
+//L S567327a934fap2_cyc p2_cyc 000000a7 s S567327a934fa
+//L S567327a934fap2_end p2_end 000000ad s S567327a934fa
+//L str_getchar str_getchar 000000b2 Seadf58f14681 _
+//L Seadf58f14681gchar_cyc gchar_cyc 000000bb s Seadf58f14681
+//L Seadf58f14681gchar_byte gchar_byte 000000bf s Seadf58f14681
+//L Seadf58f14681gchar_nonz gchar_nonz 000000c2 s Seadf58f14681
+//L Seadf58f14681gchar_ret_act gchar_ret_act 000000c8 s Seadf58f14681
+//L Seadf58f14681gchar_ret_eos gchar_ret_eos 000000ca s Seadf58f14681
+//L Seadf58f14681gchar_ret gchar_ret 000000cb s Seadf58f14681
+//L str_setchar str_setchar 000000d0 Sa4931ac4bd2b _
+//L Sa4931ac4bd2bschar_cyc schar_cyc 000000d8 s Sa4931ac4bd2b
+//L Sa4931ac4bd2bschar_byte schar_byte 000000dc s Sa4931ac4bd2b
+//L Sa4931ac4bd2bschar_nonz schar_nonz 000000e0 s Sa4931ac4bd2b
+//L Sa4931ac4bd2bschar_set schar_set 000000e7 s Sa4931ac4bd2b
+//L Sa4931ac4bd2bschar_ret schar_ret 000000e9 s Sa4931ac4bd2b
+//L str_packed str_packed 000000ee S49fec6c69836 _
+//L S49fec6c69836sp_cyc sp_cyc 000000f4 s S49fec6c69836
+//L S49fec6c69836sp_true sp_true 000000f9 s S49fec6c69836
+//L S49fec6c69836sp_false sp_false 000000fb s S49fec6c69836
+//L S49fec6c69836sp_ret sp_ret 000000fc s S49fec6c69836
+//L str_unpack str_unpack 000000ff Sef28270f9ca2 _
+//L str_pack str_pack 00000100 S076743026b6e _
+//= CLOCK.CLOCK CLOCK.CLOCK 0000ff50 S04329ddac45c _
+//= CLOCK.CLK CLOCK.CLK 0000ff50 S04329ddac45c _
+//= CLOCK.PRE CLOCK.PRE 0000ff51 S04329ddac45c _
+//= CLOCK.BCNT2 CLOCK.BCNT2 0000ff52 S04329ddac45c _
+//= CLOCK.BCNT3 CLOCK.BCNT3 0000ff53 S04329ddac45c _
+//= CLOCK.BCNT4 CLOCK.BCNT4 0000ff54 S04329ddac45c _
+//= CLOCK.BCNT5 CLOCK.BCNT5 0000ff55 S04329ddac45c _
+//= CLOCK.BCNT6 CLOCK.BCNT6 0000ff56 S04329ddac45c _
+//= CLOCK.BCNT7 CLOCK.BCNT7 0000ff57 S04329ddac45c _
+//= CLOCK.BCNT8 CLOCK.BCNT8 0000ff58 S04329ddac45c _
+//= CLOCK.BCNT9 CLOCK.BCNT9 0000ff59 S04329ddac45c _
+//= CLOCK.BCNT10 CLOCK.BCNT10 0000ff5a S04329ddac45c _
+//= CLOCK.BCNT11 CLOCK.BCNT11 0000ff5b S04329ddac45c _
+//= CLOCK.BCNT12 CLOCK.BCNT12 0000ff5c S04329ddac45c _
+//= CLOCK.BCNT13 CLOCK.BCNT13 0000ff5d S04329ddac45c _
+//= CLOCK.BCNT14 CLOCK.BCNT14 0000ff5e S04329ddac45c _
+//= CLOCK.BCNT15 CLOCK.BCNT15 0000ff5f S04329ddac45c _
+//= GPIO.PORTA GPIO.PORTA 0000ff00 Sa411eceff553 _
+//= GPIO.PORTB GPIO.PORTB 0000ff01 Sa411eceff553 _
+//= GPIO.PORTC GPIO.PORTC 0000ff02 Sa411eceff553 _
+//= GPIO.PORTD GPIO.PORTD 0000ff03 Sa411eceff553 _
+//= GPIOA.ODR GPIOA.ODR 0000ff00 Sa411eceff553 _
+//= GPIOB.ODR GPIOB.ODR 0000ff01 Sa411eceff553 _
+//= GPIOC.ODR GPIOC.ODR 0000ff02 Sa411eceff553 _
+//= GPIOD.ODR GPIOD.ODR 0000ff03 Sa411eceff553 _
+//= GPIO.7SEG GPIO.7SEG 0000ff00 Sa411eceff553 _
+//= GPIO.LED GPIO.LED 0000ff01 Sa411eceff553 _
+//= GPIO.PORTI GPIO.PORTI 0000ff20 Sa411eceff553 _
+//= GPIO.PORTJ GPIO.PORTJ 0000ff10 Sa411eceff553 _
+//= GPIOI.IDR GPIOI.IDR 0000ff20 Sa411eceff553 _
+//= GPIOJ.IDR GPIOJ.IDR 0000ff10 Sa411eceff553 _
+//= GPIO.BTN GPIO.BTN 0000ff20 Sa411eceff553 _
+//= GPIO.SW GPIO.SW 0000ff10 Sa411eceff553 _
+//= TIMER.CTRL TIMER.CTRL 0000ff30 S46fdc4b5360f _
+//= TIMER.AR TIMER.AR 0000ff31 S46fdc4b5360f _
+//= TIMER.CNTR TIMER.CNTR 0000ff32 S46fdc4b5360f _
+//= TIMER.STAT TIMER.STAT 0000ff33 S46fdc4b5360f _
+//= UART.DR UART.DR 0000ff40 S4f218f59d393 _
+//= UART.CTRL UART.CTRL 0000ff41 S4f218f59d393 _
+//= UART.RSTAT UART.RSTAT 0000ff42 S4f218f59d393 _
+//= UART.TSTAT UART.TSTAT 0000ff43 S4f218f59d393 _
+//= UART.CPB UART.CPB 0000ff44 S4f218f59d393 _
+//= UART.SREG0 UART.SREG0 0000ff4c S4f218f59d393 _
+//= UART.SREG1 UART.SREG1 0000ff4d S4f218f59d393 _
+//= UART.SREG2 UART.SREG2 0000ff4e S4f218f59d393 _
+//= UART.SREG3 UART.SREG3 0000ff4f S4f218f59d393 _
+//= BRD_CTRL.OUT BRD_CTRL.OUT 0000fff0 Sae1ca10791e7 _
+//= SIMIF.CMD_PAR SIMIF.CMD_PAR 0000ffff Sd16739ba0c69 _
+//L _char_is_true _char_is_true 00000101 S00a9d8cfb1a8 _
+//L _char_is_false _char_is_false 00000103 S00a9d8cfb1a8 _
+//L isdigit isdigit 00000105 S2a0e56958c63 _
+//L islower islower 0000010a S371228d536b6 _
+//L isupper isupper 0000010f Se6ff2fa7768d _
+//L isalpha isalpha 00000114 S37f1ded32809 _
+//L isalnum isalnum 00000119 S77aa0566c50d _
+//L isblank isblank 0000011e S7bc411585637 _
+//L isprint isprint 00000123 Sf0d0e15e1cf7 _
+//L ispunct ispunct 00000128 S03a84ea8dbc5 _
+//L S03a84ea8dbc5isp_false isp_false 00000131 s S03a84ea8dbc5
+//L isspace isspace 00000133 Sdaa76e5e9fc9 _
+//L isxdigit isxdigit 0000013a Se27ff431acc1 _
+//L Se27ff431acc1xdigits xdigits 00000147 s Se27ff431acc1
+//L tolower tolower 0000014e S3281923dca1f _
+//L toupper toupper 00000154 Sfba786449cf6 _
+//L putchar putchar 0000015e S43d46a2b42dd _
+//L prints prints 0000015f S1e38a68b7d77 _
+//L printsnl printsnl 00000160 S183ded2d9b52 _
+//L printh printh 00000161 S7e08dceada72 _
+//L printd printd 00000162 S18a1da0a4103 _
+//L eprints eprints 00000163 S69e0fd4e967f _
+//L printf printf 00000164 Se19daa475522 _
+//L eprintf eprintf 00000169 S734df2b547a6 _
+//L input_avail input_avail 0000016a S84e209a67f03 _
+//L getchar getchar 0000016b S4c2262720806 _
+//L S4c2262720806gc_wait gc_wait 0000016c s S4c2262720806
+//L read read 00000170 S63292e86ca03 _
+//L le_init le_init 00000172 S700d5af66ffb _
+//L le_setbuf le_setbuf 00000172 S700d5af66ffb _
+//L le_start le_start 00000179 S700d5af66ffb _
+//L le_read le_read 00000186 S700d5af66ffb _
+//L tu_fgets tu_fgets 00000186 S700d5af66ffb _
+//L S700d5af66ffbler_got_char ler_got_char 0000018e s S700d5af66ffb
+//L S700d5af66ffbler_bs ler_bs 00000199 s S700d5af66ffb
+//L S700d5af66ffbler_del ler_del 00000199 s S700d5af66ffb
+//L S700d5af66ffbler_nobs ler_nobs 000001ae s S700d5af66ffb
+//L S700d5af66ffbler_noroom ler_noroom 000001c2 s S700d5af66ffb
+//L S700d5af66ffbler_false ler_false 000001c3 s S700d5af66ffb
+//L S700d5af66ffbler_true ler_true 000001c5 s S700d5af66ffb
+//L S700d5af66ffbler_ret ler_ret 000001c7 s S700d5af66ffb
+//L S700d5af66ffble_buf_len le_buf_len 000001cd s S700d5af66ffb
+//L S700d5af66ffble_buf_addr le_buf_addr 000001ce s S700d5af66ffb
+//L S700d5af66ffble_cursor_pos le_cursor_pos 000001cf s S700d5af66ffb
+//L S700d5af66ffble_ptr le_ptr 000001d0 s S700d5af66ffb
+//= _pm_callin _pm_callin 0000f000 S0405114f3c84 _
+//= _pm_enter_by_uart _pm_enter_by_uart 0000f001 S0405114f3c84 _
+//= _pm_getchar _pm_getchar 0000f002 S0405114f3c84 _
+//= _pm_version _pm_version 0000f003 S0405114f3c84 _
+//= _pm_itobcd _pm_itobcd 0000f004 S0405114f3c84 _
+//= _pm_cold_start _pm_cold_start 0000f005 S0405114f3c84 _
+//= _pm_strchr _pm_strchr 0000f006 S0405114f3c84 _
+//= _pm_streq _pm_streq 0000f007 S0405114f3c84 _
+//= _pm_check_uart _pm_check_uart 0000f008 S0405114f3c84 _
+//= _pm_input_avail _pm_input_avail 0000f008 S0405114f3c84 _
+//= _pm_hexchar2value _pm_hexchar2value 0000f009 S0405114f3c84 _
+//= _pm_value2hexchar _pm_value2hexchar 0000f00a S0405114f3c84 _
+//= _pm_htoi _pm_htoi 0000f00b S0405114f3c84 _
+//= _pm_strieq _pm_strieq 0000f00c S0405114f3c84 _
+//= _pm_read _pm_read 0000f00d S0405114f3c84 _
+//= _pm_putchar _pm_putchar 0000f00e S0405114f3c84 _
+//= _pm_prints _pm_prints 0000f00f S0405114f3c84 _
+//= _pm_printsnl _pm_printsnl 0000f010 S0405114f3c84 _
+//= _pm_print_vhex _pm_print_vhex 0000f011 S0405114f3c84 _
+//= _pm_pes _pm_pes 0000f012 S0405114f3c84 _
+//= _pm_printd _pm_printd 0000f013 S0405114f3c84 _
+//= _pm_printf _pm_printf 0000f014 S0405114f3c84 _
+//= _pm_pesf _pm_pesf 0000f015 S0405114f3c84 _
+//= _pm_ascii2seg _pm_ascii2seg 0000f016 S0405114f3c84 _
+//= _pm_strunpack _pm_strunpack 0000f017 S0405114f3c84 _
+//= _pm_strpack _pm_strpack 0000f018 S0405114f3c84 _
+//= _pm_strlen _pm_strlen 0000f019 S0405114f3c84 _
+//L monitor monitor 000001d1 S0405114f3c84 _
+//L monitor_by_uart monitor_by_uart 000001d2 S0405114f3c84 _
+//L monitor_by_button monitor_by_button 000001d3 S0405114f3c84 _
+//L monitor_version monitor_version 000001d9 S0405114f3c84 _
+//L exit exit 000001df S0405114f3c84 _
+//L _nr_to_mask _nr_to_mask 000001e0 S0d02d69215b4 _
+//L S0d02d69215b4nr_to_mask_cyc nr_to_mask_cyc 000001e3 s S0d02d69215b4
+//L S0d02d69215b4nr_to_mask_ret nr_to_mask_ret 000001e8 s S0d02d69215b4
+//L led_on led_on 000001eb S95fb12c070e3 _
+//L led_off led_off 000001f3 S95fb12c070e3 _
+//L led_toggle led_toggle 000001fc S95fb12c070e3 _
+//L led_set led_set 00000204 S95fb12c070e3 _
+//L led_get led_get 00000212 S95fb12c070e3 _
+//L S6ea560b7b8c3last_btn last_btn 0000021b s S6ea560b7b8c3
+//L S6ea560b7b8c3last_sw last_sw 0000021c s S6ea560b7b8c3
+//L S6ea560b7b8c3last_btn_down last_btn_down 0000021d s S6ea560b7b8c3
+//L S6ea560b7b8c3last_sw_down last_sw_down 0000021e s S6ea560b7b8c3
+//L S6ea560b7b8c3last_btn_inited last_btn_inited 0000021f s S6ea560b7b8c3
+//L S6ea560b7b8c3last_sw_inited last_sw_inited 00000220 s S6ea560b7b8c3
+//L _lib_edge_detect _lib_edge_detect 00000221 S6ea560b7b8c3 _
+//L S6ea560b7b8c3init_btn init_btn 00000229 s S6ea560b7b8c3
+//L S6ea560b7b8c3init_sw init_sw 00000232 s S6ea560b7b8c3
+//L S6ea560b7b8c3pressed_inited pressed_inited 0000023b s S6ea560b7b8c3
+//L S6ea560b7b8c3ch_btn ch_btn 0000023e s S6ea560b7b8c3
+//L S6ea560b7b8c3ch_sw ch_sw 00000241 s S6ea560b7b8c3
+//L S6ea560b7b8c3check_push check_push 00000251 s S6ea560b7b8c3
+//L S6ea560b7b8c3check_release check_release 00000254 s S6ea560b7b8c3
+//L S6ea560b7b8c3pressed_true pressed_true 00000256 s S6ea560b7b8c3
+//L S6ea560b7b8c3pressed_false pressed_false 00000258 s S6ea560b7b8c3
+//L S6ea560b7b8c3pressed_end pressed_end 00000259 s S6ea560b7b8c3
+//L btn_restart btn_restart 0000025f S6ea560b7b8c3 _
+//L sw_restart sw_restart 00000264 S6ea560b7b8c3 _
+//L btn_posedge btn_posedge 00000269 Sd5aab4c11aa2 _
+//L btn_negedge btn_negedge 00000271 Sd5aab4c11aa2 _
+//L btn_get btn_get 00000279 Sd5aab4c11aa2 _
+//L sw_posedge sw_posedge 00000282 S7dfbcf80b648 _
+//L sw_negedge sw_negedge 0000028a S7dfbcf80b648 _
+//L sw_get sw_get 00000292 S7dfbcf80b648 _
+//L dsp_ascii2seg dsp_ascii2seg 0000029b S728eea114b27 _
+//L dsp_str2seg dsp_str2seg 0000029c S728eea114b27 _
+//L S728eea114b27s2s_cyc s2s_cyc 000002aa s S728eea114b27
+//L S728eea114b27s2s_next_char s2s_next_char 000002ae s S728eea114b27
+//L S728eea114b27s2s_not_full s2s_not_full 000002bd s S728eea114b27
+//L S728eea114b27s2s_next_word s2s_next_word 000002c0 s S728eea114b27
+//L S728eea114b27s2s_fin s2s_fin 000002c2 s S728eea114b27
+//L S728eea114b27s2s_flush_word s2s_flush_word 000002c4 s S728eea114b27
+//L S728eea114b27s2s_word_flushed s2s_word_flushed 000002c6 s S728eea114b27
+//L S728eea114b27s2s_ret s2s_ret 000002c8 s S728eea114b27
+//= TU_UP TU_UP ffffffff Sc3bc5075ac86 _
+//= TU_DOWN TU_DOWN fffffffe Sc3bc5075ac86 _
+//= TU_LEFT TU_LEFT fffffffd Sc3bc5075ac86 _
+//= TU_RIGHT TU_RIGHT fffffffc Sc3bc5075ac86 _
+//= TU_HOME TU_HOME fffffffb Sc3bc5075ac86 _
+//= TU_END TU_END fffffffa Sc3bc5075ac86 _
+//= TU_PGUP TU_PGUP fffffff9 Sc3bc5075ac86 _
+//= TU_PGDOWN TU_PGDOWN fffffff8 Sc3bc5075ac86 _
+//= TU_DEL TU_DEL fffffff7 Sc3bc5075ac86 _
+//= TU_F1 TU_F1 fffffff6 Sc3bc5075ac86 _
+//= TU_F2 TU_F2 fffffff5 Sc3bc5075ac86 _
+//= TU_F3 TU_F3 fffffff4 Sc3bc5075ac86 _
+//= TU_F4 TU_F4 fffffff3 Sc3bc5075ac86 _
+//= TU_F5 TU_F5 fffffff2 Sc3bc5075ac86 _
+//= TU_F6 TU_F6 fffffff1 Sc3bc5075ac86 _
+//= TU_F7 TU_F7 fffffff0 Sc3bc5075ac86 _
+//= TU_F8 TU_F8 ffffffef Sc3bc5075ac86 _
+//= TU_F9 TU_F9 ffffffee Sc3bc5075ac86 _
+//= TU_F10 TU_F10 ffffffed Sc3bc5075ac86 _
+//= TU_F11 TU_F11 ffffffec Sc3bc5075ac86 _
+//= TU_F12 TU_F12 ffffffeb Sc3bc5075ac86 _
+//= TU_INS TU_INS ffffffea Sc3bc5075ac86 _
+//= TU_MOUSE TU_MOUSE ffffffd8 Sc3bc5075ac86 _
+//= TU_BTN1 TU_BTN1 ffffffce Sc3bc5075ac86 _
+//= TU_BTN2 TU_BTN2 ffffffcd Sc3bc5075ac86 _
+//= TU_BTN3 TU_BTN3 ffffffcc Sc3bc5075ac86 _
+//= TU_CBTN1 TU_CBTN1 ffffffcb Sc3bc5075ac86 _
+//= TU_CBTN2 TU_CBTN2 ffffffca Sc3bc5075ac86 _
+//= TU_CBTN3 TU_CBTN3 ffffffc9 Sc3bc5075ac86 _
+//= TU_ABTN1 TU_ABTN1 ffffffc8 Sc3bc5075ac86 _
+//= TU_ABTN2 TU_ABTN2 ffffffc7 Sc3bc5075ac86 _
+//= TU_ABTN3 TU_ABTN3 ffffffc6 Sc3bc5075ac86 _
+//= TU_SUP TU_SUP ffffffc5 Sc3bc5075ac86 _
+//= TU_SDOWN TU_SDOWN ffffffc4 Sc3bc5075ac86 _
+//= TU_CSUP TU_CSUP ffffffc3 Sc3bc5075ac86 _
+//= TU_CSDOWN TU_CSDOWN ffffffc2 Sc3bc5075ac86 _
+//= COLOR_BLACK COLOR_BLACK 00000000 Sc3bc5075ac86 _
+//= COLOR_RED COLOR_RED 00000001 Sc3bc5075ac86 _
+//= COLOR_GREEN COLOR_GREEN 00000002 Sc3bc5075ac86 _
+//= COLOR_YELLOW COLOR_YELLOW 00000003 Sc3bc5075ac86 _
+//= COLOR_BLUE COLOR_BLUE 00000004 Sc3bc5075ac86 _
+//= COLOR_MAGENTA COLOR_MAGENTA 00000005 Sc3bc5075ac86 _
+//= COLOR_CYAN COLOR_CYAN 00000006 Sc3bc5075ac86 _
+//= COLOR_WHITE COLOR_WHITE 00000007 Sc3bc5075ac86 _
+//= COLOR_BBLACK COLOR_BBLACK 00000008 Sc3bc5075ac86 _
+//= COLOR_BRED COLOR_BRED 00000009 Sc3bc5075ac86 _
+//= COLOR_BGREEN COLOR_BGREEN 0000000a Sc3bc5075ac86 _
+//= COLOR_BYELLOW COLOR_BYELLOW 0000000b Sc3bc5075ac86 _
+//= COLOR_BBLUE COLOR_BBLUE 0000000c Sc3bc5075ac86 _
+//= COLOR_BMAGENTA COLOR_BMAGENTA 0000000d Sc3bc5075ac86 _
+//= COLOR_BCYAN COLOR_BCYAN 0000000e Sc3bc5075ac86 _
+//= COLOR_BWHITE COLOR_BWHITE 0000000f Sc3bc5075ac86 _
+//L tu_proc_esc tu_proc_esc 000002d0 Sc3bc5075ac86 _
+//L Sc3bc5075ac86tu_esc_buflen tu_esc_buflen 000002d1 s Sc3bc5075ac86
+//L Sc3bc5075ac86tu_esc_buffer tu_esc_buffer 000002d2 s Sc3bc5075ac86
+//L Sc3bc5075ac86tu_cin tu_cin 00000336 s Sc3bc5075ac86
+//L Sc3bc5075ac86tc_handle_esc tc_handle_esc 0000033d s Sc3bc5075ac86
+//L Sc3bc5075ac86tc_false tc_false 0000033f s Sc3bc5075ac86
+//L Sc3bc5075ac86tc_true tc_true 00000342 s Sc3bc5075ac86
+//L Sc3bc5075ac86tc_ret tc_ret 00000343 s Sc3bc5075ac86
+//L Sc3bc5075ac86ti_empty_esc_buffer ti_empty_esc_buffer 00000345 s Sc3bc5075ac86
+//L ti_process_char ti_process_char 00000348 Sc3bc5075ac86 _
+//L Sc3bc5075ac86tipc_empty tipc_empty 00000350 s Sc3bc5075ac86
+//L Sc3bc5075ac86tipc_empty_non_esc tipc_empty_non_esc 00000354 s Sc3bc5075ac86
+//L Sc3bc5075ac86tipc_not_empty tipc_not_empty 00000356 s Sc3bc5075ac86
+//L Sc3bc5075ac86tipc_not_empty_ok tipc_not_empty_ok 0000035b s Sc3bc5075ac86
+//L Sc3bc5075ac86tipc_mouse tipc_mouse 00000361 s Sc3bc5075ac86
+//L Sc3bc5075ac86tipc_nomouse tipc_nomouse 00000363 s Sc3bc5075ac86
+//L Sc3bc5075ac86tipc_check tipc_check 0000036a s Sc3bc5075ac86
+//L Sc3bc5075ac86tipc_alpha tipc_alpha 0000036f s Sc3bc5075ac86
+//L Sc3bc5075ac86tipc_non_alpha tipc_non_alpha 00000385 s Sc3bc5075ac86
+//L Sc3bc5075ac86tipc_tilde tipc_tilde 00000387 s Sc3bc5075ac86
+//L Sc3bc5075ac86tipc_true tipc_true 000003c2 s Sc3bc5075ac86
+//L Sc3bc5075ac86tipc_false tipc_false 000003c4 s Sc3bc5075ac86
+//L Sc3bc5075ac86tipc_ret tipc_ret 000003c6 s Sc3bc5075ac86
+//L Sc3bc5075ac86ti_esc_put ti_esc_put 000003ca s Sc3bc5075ac86
+//L Sc3bc5075ac86ti_esc_clean ti_esc_clean 000003d5 s Sc3bc5075ac86
+//L tu_getc tu_getc 000003db Sc3bc5075ac86 _
+//L tu_getch tu_getch 000003db Sc3bc5075ac86 _
+//L tu_raw tu_raw 000003e1 Sc3bc5075ac86 _
+//L tu_coocked tu_coocked 000003e6 Sc3bc5075ac86 _
+//L tu_is_raw tu_is_raw 000003eb Sc3bc5075ac86 _
+//L tu_save_cursor tu_save_cursor 000003f0 S78ba9ad254b9 _
+//L tu_restore_cursor tu_restore_cursor 000003f7 S78ba9ad254b9 _
+//L tu_hide tu_hide 000003fe S78ba9ad254b9 _
+//L tu_show tu_show 00000408 S78ba9ad254b9 _
+//L tu_clear_screen tu_clear_screen 00000412 Sca2dbea597d2 _
+//L tu_clear_char tu_clear_char 00000420 Sca2dbea597d2 _
+//L tu_go_left tu_go_left 0000042b Sf3611ae3f14a _
+//L tu_go_right tu_go_right 00000437 Sf3611ae3f14a _
+//L tu_go_up tu_go_up 00000443 Sf3611ae3f14a _
+//L tu_go_down tu_go_down 0000044f Sf3611ae3f14a _
+//L tu_go tu_go 0000045b Sf3611ae3f14a _
+//L Sfc0f01d3dd45_tu_bg_color _tu_bg_color 0000046c s Sfc0f01d3dd45
+//L Sfc0f01d3dd45_tu_fg_color _tu_fg_color 0000046d s Sfc0f01d3dd45
+//L tu_color tu_color 0000046e Sfc0f01d3dd45 _
+//L Sfc0f01d3dd45set_fg set_fg 00000473 s Sfc0f01d3dd45
+//L Sfc0f01d3dd45set_bg set_bg 0000047f s Sfc0f01d3dd45
+//L Sfc0f01d3dd45end end 0000048e s Sfc0f01d3dd45
+//L tu_fg tu_fg 00000491 Sfc0f01d3dd45 _
+//L tu_bg tu_bg 0000049a Sfc0f01d3dd45 _
+//L tu_wob tu_wob 000004a2 Sfc0f01d3dd45 _
+//L tu_bow tu_bow 000004ae Sfc0f01d3dd45 _
+//L tu_gob tu_gob 000004ba Sfc0f01d3dd45 _
+
+//; CODE
+//P -
+//F std.asm
+//P Sd531c03e265b _lib_segment_itobcd
+0ded0000 //C 00000    12 push	lr
+//G itobcd
+0d0d0000 //C 00001    13 push	r0
+0400f004 //C 00002    14 call	_pm_itobcd
+//R 00002 #24 _pm_itobcd 0000f004
+00400000 //C 00003    15 mov	r4,r0
+0f0d0000 //C 00004    16 pop	r0
+0ffd0000 //C 00005    17 pop	pc
+//F math.asm
+//P See247b6aabae _lib_segment_div
+0ded0000 //C 00006    15 push	lr
+//G div
+0d6d0000 //C 00007    16 push	r6
+021b0000 //C 00008    18 sz	r1
+21f2000d //C 00009    19 NZ jmp	div_dok
+//R 00009 #16 div_dok 0000000d
+00400000 //C 0000a    20 mov	r4,r0		; div by zero
+01520000 //C 0000b    21 mvzl	r5,0x0
+01f2001e //C 0000c    22 jmp	div_ret
+//R 0000c #16 div_ret 0000001e
+01420000 //C 0000d    25 mvzl	r4,0		; Q= 0
+//N div_dok See247b6aabae
+//N div_dummy See247b6aabae
+01520000 //C 0000e    26 mvzl	r5,0		; R= 0
+01618000 //C 0000f    27 mvh	r6,0x80000000	; m= 1<<31
+01600000 //C 00010    28 mvl	r6,0x80000000
+026b0000 //C 00011    30 sz	r6
+//N div_cyc See247b6aabae
+11f2001e //C 00012    31 Z jmp	div_ret
+//R 00012 #16 div_ret 0000001e
+02580000 //C 00013    32 shl	r5		; r<<= 1
+000c0600 //C 00014    33 test	r0,r6		; if (n&m)
+215d0001 //C 00015    34 NZ or	r5,1		; r|= 1
+00580100 //C 00016    35 cmp	r5,r1		; if (r>=d)
+41f2001c //C 00017    36 LO jmp	div_cyc_next
+//R 00017 #16 div_cyc_next 0000001c
+00560100 //C 00018    37 sub	r5,r1		; r-= d
+004d0600 //C 00019    38 or	r4,r6		; q|= m
+01f2001c //C 0001a    39 jmp	div_cyc_next
+//R 0001a #16 div_cyc_next 0000001c
+01f20011 //C 0001b    40 jmp	div_cyc
+//R 0001b #16 div_cyc 00000011
+02690000 //C 0001c    42 shr	r6		; m>>= 1
+//N div_cyc_next See247b6aabae
+01f20011 //C 0001d    43 jmp	div_cyc
+//R 0001d #16 div_cyc 00000011
+0f6d0000 //C 0001e    45 pop	r6
+//N div_ret See247b6aabae
+0ffd0000 //C 0001f    46 pop	pc
+//P S4409b24e6933 _lib_segment_rand
+00000049 //C 00020    58 db	2127401289
+//N seed S4409b24e6933
+06000020 //C 00021    65 st	r0,seed
+//R 00021 #16 seed 00000020
+//G srand
+00f00e00 //C 00022    66 ret
+0ded0000 //C 00023    72 push	lr
+//G rand
+0d0d0000 //C 00024    73 push	r0
+0d2d0000 //C 00025    74 push	r2
+07000020 //C 00026    76 ld	r0,seed
+//R 00026 #16 seed 00000020
+00400000 //C 00027    77 mov	r4,r0
+0122000d //C 00028    78 mvzl	r2,13
+02480000 //C 00029    79 c1:	shl	r4
+//N c1 S4409b24e6933
+0124ffff //C 0002a    80 dec	r2
+21f20029 //C 0002b    81 jnz	c1
+//R 0002b #16 c1 00000029
+000e0400 //C 0002c    82 xor	r0,r4
+00400000 //C 0002d    83 mov	r4,r0
+01220011 //C 0002e    84 mvzl	r2,17
+02490000 //C 0002f    85 c2:	shr	r4
+//N c2 S4409b24e6933
+0124ffff //C 00030    86 dec	r2
+21f2002f //C 00031    87 jnz	c2
+//R 00031 #16 c2 0000002f
+000e0400 //C 00032    88 xor	r0,r4
+00400000 //C 00033    89 mov	r4,r0
+01220005 //C 00034    90 mvzl	r2,5
+02480000 //C 00035    91 c3:	shl	r4
+//N c3 S4409b24e6933
+0124ffff //C 00036    92 dec	r2
+21f20035 //C 00037    93 jnz	c3
+//R 00037 #16 c3 00000035
+000e0400 //C 00038    94 xor	r0,r4
+06000020 //C 00039    95 st	r0,seed
+//R 00039 #16 seed 00000020
+00400000 //C 0003a    97 mov	r4,r0
+0f2d0000 //C 0003b    99 pop	r2
+0f0d0000 //C 0003c   100 pop	r0
+0ffd0000 //C 0003d   101 pop	pc
+//P S63a629e8fbd2 _lib_segment_rand_max
+0ded0000 //C 0003e   110 push	lr
+//G rand_max
+0d0d0000 //C 0003f   111 push	r0
+0d1d0000 //C 00040   112 push	r1
+0d2d0000 //C 00041   113 push	r2
+0d5d0000 //C 00042   114 push	r5
+00200000 //C 00043   116 mov	r2,r0
+01240001 //C 00044   117 inc	r2
+04000023 //C 00045   118 call	rand
+//R 00045 #24 rand 00000023
+00000400 //C 00046   119 mov	r0,r4
+00100200 //C 00047   120 mov	r1,r2
+04000006 //C 00048   121 call	div
+//R 00048 #24 div 00000006
+00400500 //C 00049   122 mov	r4,r5
+0f5d0000 //C 0004a   124 pop	r5
+0f2d0000 //C 0004b   125 pop	r2
+0f1d0000 //C 0004c   126 pop	r1
+0f0d0000 //C 0004d   127 pop	r0
+0ffd0000 //C 0004e   128 pop	pc
+//F str.asm
+//P S31101a23a5c9 _lib_segment_dtoi
+0ded0000 //C 0004f    27 push	lr
+//G dtoi
+0d0d0000 //C 00050    28 push	r0
+0d1d0000 //C 00051    29 push	r1
+0d2d0000 //C 00052    30 push	r2
+0d3d0000 //C 00053    31 push	r3
+0d5d0000 //C 00054    32 push	r5
+01420000 //C 00055    34 mvzl	r4,0		; return value
+00200000 //C 00056    35 mov	r2,r0		; address in r2
+01320000 //C 00057    36 mvzl	r3,0		; word index
+022b0000 //C 00058    37 sz	r2		; check pointer
+11f2006c //C 00059    38 jz	dtoi_false	; for NULL value
+//R 00059 #16 dtoi_false 0000006c
+01520000 //C 0005a    40 mvzl	r5,0		; byte index
+//N dtoi_cyc S31101a23a5c9
+0b138200 //C 0005b    41 ld	r1,r3+,r2	; pick a char
+021b0000 //C 0005c    42 sz	r1		; end of string?
+11f2006a //C 0005d    43 jz	dtoi_true	; normal exit
+//R 0005d #16 dtoi_true 0000006a
+06014105 //C 0005e    45 getbz	r0,r1,r5
+//N dtoi_byte S31101a23a5c9
+020b0000 //C 0005f    46 sz	r0
+11f2005a //C 00060    47 jz	dtoi_cyc
+//R 00060 #16 dtoi_cyc 0000005a
+04000105 //C 00061    48 call	isdigit		; check ascii char
+//R 00061 #24 isdigit 00000105
+41f2006c //C 00062    49 jnc	dtoi_false	; exit if not a number
+//R 00062 #16 dtoi_false 0000006c
+01060030 //C 00063    50 sub	r0,'0'		; convert char to number
+0149000a //C 00064    51 mul	r4,10		; shift tmp
+00440000 //C 00065    52 add	r4,r0		; add actual number
+01540001 //C 00066    53 inc	r5
+01580004 //C 00067    54 cmp	r5,4
+11f2005a //C 00068    55 jz	dtoi_cyc
+//R 00068 #16 dtoi_cyc 0000005a
+01f2005e //C 00069    56 jmp	dtoi_byte
+//R 00069 #16 dtoi_byte 0000005e
+020c0000 //C 0006a    59 sec
+//N dtoi_true S31101a23a5c9
+01f2006d //C 0006b    60 jmp	dtoi_ret
+//R 0006b #16 dtoi_ret 0000006d
+020d0000 //C 0006c    62 clc
+//N dtoi_false S31101a23a5c9
+0f5d0000 //C 0006d    64 pop	r5
+//N dtoi_ret S31101a23a5c9
+0f3d0000 //C 0006e    65 pop	r3
+0f2d0000 //C 0006f    66 pop	r2
+0f1d0000 //C 00070    67 pop	r1
+0f0d0000 //C 00071    68 pop	r0
+0ffd0000 //C 00072    69 pop	pc
+//P S217d4dafe3b7 _lib_segment_htoi
+020b0000 //C 00073    78 sz	r0		; check NULL pointer
+//G htoi
+11420000 //C 00074    79 Z mvzl	r4,0
+120d0000 //C 00075    80 Z clc
+10f00e00 //C 00076    81 Z ret
+0ded0000 //C 00077    82 push	lr
+0d1d0000 //C 00078    83 push	r1
+0400f00b //C 00079    84 call	_pm_htoi
+//R 00079 #24 _pm_htoi 0000f00b
+00400100 //C 0007a    85 mov	r4,r1
+0f1d0000 //C 0007b    86 pop	r1
+0ffd0000 //C 0007c    87 pop	pc
+//P S583de92f36d7 _lib_segment_str_chr
+020b0000 //C 0007d    96 sz	r0		; check NULL pointer
+//G str_chr
+120d0000 //C 0007e    97 Z clc
+10f00e00 //C 0007f    98 Z ret
+02100000 //C 00080    99 zeb	r1		; prepare character
+0ded0000 //C 00081   100 push	lr
+0d1d0000 //C 00082   101 push	r1
+0d2d0000 //C 00083   102 push	r2
+00400000 //C 00084   103 mov	r4,r0
+00000100 //C 00085   104 mov	r0,r1
+00100400 //C 00086   105 mov	r1,r4
+0400f006 //C 00087   106 call	_pm_strchr
+//R 00087 #24 _pm_strchr 0000f006
+00400100 //C 00088   107 mov	r4,r1
+00500200 //C 00089   108 mov	r5,r2
+0f2d0000 //C 0008a   109 pop	r2
+0f1d0000 //C 0008b   110 pop	r1
+0ffd0000 //C 0008c   111 pop	pc
+//P S286f6ff43840 _lib_segment_str_eq
+020d0000 //C 0008d   120 clc			; return false if
+//G str_eq
+020b0000 //C 0008e   121 sz	r0		; any pointer is NULL
+10f00e00 //C 0008f   122 Z ret
+021b0000 //C 00090   123 sz	r1
+10f00e00 //C 00091   124 Z ret
+01f2f007 //C 00092   125 jmp	_pm_streq
+//R 00092 #16 _pm_streq 0000f007
+//P S25c0c154d888 _lib_segment_str_ieq
+020d0000 //C 00093   134 clc			; return false if
+//G str_ieq
+020b0000 //C 00094   135 sz	r0		; any pointer is NULL
+10f00e00 //C 00095   136 Z ret
+021b0000 //C 00096   137 sz	r1
+10f00e00 //C 00097   138 Z ret
+01f2f00c //C 00098   139 jmp	_pm_strieq
+//R 00098 #16 _pm_strieq 0000f00c
+//P S34d939a057aa _lib_segment_str_len
+01f2f019 //C 00099   150 jmp	_pm_strlen
+//R 00099 #16 _pm_strlen 0000f019
+//G str_len
+//P S567327a934fa _lib_segment_str_size
+0d0d0000 //C 0009a   162 push	r0
+//G str_size
+0d1d0000 //C 0009b   163 push	r1
+0d2d0000 //C 0009c   164 push	r2
+0d3d0000 //C 0009d   165 push	r3
+00100000 //C 0009e   166 mov	r1,r0
+01220000 //C 0009f   167 mvzl	r2,0
+01420000 //C 000a0   168 mvzl	r4,0
+020b0000 //C 000a1   169 sz	r0		; check NULL pointer
+11f200ad //C 000a2   170 jz	p2_end
+//R 000a2 #16 p2_end 000000ad
+0e310000 //C 000a3   172 ld	r3,r1
+//N p2_next S567327a934fa
+014a0001 //C 000a4   173 plus	r4,1
+023b0000 //C 000a5   174 sz	r3
+11f200ad //C 000a6   175 jz	p2_end
+//R 000a6 #16 p2_end 000000ad
+06014302 //C 000a7   177 getbz	r0,r3,r2
+//N p2_cyc S567327a934fa
+01240001 //C 000a8   178 inc	r2
+012c0003 //C 000a9   179 test	r2,3
+111a0001 //C 000aa   180 Z plus	r1,1
+11f200a3 //C 000ab   181 Z jmp	p2_next
+//R 000ab #16 p2_next 000000a3
+01f200a7 //C 000ac   182 jmp	p2_cyc
+//R 000ac #16 p2_cyc 000000a7
+0f3d0000 //C 000ad   184 pop	r3
+//N p2_end S567327a934fa
+0f2d0000 //C 000ae   185 pop	r2
+0f1d0000 //C 000af   186 pop	r1
+0f0d0000 //C 000b0   187 pop	r0
+00f00e00 //C 000b1   188 ret
+//P Seadf58f14681 _lib_segment_str_getchar
+020b0000 //C 000b2   200 sz	r0		; check NULL pointer
+//G str_getchar
+11420000 //C 000b3   201 Z mvzl	r4,0
+10f00e00 //C 000b4   202 Z ret
+0d1d0000 //C 000b5   203 push	r1
+0d2d0000 //C 000b6   204 push	r2
+0d3d0000 //C 000b7   205 push	r3
+0d5d0000 //C 000b8   206 push	r5
+01320000 //C 000b9   208 mvzl	r3,0		; word index
+01140001 //C 000ba   209 inc	r1
+01520000 //C 000bb   211 mvzl	r5,0		; start byte index in word
+//N gchar_cyc Seadf58f14681
+0b438000 //C 000bc   212 ld	r4,r3+,r0	; pick a word
+024b0000 //C 000bd   213 sz	r4		; EOS?
+11f200ca //C 000be   214 jz	gchar_ret_eos
+//R 000be #16 gchar_ret_eos 000000ca
+06214405 //C 000bf   216 getbz	r2,r4,r5	; pick byte from word
+//N gchar_byte Seadf58f14681
+022b0000 //C 000c0   217 sz	r2		; is it 0?
+11f200bb //C 000c1   218 jz	gchar_cyc	; if yes, get next word
+//R 000c1 #16 gchar_cyc 000000bb
+0114ffff //C 000c2   220 dec	r1		; count
+//N gchar_nonz Seadf58f14681
+11f200c8 //C 000c3   221 jz	gchar_ret_act	; repeat if index is not reached
+//R 000c3 #16 gchar_ret_act 000000c8
+01540001 //C 000c4   223 inc	r5		; next byte index
+01580004 //C 000c5   224 cmp	r5,4		; is it overflowed?
+11f200bb //C 000c6   225 jz	gchar_cyc
+//R 000c6 #16 gchar_cyc 000000bb
+01f200bf //C 000c7   226 jmp	gchar_byte
+//R 000c7 #16 gchar_byte 000000bf
+00400200 //C 000c8   229 mov	r4,r2
+//N gchar_ret_act Seadf58f14681
+01f200cb //C 000c9   230 jmp	gchar_ret
+//R 000c9 #16 gchar_ret 000000cb
+01420000 //C 000ca   232 mvzl	r4,0
+//N gchar_ret_eos Seadf58f14681
+0f5d0000 //C 000cb   234 pop	r5
+//N gchar_ret Seadf58f14681
+0f3d0000 //C 000cc   235 pop	r3
+0f2d0000 //C 000cd   236 pop	r2
+0f1d0000 //C 000ce   237 pop	r1
+00f00e00 //C 000cf   238 ret
+//P Sa4931ac4bd2b _lib_segment_str_setchar
+020b0000 //C 000d0   251 sz	r0		; check NULL pointer
+//G str_setchar
+10f00e00 //C 000d1   252 Z ret
+0d1d0000 //C 000d2   253 push	r1
+0d3d0000 //C 000d3   254 push	r3
+0d5d0000 //C 000d4   255 push	r5
+0d6d0000 //C 000d5   256 push	r6
+01320000 //C 000d6   258 mvzl	r3,0		; word index
+01140001 //C 000d7   259 inc	r1
+01520000 //C 000d8   261 mvzl	r5,0		; start byte index in word
+//N schar_cyc Sa4931ac4bd2b
+0a430000 //C 000d9   262 ld	r4,r3,r0	; pick a word
+024b0000 //C 000da   263 sz	r4		; EOS?
+11f200e9 //C 000db   264 jz	schar_ret
+//R 000db #16 schar_ret 000000e9
+06614405 //C 000dc   266 getbz	r6,r4,r5	; pick byte from word
+//N schar_byte Sa4931ac4bd2b
+026b0000 //C 000dd   267 sz	r6		; is it 0?
+113a0001 //C 000de   268 Z plus	r3,1		; if yes, get next word
+11f200d8 //C 000df   269 jz	schar_cyc
+//R 000df #16 schar_cyc 000000d8
+0114ffff //C 000e0   271 dec	r1		; count
+//N schar_nonz Sa4931ac4bd2b
+11f200e7 //C 000e1   272 jz	schar_set	; repeat if index is not reached
+//R 000e1 #16 schar_set 000000e7
+01540001 //C 000e2   274 inc	r5		; next byte index
+01580004 //C 000e3   275 cmp	r5,4		; is it overflowed?
+113a0001 //C 000e4   276 Z plus	r3,1
+11f200d8 //C 000e5   277 jz	schar_cyc
+//R 000e5 #16 schar_cyc 000000d8
+01f200dc //C 000e6   278 jmp	schar_byte
+//R 000e6 #16 schar_byte 000000dc
+07410205 //C 000e7   281 putb	r4,r2,r5	; replace char in orig word
+//N schar_set Sa4931ac4bd2b
+08430000 //C 000e8   282 st	r4,r3,r0	; store in memory
+0f6d0000 //C 000e9   284 pop	r6
+//N schar_ret Sa4931ac4bd2b
+0f5d0000 //C 000ea   285 pop	r5
+0f3d0000 //C 000eb   286 pop	r3
+0f1d0000 //C 000ec   287 pop	r1
+00f00e00 //C 000ed   288 ret
+//P S49fec6c69836 _lib_segment_str_packed
+020b0000 //C 000ee   299 sz	r0		; check NULL pointer
+//G str_packed
+120d0000 //C 000ef   300 Z clc
+10f00e00 //C 000f0   301 Z ret
+0d1d0000 //C 000f1   302 push	r1
+0d2d0000 //C 000f2   303 push	r2
+01220000 //C 000f3   304 mvzl	r2,0		; index
+0b128000 //C 000f4   306 ld	r1,r2+,r0	; pick word
+//N sp_cyc S49fec6c69836
+021b0000 //C 000f5   307 sz	r1
+11f200fb //C 000f6   308 jz	sp_false
+//R 000f6 #16 sp_false 000000fb
+011fff00 //C 000f7   309 and	r1,0xff00	; check upper bytes
+11f200f4 //C 000f8   310 jz	sp_cyc
+//R 000f8 #16 sp_cyc 000000f4
+020c0000 //C 000f9   312 sec
+//N sp_true S49fec6c69836
+01f200fc //C 000fa   313 jmp	sp_ret
+//R 000fa #16 sp_ret 000000fc
+020d0000 //C 000fb   315 clc
+//N sp_false S49fec6c69836
+0f3d0000 //C 000fc   317 pop	r3
+//N sp_ret S49fec6c69836
+0f2d0000 //C 000fd   318 pop	r2
+00f00e00 //C 000fe   319 ret
+//P Sef28270f9ca2 _lib_segment_str_unpack
+01f2f017 //C 000ff   329 jmp	_pm_strunpack
+//R 000ff #16 _pm_strunpack 0000f017
+//G str_unpack
+//P S076743026b6e _lib_segment_str_pack
+01f2f018 //C 00100   339 jmp	_pm_strpack
+//R 00100 #16 _pm_strpack 0000f018
+//G str_pack
+//F char.asm
+//P S00a9d8cfb1a8 _lib_segment_character_fn
+020c0000 //C 00101    22 sec
+//G _char_is_true
+00f00e00 //C 00102    23 ret
+020d0000 //C 00103    25 clc
+//G _char_is_false
+00f00e00 //C 00104    26 ret
+//P S2a0e56958c63 _lib_segment_isdigit
+01080030 //C 00105    37 cmp	R0,'0'
+//G isdigit
+41f20103 //C 00106    38 ULT jmp	_char_is_false
+//R 00106 #16 _char_is_false 00000103
+01080039 //C 00107    39 cmp	R0,'9'
+91f20103 //C 00108    40 UGT jmp	_char_is_false
+//R 00108 #16 _char_is_false 00000103
+01f20101 //C 00109    41 jmp _char_is_true
+//R 00109 #16 _char_is_true 00000101
+//P S371228d536b6 _lib_segment_islower
+01080061 //C 0010a    53 cmp	r0,'a'
+//G islower
+41f20103 //C 0010b    54 ULT jmp	_char_is_false
+//R 0010b #16 _char_is_false 00000103
+0108007a //C 0010c    55 cmp	r0,'z'
+91f20103 //C 0010d    56 UGT jmp	_char_is_false
+//R 0010d #16 _char_is_false 00000103
+01f20101 //C 0010e    57 jmp	_char_is_true
+//R 0010e #16 _char_is_true 00000101
+//P Se6ff2fa7768d _lib_segment_isupper
+01080041 //C 0010f    69 cmp	r0,'A'
+//G isupper
+41f20103 //C 00110    70 ULT jmp	_char_is_false
+//R 00110 #16 _char_is_false 00000103
+0108005a //C 00111    71 cmp	r0,'Z'
+91f20103 //C 00112    72 UGT jmp	_char_is_false
+//R 00112 #16 _char_is_false 00000103
+01f20101 //C 00113    73 jmp	_char_is_true
+//R 00113 #16 _char_is_true 00000101
+//P S37f1ded32809 _lib_segment_isalpha
+0ded0000 //C 00114    85 push	lr
+//G isalpha
+0400010a //C 00115    86 call	islower
+//R 00115 #24 islower 0000010a
+3ffd0000 //C 00116    87 C pop	pc
+0400010f //C 00117    88 call	isupper
+//R 00117 #24 isupper 0000010f
+0ffd0000 //C 00118    89 pop	pc
+//P S77aa0566c50d _lib_segment_isalnum
+0ded0000 //C 00119   101 push	lr
+//G isalnum
+04000114 //C 0011a   102 call	isalpha
+//R 0011a #24 isalpha 00000114
+3ffd0000 //C 0011b   103 C pop	pc
+04000105 //C 0011c   104 call	isdigit
+//R 0011c #24 isdigit 00000105
+0ffd0000 //C 0011d   105 pop	pc
+//P S7bc411585637 _lib_segment_isblank
+01080020 //C 0011e   117 cmp	r0,32
+//G isblank
+11f20101 //C 0011f   118 jz	_char_is_true
+//R 0011f #16 _char_is_true 00000101
+01080007 //C 00120   119 cmp	r0,7
+11f20101 //C 00121   120 jz	_char_is_true
+//R 00121 #16 _char_is_true 00000101
+01f20103 //C 00122   121 jmp	_char_is_false
+//R 00122 #16 _char_is_false 00000103
+//P Sf0d0e15e1cf7 _lib_segment_isprint
+01080020 //C 00123   133 cmp	r0,32
+//G isprint
+41f20103 //C 00124   134 ULT jmp	_char_is_false
+//R 00124 #16 _char_is_false 00000103
+0108007e //C 00125   135 cmp	r0,126
+91f20103 //C 00126   136 UGT jmp	_char_is_false
+//R 00126 #16 _char_is_false 00000103
+01f20101 //C 00127   137 jmp	_char_is_true
+//R 00127 #16 _char_is_true 00000101
+//P S03a84ea8dbc5 _lib_segment_ispunct
+01080020 //C 00128   150 cmp	r0,32
+//G ispunct
+a1f20103 //C 00129   151 ULE jmp	_char_is_false
+//R 00129 #16 _char_is_false 00000103
+0108007f //C 0012a   152 cmp	r0,127
+31f20103 //C 0012b   153 UGE jmp	_char_is_false
+//R 0012b #16 _char_is_false 00000103
+0ded0000 //C 0012c   154 push	lr
+04000119 //C 0012d   155 call	isalnum
+//R 0012d #24 isalnum 00000119
+31f20131 //C 0012e   156 C jmp	isp_false
+//R 0012e #16 isp_false 00000131
+020c0000 //C 0012f   157 sec
+0ffd0000 //C 00130   158 pop	pc
+020d0000 //C 00131   160 clc
+//N isp_false S03a84ea8dbc5
+0ffd0000 //C 00132   161 pop	pc
+//P Sdaa76e5e9fc9 _lib_segment_isspace
+01080020 //C 00133   173 cmp	r0,32
+//G isspace
+11f20101 //C 00134   174 jz	_char_is_true
+//R 00134 #16 _char_is_true 00000101
+01080009 //C 00135   175 cmp	r0,9
+41f20103 //C 00136   176 ULT jmp	_char_is_false
+//R 00136 #16 _char_is_false 00000103
+0108000d //C 00137   177 cmp	r0,13
+91f20103 //C 00138   178 UGT jmp	_char_is_false
+//R 00138 #16 _char_is_false 00000103
+01f20101 //C 00139   179 jmp	_char_is_true
+//R 00139 #16 _char_is_true 00000101
+//P Se27ff431acc1 _lib_segment_isxdigit
+0ded0000 //C 0013a   191 push	lr
+//G isxdigit
+0d0d0000 //C 0013b   192 push	r0
+0d1d0000 //C 0013c   193 push	r1
+0d4d0000 //C 0013d   194 push	r4
+0d5d0000 //C 0013e   195 push	r5
+00100000 //C 0013f   196 mov	r1,r0
+01020147 //C 00140   197 mvzl	r0,xdigits
+//R 00140 #16 xdigits 00000147
+0400007d //C 00141   198 call	str_chr
+//R 00141 #24 str_chr 0000007d
+0f5d0000 //C 00142   199 pop	r5
+0f4d0000 //C 00143   200 pop	r4
+0f1d0000 //C 00144   201 pop	r1
+0f0d0000 //C 00145   202 pop	r0
+0ffd0000 //C 00146   203 pop	pc
+33323130 //C 00147   205 dd	0x33323130	; "3210"
+//N xdigits Se27ff431acc1
+37363534 //C 00148   205 dd	0x37363534	; "7654"
+62613938 //C 00149   205 dd	0x62613938	; "ba98"
+66656463 //C 0014a   205 dd	0x66656463	; "fedc"
+44434241 //C 0014b   205 dd	0x44434241	; "DCBA"
+00004645 //C 0014c   205 dd	0x00004645	; "FE"
+00000000 //C 0014d   205 dd	0
+//P S3281923dca1f _lib_segment_tolower
+00400000 //C 0014e   214 mov	r4,r0
+//G tolower
+0ded0000 //C 0014f   215 push	lr
+0400010f //C 00150   216 call	isupper
+//R 00150 #24 isupper 0000010f
+4ffd0000 //C 00151   217 NC pop	pc
+014d0020 //C 00152   218 or	r4,0x20
+0ffd0000 //C 00153   219 pop	pc
+//P Sfba786449cf6 _lib_segment_toupper
+00400000 //C 00154   228 mov	r4,r0
+//G toupper
+0ded0000 //C 00155   229 push	lr
+0400010a //C 00156   230 call	islower
+//R 00156 #24 islower 0000010a
+4ffd0000 //C 00157   231 NC pop	pc
+0d0d0000 //C 00158   232 push	r0
+01020020 //C 00159   233 mvzl	r0,0x20
+02040000 //C 0015a   234 not	r0
+004f0000 //C 0015b   235 and	r4,r0
+0f0d0000 //C 0015c   236 pop	r0
+0ffd0000 //C 0015d   237 pop	pc
+//F inout.asm
+//P S43d46a2b42dd _lib_segment_putchar
+01f2f00e //C 0015e    24 jmp	_pm_putchar
+//R 0015e #16 _pm_putchar 0000f00e
+//G putchar
+//P S1e38a68b7d77 _lib_segment_prints
+01f2f00f //C 0015f    30 jmp	_pm_prints
+//R 0015f #16 _pm_prints 0000f00f
+//G prints
+//P S183ded2d9b52 _lib_segment_printsnl
+01f2f010 //C 00160    36 jmp	_pm_printsnl
+//R 00160 #16 _pm_printsnl 0000f010
+//G printsnl
+//P S7e08dceada72 _lib_segment_printh
+01f2f011 //C 00161    42 jmp	_pm_print_vhex
+//R 00161 #16 _pm_print_vhex 0000f011
+//G printh
+//P S18a1da0a4103 _lib_segment_printd
+01f2f013 //C 00162    48 jmp	_pm_printd
+//R 00162 #16 _pm_printd 0000f013
+//G printd
+//P S69e0fd4e967f _lib_segment_eprints
+01f2f012 //C 00163    54 jmp	_pm_pes
+//R 00163 #16 _pm_pes 0000f012
+//G eprints
+//P Se19daa475522 _lib_segment_printf
+0ded0000 //C 00164    60 push	lr
+//G printf
+0d2d0000 //C 00165    61 push	r2
+0400f014 //C 00166    62 call	_pm_printf
+//R 00166 #24 _pm_printf 0000f014
+0f2d0000 //C 00167    63 pop	r2
+0ffd0000 //C 00168    64 pop	pc
+//P S734df2b547a6 _lib_segment_eprintf
+01f2f015 //C 00169    70 jmp	_pm_pesf
+//R 00169 #16 _pm_pesf 0000f015
+//G eprintf
+//P S84e209a67f03 _lib_segment_input_avail
+01f2f008 //C 0016a    76 jmp	_pm_check_uart
+//R 0016a #16 _pm_check_uart 0000f008
+//G input_avail
+//P S4c2262720806 _lib_segment_getchar
+0ded0000 //C 0016b    82 push	lr
+//G getchar
+0400f008 //C 0016c    84 call	_pm_check_uart
+//R 0016c #24 _pm_check_uart 0000f008
+//N gc_wait S4c2262720806
+41f2016c //C 0016d    85 jnc	gc_wait
+//R 0016d #16 gc_wait 0000016c
+0740ff40 //C 0016e    86 ld	r4,UART.DR
+//R 0016e #16 UART.DR 0000ff40
+0ffd0000 //C 0016f    87 pop	pc
+//P S63292e86ca03 _lib_segment_read
+0740ff40 //C 00170    93 ld	r4,UART.DR
+//R 00170 #16 UART.DR 0000ff40
+//G read
+00f00e00 //C 00171    94 ret
+//P S700d5af66ffb _lib_segment_line_editor
+0ded0000 //C 00172   104 push	lr
+//G le_init
+//G le_setbuf
+020b0000 //C 00173   105 sz	r0
+11120000 //C 00174   106 Z mvzl	r1,0
+060001ce //C 00175   107 st	r0,le_buf_addr	; store buffer info
+//R 00175 #16 le_buf_addr 000001ce
+061001cd //C 00176   108 st	r1,le_buf_len	; in local vars
+//R 00176 #16 le_buf_len 000001cd
+04000179 //C 00177   109 call	le_start	; set buffer empty
+//R 00177 #24 le_start 00000179
+0ffd0000 //C 00178   110 pop	pc
+0ded0000 //C 00179   116 push	lr
+//G le_start
+0d1d0000 //C 0017a   117 push	r1
+0d2d0000 //C 0017b   118 push	r2
+01220000 //C 0017c   119 mvzl	r2,0		; set cursor post to 0
+062001cf //C 0017d   120 st	r2,le_cursor_pos
+//R 0017d #16 le_cursor_pos 000001cf
+071001ce //C 0017e   121 ld	r1,le_buf_addr	; buf[0]= 0
+//R 0017e #16 le_buf_addr 000001ce
+021b0000 //C 0017f   122 sz	r1
+2c210000 //C 00180   123 NZ st	r2,r1
+011201d0 //C 00181   124 mvzl	r1,le_ptr	; ptr= 0
+//R 00181 #16 le_ptr 000001d0
+0c210000 //C 00182   125 st	r2,r1
+0f2d0000 //C 00183   126 pop	r2
+0f1d0000 //C 00184   127 pop	r1
+0ffd0000 //C 00185   128 pop	pc
+0ded0000 //C 00186   135 push	lr
+//G le_read
+//G tu_fgets
+0d0d0000 //C 00187   136 push	r0
+0d1d0000 //C 00188   137 push	r1
+0d2d0000 //C 00189   138 push	r2
+0d3d0000 //C 0018a   139 push	r3
+0d4d0000 //C 0018b   140 push	r4
+0400016a //C 0018c   142 call	input_avail	; if there is no char
+//R 0018c #24 input_avail 0000016a
+41f201c7 //C 0018d   143 NC jmp	ler_ret		; return with false
+//R 0018d #16 ler_ret 000001c7
+04000170 //C 0018e   145 call	read		; read one char
+//R 0018e #24 read 00000170
+//N ler_got_char S700d5af66ffb
+00000400 //C 0018f   146 mov	r0,r4
+0108000d //C 00190   147 cmp	r0,13		; check CR and LF
+11f201c5 //C 00191   148 jz	ler_true	; both accepted as ENTER
+//R 00191 #16 ler_true 000001c5
+0108000a //C 00192   149 cmp	r0,10
+11f201c5 //C 00193   150 jz	ler_true
+//R 00193 #16 ler_true 000001c5
+01080008 //C 00194   152 cmp	r0,8		; is it backspace?
+11f20199 //C 00195   153 jz	ler_bs
+//R 00195 #16 ler_bs 00000199
+0108007f //C 00196   154 cmp	r0,0x7f
+11f20199 //C 00197   155 jz	ler_del
+//R 00197 #16 ler_del 00000199
+01f201ae //C 00198   156 jmp	ler_nobs
+//R 00198 #16 ler_nobs 000001ae
+072001d0 //C 00199   161 ld	r2,le_ptr	; already emtpy?
+//R 00199 #16 le_ptr 000001d0
+//N ler_bs S700d5af66ffb
+//N ler_del S700d5af66ffb
+022b0000 //C 0019a   162 sz	r2
+11f201c3 //C 0019b   163 jz	ler_false
+//R 0019b #16 ler_false 000001c3
+0124ffff //C 0019c   164 dec	r2		; ptr= pre-1
+062001d0 //C 0019d   165 st	r2,le_ptr
+//R 0019d #16 le_ptr 000001d0
+071001ce //C 0019e   166 ld	r1,le_buf_addr	; buf[ptr]=0
+//R 0019e #16 le_buf_addr 000001ce
+01020000 //C 0019f   167 mvzl	r0,0
+021b0000 //C 001a0   168 sz	r1
+28010200 //C 001a1   169 NZ st	r0,r1,r2
+f4000169 //C 001a2   170 ces	eprintf
+//R 001a2 #24 eprintf 00000169
+0000001b //C 001a3   171 db	27
+0000005b //C 001a4   171 db	91
+00000031 //C 001a5   171 db	49
+00000044 //C 001a6   171 db	68
+00000020 //C 001a7   171 db	32
+0000001b //C 001a8   171 db	27
+0000005b //C 001a9   171 db	91
+00000031 //C 001aa   171 db	49
+00000044 //C 001ab   171 db	68
+00000000 //C 001ac   171 db
+01f201c3 //C 001ad   172 jmp	ler_false
+//R 001ad #16 ler_false 000001c3
+01080020 //C 001ae   175 cmp	r0,32		; skip ctrl chars
+//N ler_nobs S700d5af66ffb
+41f201c3 //C 001af   176 ULT jmp	ler_false
+//R 001af #16 ler_false 000001c3
+01080080 //C 001b0   177 cmp	r0,128		; skip graphic chars
+31f201c3 //C 001b1   178 UGE jmp	ler_false
+//R 001b1 #16 ler_false 000001c3
+071001ce //C 001b2   180 ld	r1,le_buf_addr
+//R 001b2 #16 le_buf_addr 000001ce
+021b0000 //C 001b3   181 sz	r1
+11f201c3 //C 001b4   182 jz	ler_false
+//R 001b4 #16 ler_false 000001c3
+071001cd //C 001b5   183 ld	r1,le_buf_len
+//R 001b5 #16 le_buf_len 000001cd
+072001d0 //C 001b6   184 ld	r2,le_ptr
+//R 001b6 #16 le_ptr 000001d0
+00300200 //C 001b7   185 mov	r3,r2
+01340001 //C 001b8   186 inc	r3
+00380100 //C 001b9   187 cmp	r3,r1
+31f201c2 //C 001ba   188 UGE jmp	ler_noroom
+//R 001ba #16 ler_noroom 000001c2
+071001ce //C 001bb   189 ld	r1,le_buf_addr
+//R 001bb #16 le_buf_addr 000001ce
+08010200 //C 001bc   190 st	r0,r1,r2
+0400015e //C 001bd   191 call	putchar
+//R 001bd #24 putchar 0000015e
+01020000 //C 001be   192 mvzl	r0,0
+08010300 //C 001bf   193 st	r0,r1,r3
+063001d0 //C 001c0   194 st	r3,le_ptr
+//R 001c0 #16 le_ptr 000001d0
+01f201c3 //C 001c1   195 jmp	ler_false
+//R 001c1 #16 ler_false 000001c3
+01f201c3 //C 001c2   198 jmp	ler_false
+//R 001c2 #16 ler_false 000001c3
+//N ler_noroom S700d5af66ffb
+020d0000 //C 001c3   200 clc
+//N ler_false S700d5af66ffb
+01f201c7 //C 001c4   201 jmp	ler_ret
+//R 001c4 #16 ler_ret 000001c7
+020c0000 //C 001c5   203 sec
+//N ler_true S700d5af66ffb
+01f201c7 //C 001c6   204 jmp	ler_ret
+//R 001c6 #16 ler_ret 000001c7
+0f4d0000 //C 001c7   206 pop	r4
+//N ler_ret S700d5af66ffb
+0f3d0000 //C 001c8   207 pop	r3
+0f2d0000 //C 001c9   208 pop	r2
+0f1d0000 //C 001ca   209 pop	r1
+0f0d0000 //C 001cb   210 pop	r0
+0ffd0000 //C 001cc   211 pop	pc
+00000000 //C 001cd   215 db	0
+//N le_buf_len S700d5af66ffb
+00000000 //C 001ce   217 db	0
+//N le_buf_addr S700d5af66ffb
+00000000 //C 001cf   219 db	0
+//N le_cursor_pos S700d5af66ffb
+00000000 //C 001d0   221 db	0
+//N le_ptr S700d5af66ffb
+//F mon.asm
+//P S0405114f3c84 _lib_segment_pmon
+01f2f000 //C 001d1    44 jmp	_pm_callin
+//R 001d1 #16 _pm_callin 0000f000
+//G monitor
+01f2f001 //C 001d2    48 jmp	_pm_enter_by_uart
+//R 001d2 #16 _pm_enter_by_uart 0000f001
+//G monitor_by_uart
+0ded0000 //C 001d3    52 push	lr
+//G monitor_by_button
+04000269 //C 001d4    53 call	btn_posedge
+//R 001d4 #24 btn_posedge 00000269
+4ffd0000 //C 001d5    54 NC pop	pc
+040001d1 //C 001d6    55 call	monitor
+//R 001d6 #24 monitor 000001d1
+0400025f //C 001d7    56 call	btn_restart
+//R 001d7 #24 btn_restart 0000025f
+0ffd0000 //C 001d8    57 pop	pc
+0ded0000 //C 001d9    61 push	lr
+//G monitor_version
+0d0d0000 //C 001da    62 push	r0
+0400f003 //C 001db    63 call	_pm_version
+//R 001db #24 _pm_version 0000f003
+00400000 //C 001dc    64 mov	r4,r0
+0f0d0000 //C 001dd    65 pop	r0
+0ffd0000 //C 001de    66 pop	pc
+01f2f005 //C 001df    69 jmp	_pm_cold_start
+//R 001df #16 _pm_cold_start 0000f005
+//G exit
+//F bsp.asm
+//P S0d02d69215b4 _lib_segment_nr_to_mask
+0d1d0000 //C 001e0    30 push	r1
+//G _nr_to_mask
+010b001f //C 001e1    31 btst	r0,0x1f		; max nr is 31
+01120001 //C 001e2    32 mvzl	r1,1		; mask for nr==0
+020b0000 //C 001e3    34 sz	r0		; is nr zero?
+//N nr_to_mask_cyc S0d02d69215b4
+11f201e8 //C 001e4    35 jz	nr_to_mask_ret	; if yes, go out
+//R 001e4 #16 nr_to_mask_ret 000001e8
+02180000 //C 001e5    36 shl	r1		; shift mask up
+0104ffff //C 001e6    37 dec	r0		; decrement nr
+01f201e3 //C 001e7    38 jmp	nr_to_mask_cyc	; check for zero
+//R 001e7 #16 nr_to_mask_cyc 000001e3
+00000100 //C 001e8    40 mov	r0,r1		; return mask in R0
+//N nr_to_mask_ret S0d02d69215b4
+0f1d0000 //C 001e9    41 pop	r1
+00f00e00 //C 001ea    42 ret
+//P S95fb12c070e3 _lib_segment_led
+0ded0000 //C 001eb    54 push	lr
+//G led_on
+0d1d0000 //C 001ec    55 push	r1
+040001e0 //C 001ed    56 call	_nr_to_mask
+//R 001ed #24 _nr_to_mask 000001e0
+0710ff01 //C 001ee    57 ld	r1,GPIO.LED
+//R 001ee #16 GPIO.LED 0000ff01
+001d0000 //C 001ef    58 or	r1,r0
+0610ff01 //C 001f0    59 st	r1,GPIO.LED
+//R 001f0 #16 GPIO.LED 0000ff01
+0f1d0000 //C 001f1    60 pop	r1
+0ffd0000 //C 001f2    61 pop	pc
+0ded0000 //C 001f3    66 push	lr
+//G led_off
+0d1d0000 //C 001f4    67 push	r1
+040001e0 //C 001f5    68 call	_nr_to_mask
+//R 001f5 #24 _nr_to_mask 000001e0
+02040000 //C 001f6    69 not	r0
+0710ff01 //C 001f7    70 ld	r1,GPIO.LED
+//R 001f7 #16 GPIO.LED 0000ff01
+001f0000 //C 001f8    71 and	r1,r0
+0610ff01 //C 001f9    72 st	r1,GPIO.LED
+//R 001f9 #16 GPIO.LED 0000ff01
+0f1d0000 //C 001fa    73 pop	r1
+0ffd0000 //C 001fb    74 pop	pc
+0ded0000 //C 001fc    79 push	lr
+//G led_toggle
+0d1d0000 //C 001fd    80 push	r1
+040001e0 //C 001fe    81 call	_nr_to_mask
+//R 001fe #24 _nr_to_mask 000001e0
+0710ff01 //C 001ff    82 ld	r1,GPIO.LED
+//R 001ff #16 GPIO.LED 0000ff01
+001e0000 //C 00200    83 xor	r1,r0
+0610ff01 //C 00201    84 st	r1,GPIO.LED
+//R 00201 #16 GPIO.LED 0000ff01
+0f1d0000 //C 00202    85 pop	r1
+0ffd0000 //C 00203    86 pop	pc
+0ded0000 //C 00204    92 push	lr
+//G led_set
+0d1d0000 //C 00205    93 push	r1
+0d2d0000 //C 00206    94 push	r2
+040001e0 //C 00207    95 call	_nr_to_mask
+//R 00207 #24 _nr_to_mask 000001e0
+021b0000 //C 00208    96 sz	r1
+20100000 //C 00209    97 NZ mov	r1,r0
+02040000 //C 0020a    98 not	r0
+0720ff01 //C 0020b    99 ld	r2,GPIO.LED
+//R 0020b #16 GPIO.LED 0000ff01
+002f0000 //C 0020c   100 and	r2,r0
+002d0100 //C 0020d   101 or	r2,r1
+0620ff01 //C 0020e   102 st	r2,GPIO.LED
+//R 0020e #16 GPIO.LED 0000ff01
+0f2d0000 //C 0020f   103 pop	r2
+0f1d0000 //C 00210   104 pop	r1
+0ffd0000 //C 00211   105 pop	pc
+0ded0000 //C 00212   110 push	lr
+//G led_get
+0d1d0000 //C 00213   111 push	r1
+040001e0 //C 00214   112 call	_nr_to_mask
+//R 00214 #24 _nr_to_mask 000001e0
+0710ff01 //C 00215   113 ld	r1,GPIO.LED
+//R 00215 #16 GPIO.LED 0000ff01
+001b0000 //C 00216   114 btst	r1,r0
+120d0000 //C 00217   115 Z clc
+220c0000 //C 00218   116 NZ sec
+0f1d0000 //C 00219   117 pop	r1
+0ffd0000 //C 0021a   118 pop	pc
+//P S6ea560b7b8c3 _lib_segment_edge
+00000000 //C 0021b   128 ds	1
+//+ 00000001
+//N last_btn S6ea560b7b8c3
+00000000 //C 0021c   130 ds	1
+//+ 00000001
+//N last_sw S6ea560b7b8c3
+00000000 //C 0021d   132 ds	1
+//+ 00000001
+//N last_btn_down S6ea560b7b8c3
+00000000 //C 0021e   134 ds	1
+//+ 00000001
+//N last_sw_down S6ea560b7b8c3
+00000000 //C 0021f   136 db	0
+//N last_btn_inited S6ea560b7b8c3
+00000000 //C 00220   138 db	0
+//N last_sw_inited S6ea560b7b8c3
+0ded0000 //C 00221   149 push	lr
+//G _lib_edge_detect
+0d1d0000 //C 00222   150 push	r1
+0d2d0000 //C 00223   151 push	r2
+0d3d0000 //C 00224   152 push	r3
+0d4d0000 //C 00225   153 push	r4
+0d5d0000 //C 00226   154 push	r5
+00500100 //C 00227   156 mov	r5,r1		; what edge to check
+31f20232 //C 00228   157 C jmp	init_sw
+//R 00228 #16 init_sw 00000232
+0710021f //C 00229   159 ld	r1,last_btn_inited
+//R 00229 #16 last_btn_inited 0000021f
+//N init_btn S6ea560b7b8c3
+021b0000 //C 0022a   160 sz	r1
+21f2023b //C 0022b   161 jnz	pressed_inited
+//R 0022b #16 pressed_inited 0000023b
+01120001 //C 0022c   162 mvzl	r1,1
+0610021f //C 0022d   163 st	r1,last_btn_inited
+//R 0022d #16 last_btn_inited 0000021f
+0710ff20 //C 0022e   164 ld	r1,GPIO.BTN
+//R 0022e #16 GPIO.BTN 0000ff20
+0610021b //C 0022f   165 st	r1,last_btn
+//R 0022f #16 last_btn 0000021b
+0610021d //C 00230   166 st	r1,last_btn_down
+//R 00230 #16 last_btn_down 0000021d
+01f20258 //C 00231   167 jmp	pressed_false
+//R 00231 #16 pressed_false 00000258
+07100220 //C 00232   169 ld	r1,last_sw_inited
+//R 00232 #16 last_sw_inited 00000220
+//N init_sw S6ea560b7b8c3
+021b0000 //C 00233   170 sz	r1
+21f2023b //C 00234   171 jnz	pressed_inited
+//R 00234 #16 pressed_inited 0000023b
+01120001 //C 00235   172 mvzl	r1,1
+06100220 //C 00236   173 st	r1,last_sw_inited
+//R 00236 #16 last_sw_inited 00000220
+0710ff10 //C 00237   174 ld	r1,GPIO.SW
+//R 00237 #16 GPIO.SW 0000ff10
+0610021c //C 00238   175 st	r1,last_sw
+//R 00238 #16 last_sw 0000021c
+0610021e //C 00239   176 st	r1,last_sw_down
+//R 00239 #16 last_sw_down 0000021e
+01f20258 //C 0023a   177 jmp	pressed_false
+//R 0023a #16 pressed_false 00000258
+4122ff20 //C 0023b   181 NC mvzl	r2,GPIO.BTN
+//R 0023b #16 GPIO.BTN 0000ff20
+//N pressed_inited S6ea560b7b8c3
+3122ff10 //C 0023c   182 C mvzl	r2,GPIO.SW
+//R 0023c #16 GPIO.SW 0000ff10
+31f20241 //C 0023d   183 jc	ch_sw
+//R 0023d #16 ch_sw 00000241
+025b0000 //C 0023e   185 sz	r5
+//N ch_btn S6ea560b7b8c3
+1112021b //C 0023f   186 Z mvzl	r1,last_btn
+//R 0023f #16 last_btn 0000021b
+2112021d //C 00240   187 NZ mvzl	r1,last_btn_down
+//R 00240 #16 last_btn_down 0000021d
+025b0000 //C 00241   189 sz	r5
+//N ch_sw S6ea560b7b8c3
+1112021c //C 00242   190 Z mvzl	r1,last_sw
+//R 00242 #16 last_sw 0000021c
+2112021e //C 00243   191 NZ mvzl	r1,last_sw_down
+//R 00243 #16 last_sw_down 0000021e
+0e310000 //C 00244   195 ld	r3,r1
+0e420000 //C 00245   196 ld	r4,r2
+003f0000 //C 00246   198 and	r3,r0		; masked last
+004f0000 //C 00247   199 and	r4,r0		; masked port
+00380400 //C 00248   200 cmp	r3,r4
+11f20258 //C 00249   201 EQ jmp	pressed_false
+//R 00249 #16 pressed_false 00000258
+02040000 //C 0024a   202 not	r0		; negated mask
+0e310000 //C 0024b   203 ld	r3,r1		; original last
+003f0000 //C 0024c   204 and	r3,r0		; clear checked bit
+003d0400 //C 0024d   205 or	r3,r4		; or with masked port
+0c310000 //C 0024e   206 st	r3,r1		; store new last value
+025b0000 //C 0024f   207 sz	r5
+21f20254 //C 00250   208 jnz	check_release
+//R 00250 #16 check_release 00000254
+024b0000 //C 00251   210 sz	r4		; check new port value
+//N check_push S6ea560b7b8c3
+11f20258 //C 00252   211 jz	pressed_false
+//R 00252 #16 pressed_false 00000258
+21f20256 //C 00253   212 jnz	pressed_true
+//R 00253 #16 pressed_true 00000256
+024b0000 //C 00254   214 sz	r4
+//N check_release S6ea560b7b8c3
+21f20258 //C 00255   215 jnz	pressed_false
+//R 00255 #16 pressed_false 00000258
+020c0000 //C 00256   218 sec
+//N pressed_true S6ea560b7b8c3
+01f20259 //C 00257   219 jmp	pressed_end
+//R 00257 #16 pressed_end 00000259
+020d0000 //C 00258   221 clc
+//N pressed_false S6ea560b7b8c3
+0f5d0000 //C 00259   223 pop	r5
+//N pressed_end S6ea560b7b8c3
+0f4d0000 //C 0025a   224 pop	r4
+0f3d0000 //C 0025b   225 pop	r3
+0f2d0000 //C 0025c   226 pop	r2
+0f1d0000 //C 0025d   227 pop	r1
+0ffd0000 //C 0025e   228 pop	pc
+0d1d0000 //C 0025f   233 push	r1
+//G btn_restart
+0710ff20 //C 00260   234 ld	r1,GPIO.BTN
+//R 00260 #16 GPIO.BTN 0000ff20
+0610021b //C 00261   235 st	r1,last_btn
+//R 00261 #16 last_btn 0000021b
+0f1d0000 //C 00262   236 pop	r1
+00f00e00 //C 00263   237 ret
+0d1d0000 //C 00264   241 push	r1
+//G sw_restart
+0710ff10 //C 00265   242 ld	r1,GPIO.SW
+//R 00265 #16 GPIO.SW 0000ff10
+0610021c //C 00266   243 st	r1,last_sw
+//R 00266 #16 last_sw 0000021c
+0f1d0000 //C 00267   244 pop	r1
+00f00e00 //C 00268   245 ret
+//P Sd5aab4c11aa2 _lib_segment_btn
+0ded0000 //C 00269   260 push	lr
+//G btn_posedge
+040001e0 //C 0026a   261 call	_nr_to_mask
+//R 0026a #24 _nr_to_mask 000001e0
+0d1d0000 //C 0026b   262 push	r1
+01120000 //C 0026c   263 mvzl	r1,0
+020d0000 //C 0026d   264 clc
+04000221 //C 0026e   265 call	_lib_edge_detect
+//R 0026e #24 _lib_edge_detect 00000221
+0f1d0000 //C 0026f   266 pop	r1
+0ffd0000 //C 00270   267 pop	pc
+0ded0000 //C 00271   276 push	lr
+//G btn_negedge
+040001e0 //C 00272   277 call	_nr_to_mask
+//R 00272 #24 _nr_to_mask 000001e0
+0d1d0000 //C 00273   278 push	r1
+01120001 //C 00274   279 mvzl	r1,1
+020d0000 //C 00275   280 clc
+04000221 //C 00276   281 call	_lib_edge_detect
+//R 00276 #24 _lib_edge_detect 00000221
+0f1d0000 //C 00277   282 pop	r1
+0ffd0000 //C 00278   283 pop	pc
+0ded0000 //C 00279   292 push	lr
+//G btn_get
+0d1d0000 //C 0027a   293 push	r1
+040001e0 //C 0027b   294 call	_nr_to_mask
+//R 0027b #24 _nr_to_mask 000001e0
+0710ff20 //C 0027c   295 ld	r1,GPIO.BTN
+//R 0027c #16 GPIO.BTN 0000ff20
+001f0000 //C 0027d   296 and	r1,r0
+120d0000 //C 0027e   297 Z clc
+220c0000 //C 0027f   298 NZ sec
+0f1d0000 //C 00280   299 pop	r1
+0ffd0000 //C 00281   300 pop	pc
+//P S7dfbcf80b648 _lib_segment_sw
+0ded0000 //C 00282   314 push	lr
+//G sw_posedge
+040001e0 //C 00283   315 call	_nr_to_mask
+//R 00283 #24 _nr_to_mask 000001e0
+0d1d0000 //C 00284   316 push	r1
+01120000 //C 00285   317 mvzl	r1,0
+020c0000 //C 00286   318 sec
+04000221 //C 00287   319 call	_lib_edge_detect
+//R 00287 #24 _lib_edge_detect 00000221
+0f1d0000 //C 00288   320 pop	r1
+0ffd0000 //C 00289   321 pop	pc
+0ded0000 //C 0028a   330 push	lr
+//G sw_negedge
+040001e0 //C 0028b   331 call	_nr_to_mask
+//R 0028b #24 _nr_to_mask 000001e0
+0d1d0000 //C 0028c   332 push	r1
+01120001 //C 0028d   333 mvzl	r1,1
+020c0000 //C 0028e   334 sec
+04000221 //C 0028f   335 call	_lib_edge_detect
+//R 0028f #24 _lib_edge_detect 00000221
+0f1d0000 //C 00290   336 pop	r1
+0ffd0000 //C 00291   337 pop	pc
+0ded0000 //C 00292   346 push	lr
+//G sw_get
+0d1d0000 //C 00293   347 push	r1
+040001e0 //C 00294   348 call	_nr_to_mask
+//R 00294 #24 _nr_to_mask 000001e0
+0710ff10 //C 00295   349 ld	r1,GPIO.SW
+//R 00295 #16 GPIO.SW 0000ff10
+001f0000 //C 00296   350 and	r1,r0
+120d0000 //C 00297   351 Z clc
+220c0000 //C 00298   352 NZ sec
+0f1d0000 //C 00299   353 pop	r1
+0ffd0000 //C 0029a   354 pop	pc
+//P S728eea114b27 _lib_segment_display
+01f2f016 //C 0029b   366 jmp	_pm_ascii2seg
+//R 0029b #16 _pm_ascii2seg 0000f016
+//G dsp_ascii2seg
+0ded0000 //C 0029c   371 push	lr
+//G dsp_str2seg
+0d0d0000 //C 0029d   372 push	r0
+0d1d0000 //C 0029e   373 push	r1
+0d2d0000 //C 0029f   374 push	r2
+0d3d0000 //C 002a0   375 push	r3
+0d4d0000 //C 002a1   376 push	r4
+0d5d0000 //C 002a2   377 push	r5
+0d6d0000 //C 002a3   378 push	r6
+020b0000 //C 002a4   380 sz	r0
+11f202c8 //C 002a5   381 jz	s2s_ret
+//R 002a5 #16 s2s_ret 000002c8
+021b0000 //C 002a6   382 sz	r1
+11f202c8 //C 002a7   383 jz	s2s_ret
+//R 002a7 #16 s2s_ret 000002c8
+01520000 //C 002a8   384 mvzl	r5,0		; output byte index
+01620000 //C 002a9   385 mvzl	r6,0		; output word
+01220000 //C 002aa   387 mvzl	r2,0		; input byte index
+//N s2s_cyc S728eea114b27
+0e300000 //C 002ab   388 ld	r3,r0		; pick input word
+023b0000 //C 002ac   389 sz	r3		; is it EOS?
+11f202c2 //C 002ad   390 jz	s2s_fin
+//R 002ad #16 s2s_fin 000002c2
+06414302 //C 002ae   392 getbz	r4,r3,r2	; pick ascii char
+//N s2s_next_char S728eea114b27
+024b0000 //C 002af   393 sz	r4		; check char
+11f202c0 //C 002b0   394 jz	s2s_next_word
+//R 002b0 #16 s2s_next_word 000002c0
+0d0d0000 //C 002b1   396 push	r0
+00000400 //C 002b2   397 mov	r0,r4
+0400029b //C 002b3   398 call	dsp_ascii2seg
+//R 002b3 #24 dsp_ascii2seg 0000029b
+0f0d0000 //C 002b4   399 pop	r0
+07610405 //C 002b5   400 putb	r6,r4,r5	; byte code into word
+01540001 //C 002b6   401 inc	r5		; adv. out byte idx
+01580004 //C 002b7   402 cmp	r5,4		; is it full?
+21f202bd //C 002b8   403 jnz	s2s_not_full
+//R 002b8 #16 s2s_not_full 000002bd
+0c610000 //C 002b9   404 st	r6,r1		; if yes, store word into buffer
+01520000 //C 002ba   405 mvzl	r5,0		; restart word
+01620000 //C 002bb   406 mvzl	r6,0
+01140001 //C 002bc   407 inc	r1		; adv. out buf ptr
+01240001 //C 002bd   409 inc	r2		; adv. in byte idx
+//N s2s_not_full S728eea114b27
+01280004 //C 002be   410 cmp	r2,4
+21f202ae //C 002bf   411 NE jmp	s2s_next_char
+//R 002bf #16 s2s_next_char 000002ae
+01040001 //C 002c0   413 inc	r0		; adv. in word ptr
+//N s2s_next_word S728eea114b27
+01f202aa //C 002c1   414 jmp	s2s_cyc
+//R 002c1 #16 s2s_cyc 000002aa
+025b0000 //C 002c2   416 sz	r5
+//N s2s_fin S728eea114b27
+11f202c6 //C 002c3   417 jz	s2s_word_flushed
+//R 002c3 #16 s2s_word_flushed 000002c6
+0c610000 //C 002c4   419 st	r6,r1
+//N s2s_flush_word S728eea114b27
+01140001 //C 002c5   420 inc	r1
+01320000 //C 002c6   422 mvzl	r3,0
+//N s2s_word_flushed S728eea114b27
+0c310000 //C 002c7   423 st	r3,r1
+0f6d0000 //C 002c8   425 pop	r6
+//N s2s_ret S728eea114b27
+0f5d0000 //C 002c9   426 pop	r5
+0f4d0000 //C 002ca   427 pop	r4
+0f3d0000 //C 002cb   428 pop	r3
+0f2d0000 //C 002cc   429 pop	r2
+0f1d0000 //C 002cd   430 pop	r1
+0f0d0000 //C 002ce   431 pop	r0
+0ffd0000 //C 002cf   432 pop	pc
+//F terminal.asm
+//P Sc3bc5075ac86 _lib_segment_tu_input
+00000001 //C 002d0    85 db	1
+//G tu_proc_esc
+00000000 //C 002d1    86 db	0
+//N tu_esc_buflen Sc3bc5075ac86
+00000000 //C 002d2    87 tu_esc_buffer:	.ds	100	; chars in esc buffer
+//+ 00000064
+//N tu_esc_buffer Sc3bc5075ac86
+0ded0000 //C 00336    93 push	lr
+//N tu_cin Sc3bc5075ac86
+0d0d0000 //C 00337    94 push	r0
+0400016a //C 00338    95 call	input_avail
+//R 00338 #24 input_avail 0000016a
+41f2033f //C 00339    96 NC jmp	tc_false
+//R 00339 #16 tc_false 0000033f
+04000170 //C 0033a    97 call	read
+//R 0033a #24 read 00000170
+020b0000 //C 0033b    98 sz	R0
+11f20342 //C 0033c    99 FALSE	tc_true
+//R 0033c #16 tc_true 00000342
+04000348 //C 0033d   101 call	ti_process_char
+//R 0033d #24 ti_process_char 00000348
+//N tc_handle_esc Sc3bc5075ac86
+01f20343 //C 0033e   102 jmp	tc_ret
+//R 0033e #16 tc_ret 00000343
+01420000 //C 0033f   104 mvzl	r4,0
+//N tc_false Sc3bc5075ac86
+020d0000 //C 00340   105 clc
+01f20343 //C 00341   106 jmp	tc_ret
+//R 00341 #16 tc_ret 00000343
+020c0000 //C 00342   108 sec
+//N tc_true Sc3bc5075ac86
+0f0d0000 //C 00343   110 pop	r0
+//N tc_ret Sc3bc5075ac86
+0ffd0000 //C 00344   111 pop	pc
+0d0d0000 //C 00345   115 push	r0
+//N ti_empty_esc_buffer Sc3bc5075ac86
+0f0d0000 //C 00346   116 pop	r0
+00f00e00 //C 00347   117 ret
+0ded0000 //C 00348   122 push	lr
+//G ti_process_char
+0d0d0000 //C 00349   123 push	r0
+0d1d0000 //C 0034a   124 push	r1
+0d2d0000 //C 0034b   125 push	r2
+011202d2 //C 0034c   126 mvzl	r1,tu_esc_buffer
+//R 0034c #16 tu_esc_buffer 000002d2
+070002d1 //C 0034d   127 ld	r0,tu_esc_buflen
+//R 0034d #16 tu_esc_buflen 000002d1
+020b0000 //C 0034e   128 sz	r0
+21f20356 //C 0034f   129 jnz	tipc_not_empty
+//R 0034f #16 tipc_not_empty 00000356
+0148001b //C 00350   131 cmp	r4,27
+//N tipc_empty Sc3bc5075ac86
+21f20354 //C 00351   132 jnz	tipc_empty_non_esc
+//R 00351 #16 tipc_empty_non_esc 00000354
+040003ca //C 00352   133 call	ti_esc_put
+//R 00352 #24 ti_esc_put 000003ca
+01f203c4 //C 00353   134 jmp	tipc_false
+//R 00353 #16 tipc_false 000003c4
+040003d5 //C 00354   136 call	ti_esc_clean
+//R 00354 #24 ti_esc_clean 000003d5
+//N tipc_empty_non_esc Sc3bc5075ac86
+01f203c2 //C 00355   137 jmp	tipc_true
+//R 00355 #16 tipc_true 000003c2
+0148001b //C 00356   139 cmp	r4,27
+//N tipc_not_empty Sc3bc5075ac86
+21f2035b //C 00357   140 jnz	tipc_not_empty_ok
+//R 00357 #16 tipc_not_empty_ok 0000035b
+040003d5 //C 00358   141 call	ti_esc_clean
+//R 00358 #24 ti_esc_clean 000003d5
+040003ca //C 00359   142 call	ti_esc_put
+//R 00359 #24 ti_esc_put 000003ca
+01f203c4 //C 0035a   143 jmp	tipc_false
+//R 0035a #16 tipc_false 000003c4
+040003ca //C 0035b   145 call	ti_esc_put	; store
+//R 0035b #24 ti_esc_put 000003ca
+//N tipc_not_empty_ok Sc3bc5075ac86
+0e210006 //C 0035c   147 ld	r2,r1,6
+0128004d //C 0035d   148 cmp	r2,'M'
+21f20363 //C 0035e   149 jnz	tipc_nomouse
+//R 0035e #16 tipc_nomouse 00000363
+01080006 //C 0035f   150 cmp	r0,6
+21f20363 //C 00360   151 jnz	tipc_nomouse
+//R 00360 #16 tipc_nomouse 00000363
+0143ffd8 //C 00361   154 mvs	r4,TU_MOUSE
+//R 00361 #16 TU_MOUSE ffffffd8
+//N tipc_mouse Sc3bc5075ac86
+01f203c2 //C 00362   155 jmp	tipc_true
+//R 00362 #16 tipc_true 000003c2
+01080002 //C 00363   158 cmp	r0,2
+//N tipc_nomouse Sc3bc5075ac86
+a1f203c4 //C 00364   159 ULE jmp	tipc_false
+//R 00364 #16 tipc_false 000003c4
+0e210001 //C 00365   161 ld	r2,r1,1
+0128005b //C 00366   162 cmp	r2,0x5b
+11f2036a //C 00367   163 jz	tipc_check
+//R 00367 #16 tipc_check 0000036a
+040003d5 //C 00368   164 call	ti_esc_clean
+//R 00368 #24 ti_esc_clean 000003d5
+01f203c2 //C 00369   165 jmp	tipc_true
+//R 00369 #16 tipc_true 000003c2
+0d0d0000 //C 0036a   167 push	r0
+//N tipc_check Sc3bc5075ac86
+00000400 //C 0036b   168 mov	r0,r4
+04000114 //C 0036c   169 call	isalpha
+//R 0036c #24 isalpha 00000114
+0f0d0000 //C 0036d   170 pop	r0
+41f20385 //C 0036e   171 jnc	tipc_non_alpha
+//R 0036e #16 tipc_non_alpha 00000385
+040003d5 //C 0036f   174 call	ti_esc_clean
+//R 0036f #24 ti_esc_clean 000003d5
+//N tipc_alpha Sc3bc5075ac86
+01480041 //C 00370   175 cmp	r4,'A'
+1143ffff //C 00371   176 EQ mvs	r4,TU_UP
+//R 00371 #16 TU_UP ffffffff
+11f203c2 //C 00372   177 EQ jmp	tipc_true
+//R 00372 #16 tipc_true 000003c2
+01480042 //C 00373   178 cmp	r4,'B'
+1143fffe //C 00374   179 EQ mvs	r4,TU_DOWN
+//R 00374 #16 TU_DOWN fffffffe
+11f203c2 //C 00375   180 EQ jmp	tipc_true
+//R 00375 #16 tipc_true 000003c2
+01480043 //C 00376   181 cmp	r4,'C'
+1143fffc //C 00377   182 EQ mvs	r4,TU_RIGHT
+//R 00377 #16 TU_RIGHT fffffffc
+11f203c2 //C 00378   183 EQ jmp	tipc_true
+//R 00378 #16 tipc_true 000003c2
+01480044 //C 00379   184 cmp	r4,'D'
+1143fffd //C 0037a   185 EQ mvs	r4,TU_LEFT
+//R 0037a #16 TU_LEFT fffffffd
+11f203c2 //C 0037b   186 EQ jmp	tipc_true
+//R 0037b #16 tipc_true 000003c2
+01480048 //C 0037c   187 cmp	r4,'H'
+1143fffb //C 0037d   188 EQ mvs	r4,TU_HOME
+//R 0037d #16 TU_HOME fffffffb
+11f203c2 //C 0037e   189 EQ jmp	tipc_true
+//R 0037e #16 tipc_true 000003c2
+01480046 //C 0037f   190 cmp	r4,'F'
+1143fffa //C 00380   191 EQ mvs	r4,TU_END
+//R 00380 #16 TU_END fffffffa
+11f203c2 //C 00381   192 EQ jmp	tipc_true
+//R 00381 #16 tipc_true 000003c2
+01480045 //C 00382   193 cmp	r4,'E'
+21f203c4 //C 00383   194 NE jmp	tipc_false
+//R 00383 #16 tipc_false 000003c4
+11f203c4 //C 00384   195 EQ jmp	tipc_false
+//R 00384 #16 tipc_false 000003c4
+0148007e //C 00385   197 cmp	r4,'~'
+//N tipc_non_alpha Sc3bc5075ac86
+21f203c4 //C 00386   198 jnz	tipc_false
+//R 00386 #16 tipc_false 000003c4
+010202d2 //C 00387   201 mvzl	r0,tu_esc_buffer
+//R 00387 #16 tu_esc_buffer 000002d2
+//N tipc_tilde Sc3bc5075ac86
+01040002 //C 00388   202 add	r0,2
+0400004f //C 00389   203 call	dtoi
+//R 00389 #24 dtoi 0000004f
+040003d5 //C 0038a   204 call	ti_esc_clean
+//R 0038a #24 ti_esc_clean 000003d5
+01480001 //C 0038b   207 cmp	r4,1
+1143fffb //C 0038c   208 EQ mvs	r4,TU_HOME
+//R 0038c #16 TU_HOME fffffffb
+11f203c2 //C 0038d   209 EQ jmp	tipc_true
+//R 0038d #16 tipc_true 000003c2
+01480002 //C 0038e   210 cmp	r4,2
+1143ffea //C 0038f   211 EQ mvs	r4,TU_INS
+//R 0038f #16 TU_INS ffffffea
+11f203c2 //C 00390   212 EQ jmp	tipc_true
+//R 00390 #16 tipc_true 000003c2
+01480003 //C 00391   213 cmp	r4,3
+1143fff7 //C 00392   214 EQ mvs	r4,TU_DEL
+//R 00392 #16 TU_DEL fffffff7
+11f203c2 //C 00393   215 EQ jmp	tipc_true
+//R 00393 #16 tipc_true 000003c2
+01480004 //C 00394   216 cmp	r4,4
+1143fffa //C 00395   217 EQ mvs	r4,TU_END
+//R 00395 #16 TU_END fffffffa
+11f203c2 //C 00396   218 EQ jmp	tipc_true
+//R 00396 #16 tipc_true 000003c2
+01480005 //C 00397   219 cmp	r4,5
+1143fff9 //C 00398   220 EQ mvs	r4,TU_PGUP
+//R 00398 #16 TU_PGUP fffffff9
+11f203c2 //C 00399   221 EQ jmp	tipc_true
+//R 00399 #16 tipc_true 000003c2
+01480006 //C 0039a   222 cmp	r4,6
+1143fff8 //C 0039b   223 EQ mvs	r4,TU_PGDOWN
+//R 0039b #16 TU_PGDOWN fffffff8
+11f203c2 //C 0039c   224 EQ jmp	tipc_true
+//R 0039c #16 tipc_true 000003c2
+0148000b //C 0039d   225 cmp	r4,11
+1143fff6 //C 0039e   226 EQ mvs	r4,TU_F1
+//R 0039e #16 TU_F1 fffffff6
+11f203c2 //C 0039f   227 EQ jmp	tipc_true
+//R 0039f #16 tipc_true 000003c2
+0148000c //C 003a0   228 cmp	r4,12
+1143fff5 //C 003a1   229 EQ mvs	r4,TU_F2
+//R 003a1 #16 TU_F2 fffffff5
+11f203c2 //C 003a2   230 EQ jmp	tipc_true
+//R 003a2 #16 tipc_true 000003c2
+0148000d //C 003a3   231 cmp	r4,13
+1143fff4 //C 003a4   232 EQ mvs	r4,TU_F3
+//R 003a4 #16 TU_F3 fffffff4
+11f203c2 //C 003a5   233 EQ jmp	tipc_true
+//R 003a5 #16 tipc_true 000003c2
+0148000e //C 003a6   234 cmp	r4,14
+1143fff3 //C 003a7   235 EQ mvs	r4,TU_F4
+//R 003a7 #16 TU_F4 fffffff3
+11f203c2 //C 003a8   236 EQ jmp	tipc_true
+//R 003a8 #16 tipc_true 000003c2
+0148000f //C 003a9   237 cmp	r4,15
+1143fff2 //C 003aa   238 EQ mvs	r4,TU_F5
+//R 003aa #16 TU_F5 fffffff2
+11f203c2 //C 003ab   239 EQ jmp	tipc_true
+//R 003ab #16 tipc_true 000003c2
+01480011 //C 003ac   240 cmp	r4,17
+1143fff1 //C 003ad   241 EQ mvs	r4,TU_F6
+//R 003ad #16 TU_F6 fffffff1
+11f203c2 //C 003ae   242 EQ jmp	tipc_true
+//R 003ae #16 tipc_true 000003c2
+01480012 //C 003af   243 cmp	r4,18
+1143fff0 //C 003b0   244 EQ mvs	r4,TU_F7
+//R 003b0 #16 TU_F7 fffffff0
+11f203c2 //C 003b1   245 EQ jmp	tipc_true
+//R 003b1 #16 tipc_true 000003c2
+01480013 //C 003b2   246 cmp	r4,19
+1143ffef //C 003b3   247 EQ mvs	r4,TU_F8
+//R 003b3 #16 TU_F8 ffffffef
+11f203c2 //C 003b4   248 EQ jmp	tipc_true
+//R 003b4 #16 tipc_true 000003c2
+01480014 //C 003b5   249 cmp	r4,20
+1143ffee //C 003b6   250 EQ mvs	r4,TU_F9
+//R 003b6 #16 TU_F9 ffffffee
+11f203c2 //C 003b7   251 EQ jmp	tipc_true
+//R 003b7 #16 tipc_true 000003c2
+01480015 //C 003b8   252 cmp	r4,21
+1143ffed //C 003b9   253 EQ mvs	r4,TU_F10
+//R 003b9 #16 TU_F10 ffffffed
+11f203c2 //C 003ba   254 EQ jmp	tipc_true
+//R 003ba #16 tipc_true 000003c2
+01480017 //C 003bb   255 cmp	r4,23
+1143ffec //C 003bc   256 EQ mvs	r4,TU_F11
+//R 003bc #16 TU_F11 ffffffec
+11f203c2 //C 003bd   257 EQ jmp	tipc_true
+//R 003bd #16 tipc_true 000003c2
+01480018 //C 003be   258 cmp	r4,24
+1143ffeb //C 003bf   259 EQ mvs	r4,TU_F12
+//R 003bf #16 TU_F12 ffffffeb
+11f203c2 //C 003c0   260 EQ jmp	tipc_true
+//R 003c0 #16 tipc_true 000003c2
+01f203c4 //C 003c1   262 jmp	tipc_false
+//R 003c1 #16 tipc_false 000003c4
+020c0000 //C 003c2   265 sec
+//N tipc_true Sc3bc5075ac86
+01f203c6 //C 003c3   266 jmp	tipc_ret
+//R 003c3 #16 tipc_ret 000003c6
+01420000 //C 003c4   268 mvzl	r4,0
+//N tipc_false Sc3bc5075ac86
+020d0000 //C 003c5   269 clc
+0f2d0000 //C 003c6   271 pop	r2
+//N tipc_ret Sc3bc5075ac86
+0f1d0000 //C 003c7   272 pop	r1
+0f0d0000 //C 003c8   273 pop	r0
+0ffd0000 //C 003c9   274 pop	pc
+0d1d0000 //C 003ca   279 push	r1
+//N ti_esc_put Sc3bc5075ac86
+0d2d0000 //C 003cb   280 push	r2
+070002d1 //C 003cc   281 ld	r0,tu_esc_buflen
+//R 003cc #16 tu_esc_buflen 000002d1
+011202d2 //C 003cd   282 mvzl	r1,tu_esc_buffer
+//R 003cd #16 tu_esc_buffer 000002d2
+09408100 //C 003ce   283 st	r4,r0+,r1
+060002d1 //C 003cf   284 st	r0,tu_esc_buflen
+//R 003cf #16 tu_esc_buflen 000002d1
+01220000 //C 003d0   285 mvzl	r2,0
+08200100 //C 003d1   286 st	r2,r0,r1
+0f2d0000 //C 003d2   287 pop	r2
+0f1d0000 //C 003d3   288 pop	r1
+00f00e00 //C 003d4   289 ret
+0d0d0000 //C 003d5   292 push	r0
+//N ti_esc_clean Sc3bc5075ac86
+01020000 //C 003d6   293 mvzl	r0,0
+060002d1 //C 003d7   294 st	r0,tu_esc_buflen
+//R 003d7 #16 tu_esc_buflen 000002d1
+060002d2 //C 003d8   295 st	r0,tu_esc_buffer
+//R 003d8 #16 tu_esc_buffer 000002d2
+0f0d0000 //C 003d9   296 pop	r0
+00f00e00 //C 003da   297 ret
+0ded0000 //C 003db   304 push	lr
+//G tu_getc
+//G tu_getch
+0d0d0000 //C 003dc   305 push	r0
+01020001 //C 003dd   306 mvzl	r0,1
+04000336 //C 003de   307 call	tu_cin
+//R 003de #24 tu_cin 00000336
+0f0d0000 //C 003df   308 pop	r0
+0ffd0000 //C 003e0   309 pop	pc
+0d0d0000 //C 003e1   315 push	r0
+//G tu_raw
+01020000 //C 003e2   316 mvzl	r0,0
+060002d0 //C 003e3   317 st	r0,tu_proc_esc
+//R 003e3 #16 tu_proc_esc 000002d0
+0f0d0000 //C 003e4   318 pop	r0
+00f00e00 //C 003e5   319 ret
+0d0d0000 //C 003e6   325 push	r0
+//G tu_coocked
+01020001 //C 003e7   326 mvzl	r0,1
+060002d0 //C 003e8   327 st	r0,tu_proc_esc
+//R 003e8 #16 tu_proc_esc 000002d0
+0f0d0000 //C 003e9   328 pop	r0
+00f00e00 //C 003ea   329 ret
+074002d0 //C 003eb   335 ld	r4,tu_proc_esc
+//R 003eb #16 tu_proc_esc 000002d0
+//G tu_is_raw
+024b0000 //C 003ec   336 sz	r4
+120d0000 //C 003ed   337 Z clc
+220c0000 //C 003ee   338 NZ sec
+00f00e00 //C 003ef   339 ret
+//P S78ba9ad254b9 _lib_segment_tu_cursor
+0ded0000 //C 003f0   349 push	lr
+//G tu_save_cursor
+f4000163 //C 003f1   350 ces	eprints
+//R 003f1 #24 eprints 00000163
+0000001b //C 003f2   351 db	27
+0000005b //C 003f3   351 db	91
+00000073 //C 003f4   351 db	115
+00000000 //C 003f5   351 db
+0ffd0000 //C 003f6   352 pop	pc
+0ded0000 //C 003f7   356 push	lr
+//G tu_restore_cursor
+f4000163 //C 003f8   357 ces	eprints
+//R 003f8 #24 eprints 00000163
+0000001b //C 003f9   358 db	27
+0000005b //C 003fa   358 db	91
+00000075 //C 003fb   358 db	117
+00000000 //C 003fc   358 db
+0ffd0000 //C 003fd   359 pop	pc
+0ded0000 //C 003fe   363 push	lr
+//G tu_hide
+f4000163 //C 003ff   364 ces	eprints
+//R 003ff #24 eprints 00000163
+0000001b //C 00400   365 db	27
+0000005b //C 00401   365 db	91
+0000003f //C 00402   365 db	63
+00000032 //C 00403   365 db	50
+00000035 //C 00404   365 db	53
+0000006c //C 00405   365 db	108
+00000000 //C 00406   365 db
+0ffd0000 //C 00407   366 pop	pc
+0ded0000 //C 00408   370 push	lr
+//G tu_show
+f4000163 //C 00409   371 ces	eprints
+//R 00409 #24 eprints 00000163
+0000001b //C 0040a   372 db	27
+0000005b //C 0040b   372 db	91
+0000003f //C 0040c   372 db	63
+00000032 //C 0040d   372 db	50
+00000035 //C 0040e   372 db	53
+00000068 //C 0040f   372 db	104
+00000000 //C 00410   372 db
+0ffd0000 //C 00411   373 pop	pc
+//P Sca2dbea597d2 _lib_segment_tu_clear
+0ded0000 //C 00412   383 push	lr
+//G tu_clear_screen
+f4000163 //C 00413   384 ces	eprints
+//R 00413 #24 eprints 00000163
+0000001b //C 00414   385 db	27
+0000005b //C 00415   385 db	91
+00000032 //C 00416   385 db	50
+0000004a //C 00417   385 db	74
+0000001b //C 00418   385 db	27
+0000005b //C 00419   385 db	91
+00000031 //C 0041a   385 db	49
+0000003b //C 0041b   385 db	59
+00000031 //C 0041c   385 db	49
+00000048 //C 0041d   385 db	72
+00000000 //C 0041e   385 db
+0ffd0000 //C 0041f   386 pop	pc
+0ded0000 //C 00420   390 push	lr
+//G tu_clear_char
+f4000163 //C 00421   391 ces	eprints
+//R 00421 #24 eprints 00000163
+0000001b //C 00422   392 db	27
+0000005b //C 00423   392 db	91
+00000073 //C 00424   392 db	115
+00000020 //C 00425   392 db	32
+0000001b //C 00426   392 db	27
+0000005b //C 00427   392 db	91
+00000075 //C 00428   392 db	117
+00000000 //C 00429   392 db
+0ffd0000 //C 0042a   393 pop	pc
+//P Sf3611ae3f14a _lib_segment_tu_moving
+0ded0000 //C 0042b   404 push	lr
+//G tu_go_left
+0d1d0000 //C 0042c   405 push	r1
+00100000 //C 0042d   406 mov	r1,r0
+f4000169 //C 0042e   407 ces	eprintf
+//R 0042e #24 eprintf 00000169
+0000001b //C 0042f   408 db	27
+0000005b //C 00430   408 db	91
+00000025 //C 00431   408 db	37
+00000064 //C 00432   408 db	100
+00000044 //C 00433   408 db	68
+00000000 //C 00434   408 db
+0f1d0000 //C 00435   409 pop	r1
+0ffd0000 //C 00436   410 pop	pc
+0ded0000 //C 00437   415 push	lr
+//G tu_go_right
+0d1d0000 //C 00438   416 push	r1
+00100000 //C 00439   417 mov	r1,r0
+f4000169 //C 0043a   418 ces	eprintf
+//R 0043a #24 eprintf 00000169
+0000001b //C 0043b   419 db	27
+0000005b //C 0043c   419 db	91
+00000025 //C 0043d   419 db	37
+00000064 //C 0043e   419 db	100
+00000043 //C 0043f   419 db	67
+00000000 //C 00440   419 db
+0f1d0000 //C 00441   420 pop	r1
+0ffd0000 //C 00442   421 pop	pc
+0ded0000 //C 00443   426 push	lr
+//G tu_go_up
+0d1d0000 //C 00444   427 push	r1
+00100000 //C 00445   428 mov	r1,r0
+f4000169 //C 00446   429 ces	eprintf
+//R 00446 #24 eprintf 00000169
+0000001b //C 00447   430 db	27
+0000005b //C 00448   430 db	91
+00000025 //C 00449   430 db	37
+00000064 //C 0044a   430 db	100
+00000041 //C 0044b   430 db	65
+00000000 //C 0044c   430 db
+0f1d0000 //C 0044d   431 pop	r1
+0ffd0000 //C 0044e   432 pop	pc
+0ded0000 //C 0044f   437 push	lr
+//G tu_go_down
+0d1d0000 //C 00450   438 push	r1
+00100000 //C 00451   439 mov	r1,r0
+f4000169 //C 00452   440 ces	eprintf
+//R 00452 #24 eprintf 00000169
+0000001b //C 00453   441 db	27
+0000005b //C 00454   441 db	91
+00000025 //C 00455   441 db	37
+00000064 //C 00456   441 db	100
+00000042 //C 00457   441 db	66
+00000000 //C 00458   441 db
+0f1d0000 //C 00459   442 pop	r1
+0ffd0000 //C 0045a   443 pop	pc
+0ded0000 //C 0045b   449 push	lr
+//G tu_go
+0d1d0000 //C 0045c   450 push	r1
+0d2d0000 //C 0045d   451 push	r2
+00200000 //C 0045e   452 mov	r2,r0
+f4000169 //C 0045f   453 ces	eprintf
+//R 0045f #24 eprintf 00000169
+0000001b //C 00460   454 db	27
+0000005b //C 00461   454 db	91
+00000025 //C 00462   454 db	37
+00000064 //C 00463   454 db	100
+0000003b //C 00464   454 db	59
+00000025 //C 00465   454 db	37
+00000064 //C 00466   454 db	100
+00000048 //C 00467   454 db	72
+00000000 //C 00468   454 db
+0f2d0000 //C 00469   455 pop	r2
+0f1d0000 //C 0046a   456 pop	r1
+0ffd0000 //C 0046b   457 pop	pc
+//P Sfc0f01d3dd45 _lib_segment_tu_color
+00000000 //C 0046c   467 ds	1
+//+ 00000001
+//N _tu_bg_color Sfc0f01d3dd45
+00000000 //C 0046d   469 ds	1
+//+ 00000001
+//N _tu_fg_color Sfc0f01d3dd45
+0ded0000 //C 0046e   474 push	lr
+//G tu_color
+0d0d0000 //C 0046f   475 push	r0
+0d1d0000 //C 00470   476 push	r1
+021b0000 //C 00471   478 sz	r1
+51f2047f //C 00472   479 S1 jmp	set_bg
+//R 00472 #16 set_bg 0000047f
+011b000f //C 00473   481 btst	r1,15
+//N set_fg Sfc0f01d3dd45
+011c0008 //C 00474   482 test	r1,8
+111a001e //C 00475   483 Z plus	r1,30
+211a0052 //C 00476   484 NZ plus	r1,82
+0610046d //C 00477   485 st	r1,_tu_fg_color
+//R 00477 #16 _tu_fg_color 0000046d
+f4000169 //C 00478   486 ces	eprintf
+//R 00478 #24 eprintf 00000169
+0000001b //C 00479   487 db	27
+0000005b //C 0047a   487 db	91
+00000025 //C 0047b   487 db	37
+00000064 //C 0047c   487 db	100
+0000006d //C 0047d   487 db	109
+00000000 //C 0047e   487 db
+020b0000 //C 0047f   489 sz	r0
+//N set_bg Sfc0f01d3dd45
+51f2048e //C 00480   490 S1 jmp	end
+//R 00480 #16 end 0000048e
+010b000f //C 00481   491 btst	r0,15
+010c0008 //C 00482   492 test	r0,8
+110a0028 //C 00483   493 Z plus	r0,40
+210a005c //C 00484   494 NZ plus	r0,92
+00100000 //C 00485   495 mov	r1,r0
+0610046c //C 00486   496 st	r1,_tu_bg_color
+//R 00486 #16 _tu_bg_color 0000046c
+f4000169 //C 00487   497 ces	eprintf
+//R 00487 #24 eprintf 00000169
+0000001b //C 00488   498 db	27
+0000005b //C 00489   498 db	91
+00000025 //C 0048a   498 db	37
+00000064 //C 0048b   498 db	100
+0000006d //C 0048c   498 db	109
+00000000 //C 0048d   498 db
+0f1d0000 //C 0048e   500 pop	r1
+//N end Sfc0f01d3dd45
+0f0d0000 //C 0048f   501 pop	r0
+0ffd0000 //C 00490   502 pop	pc
+0ded0000 //C 00491   507 push	lr
+//G tu_fg
+0d0d0000 //C 00492   508 push	r0
+0d1d0000 //C 00493   509 push	r1
+00100000 //C 00494   510 mov	r1,r0
+0103ffff //C 00495   511 mvs	r0,-1
+0400046e //C 00496   512 call	tu_color
+//R 00496 #24 tu_color 0000046e
+0f1d0000 //C 00497   513 pop	r1
+0f0d0000 //C 00498   514 pop	r0
+0ffd0000 //C 00499   515 pop	pc
+0ded0000 //C 0049a   520 push	lr
+//G tu_bg
+0d0d0000 //C 0049b   521 push	r0
+0d1d0000 //C 0049c   522 push	r1
+0113ffff //C 0049d   523 mvs	r1,-1
+0400046e //C 0049e   524 call	tu_color
+//R 0049e #24 tu_color 0000046e
+0f1d0000 //C 0049f   525 pop	r1
+0f0d0000 //C 004a0   526 pop	r0
+0ffd0000 //C 004a1   527 pop	pc
+0ded0000 //C 004a2   532 push	lr
+//G tu_wob
+f4000163 //C 004a3   533 ces	eprints
+//R 004a3 #24 eprints 00000163
+0000001b //C 004a4   534 db	27
+0000005b //C 004a5   534 db	91
+00000033 //C 004a6   534 db	51
+00000037 //C 004a7   534 db	55
+0000003b //C 004a8   534 db	59
+00000034 //C 004a9   534 db	52
+00000030 //C 004aa   534 db	48
+0000006d //C 004ab   534 db	109
+00000000 //C 004ac   534 db
+0ffd0000 //C 004ad   535 pop	pc
+0ded0000 //C 004ae   540 push	lr
+//G tu_bow
+f4000163 //C 004af   541 ces	eprints
+//R 004af #24 eprints 00000163
+0000001b //C 004b0   542 db	27
+0000005b //C 004b1   542 db	91
+00000033 //C 004b2   542 db	51
+00000030 //C 004b3   542 db	48
+0000003b //C 004b4   542 db	59
+00000034 //C 004b5   542 db	52
+00000037 //C 004b6   542 db	55
+0000006d //C 004b7   542 db	109
+00000000 //C 004b8   542 db
+0ffd0000 //C 004b9   543 pop	pc
+0ded0000 //C 004ba   548 push	lr
+//G tu_gob
+f4000163 //C 004bb   549 ces	eprints
+//R 004bb #24 eprints 00000163
+0000001b //C 004bc   550 db	27
+0000005b //C 004bd   550 db	91
+00000033 //C 004be   550 db	51
+00000032 //C 004bf   550 db	50
+0000003b //C 004c0   550 db	59
+00000034 //C 004c1   550 db	52
+00000030 //C 004c2   550 db	48
+0000006d //C 004c3   550 db	109
+00000000 //C 004c4   550 db
+0ffd0000 //C 004c5   551 pop	pc
+//H 557ad038
+//E
