@@ -22,7 +22,7 @@ AW		= 16
 
 APP		= p2mos
 
-OBJECTS		= sim.p2o uc.p2o
+OBJECTS		= sim.p2o uc.p2o itab.p2o
 LIBS		= plib.p2l
 
 
@@ -44,10 +44,9 @@ emu: all
 
 # Dependencies
 p2mos.p2h: p2mos.asm
-
 sim.p2o: sim.asm defs.asm
-
 uc.p2o: uc.asm defs.asm
+itab.p2o: itab.asm
 
 
 # Tool calling methods
