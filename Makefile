@@ -18,7 +18,6 @@ ISS		= $(TOOLS)/sim.sh
 EMU		= $(TOOLS)/emu.sh
 endif
 
-
 AW		= 16
 
 APP		= p2mos
@@ -26,29 +25,39 @@ APP		= p2mos
 OBJECTS		= sim.p2o uc.p2o
 LIBS		= plib.p2l
 
+
 all: lib $(APP).asc $(APP).cdb
 
-$(APP).p2h: $(APP).asm lib.p2l $(LIBS)
+$(APP).p2h: $(APP).asm defs.asm lib.p2l $(LIBS)
 	php $(TOOLS)/p2as.php -l -o $@ $^
 
 
 lib: lib.p2l
 
-lib.p2l: $(OBJECTS)
+lib.p2l: $(OBJECTS) defs.asm
 	php $(TOOLS)/p2as.php -c -l -dd -o $@ $^
 
 
 emu: all
-	$(TOOLS)/emu.sh $(APP)
+	$(EMU) $(APP)
 
 
+# Dependencies
+p2mos.p2h: p2mos.asm
+
+sim.p2o: sim.asm defs.asm
+
+uc.p2o: uc.asm defs.asm
+
+
+# Tool calling methods
 .SUFFIXES: .asm .asc .cdb .p2h .p2o .p2l
 
 .asm.p2o:
 	php $(TOOLS)/p2as.php -l -c -o $@ $<
 
-.asm.p2h:
-	php $(TOOLS)/p2as.php -l -o $@ $< $(LIB)/plib.p2l
+#.asm.p2h:
+#	php $(TOOLS)/p2as.php -l -o $@ $<
 
 .p2h.asc:
 	php $(TOOLS)/hex2asc.php -m $(AW) $(PMON)/pmon.p2h $< >$@
