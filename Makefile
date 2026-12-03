@@ -1,20 +1,35 @@
 
-P12DEV		= ~/prj/p12dev
+P12DEV		= ../p12dev
 
 TOOLS		= $(P12DEV)/sw/tools
 LIB		= $(P12DEV)/sw/lib
 PMON		= $(P12DEV)/sw/pmon
 
+
+ifeq ($(OS),Windows_NT)
+RM		= php $(TOOLS)/tool.php -rm
+RMR		= php $(TOOLS)/tool.php -rm
+ISS		= $(TOOLS)/sim.bat
+EMU		= $(TOOLS)/emu.bat
+else
+RM		= rm -f
+RMR		= rm -f -r
+ISS		= $(TOOLS)/sim.sh
+EMU		= $(TOOLS)/emu.sh
+endif
+
+
 AW		= 16
 
 APP		= p2mos
 
-OBJECTS		= sim.p2o
+OBJECTS		= sim.p2o uc.p2o
+LIBS		= plib.p2l
 
 all: lib $(APP).asc $(APP).cdb
 
-$(APP).p2h: $(APP).asm $(LIB)/plib.p2l
-	php $(TOOLS)/p2as.php -l -o $@ lib.p2l $^
+$(APP).p2h: $(APP).asm lib.p2l $(LIBS)
+	php $(TOOLS)/p2as.php -l -o $@ $^
 
 
 lib: lib.p2l
@@ -43,6 +58,7 @@ emu: all
 
 
 clean:
-	rm -rf $(APP).p2o $(APP).p2l
-	rm -rf $(APP).p2h $(APP).cdb $(APP).asc $(APP).lst
-	rm -rf *~
+	$(RM) $(APP).p2o $(APP).p2l lib.p2l
+	$(RM) $(APP).p2h $(APP).cdb $(APP).asc $(APP).lst
+	$(RM) *.log *.lst *.p2o
+	$(RM) *~

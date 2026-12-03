@@ -1,6 +1,7 @@
 	.cpu	p2
 
-	
+.include defs.asm
+
 	.seg	uc_save
 uc.save::
 	st	RA,reg_a
