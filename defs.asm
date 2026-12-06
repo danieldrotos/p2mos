@@ -1,5 +1,3 @@
-	.cpu	p2
-
 	.req	IR  , r5
 	.req	BASE, r6
 	.req	RA  , r7
@@ -11,4 +9,3 @@
 	.req	RSP , r11
 	.req	RF  , r12
 	.req	RPSW, r12
-
