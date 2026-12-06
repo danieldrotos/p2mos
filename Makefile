@@ -22,7 +22,7 @@ AW		= 16
 
 APP		= p2mos
 
-OBJECTS		= sim.p2o uc.p2o itab.p2o
+OBJECTS		= sim.p2o uc.p2o itab.p2o infotab.p2o
 LIBS		= plib.p2l
 
 
@@ -47,6 +47,11 @@ p2mos.p2h: p2mos.asm
 sim.p2o: sim.asm defs.inc
 uc.p2o: uc.asm defs.inc
 itab.p2o: itab.asm
+infotab.p2o: infotab.asm
+
+
+infotab.asm: infotab.php infotab.txt
+	php infotab.php >infotab.asm
 
 
 # Tool calling methods
