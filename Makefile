@@ -28,13 +28,13 @@ LIBS		= plib.p2l
 
 all: lib $(APP).asc $(APP).cdb
 
-$(APP).p2h: $(APP).asm defs.asm lib.p2l $(LIBS)
+$(APP).p2h: $(APP).asm lib.p2l $(LIBS)
 	php $(TOOLS)/p2as.php -l -o $@ $^
 
 
 lib: lib.p2l
 
-lib.p2l: $(OBJECTS) defs.asm
+lib.p2l: $(OBJECTS)
 	php $(TOOLS)/p2as.php -c -l -dd -o $@ $^
 
 
@@ -44,8 +44,8 @@ emu: all
 
 # Dependencies
 p2mos.p2h: p2mos.asm
-sim.p2o: sim.asm defs.asm
-uc.p2o: uc.asm defs.asm
+sim.p2o: sim.asm defs.inc
+uc.p2o: uc.asm defs.inc
 itab.p2o: itab.asm
 
 

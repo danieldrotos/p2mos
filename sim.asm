@@ -1,6 +1,6 @@
 	.cpu	p2
 
-	.include defs.asm
+	.include defs.inc
 
 	
 	.seg	sim_start
