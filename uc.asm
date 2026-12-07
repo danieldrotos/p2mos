@@ -59,11 +59,118 @@ uc_fetch::
         .seg    uc_exec_inst
 uc_exec_inst::
         push    lr
-        st      RPC,uc_inst_pc
-        call    uc_fetch
-        ld      pc,IR,uc_itab
+
+	st      RPC,uc_inst_pc		; save PC of inst
+        call    uc_fetch		; fetch inst code
+	st	IR,uc_inst_code		; save code byte
+	
+	ld	r0,IR,infotab		; pick info word
+	zeb	r0			; use addressing mode byte
+	cmp	r0,15
+	ule jmp	amod_ok
+	call	amod_none
+	jmp	jump_exec
+amod_ok:	
+	ld	r0,r0,uc_amod_tab	; call addressing mode calculation
+	call	r0,0
+jump_exec:	
+	ld      pc,IR,uc_itab		; jump to exec part
         .ends
-        
+
+	
+	.seg	uc_decode
+uc_amod_tab::
+	.dd	amod_inv		; 0 
+	.dd	amod_imm		; 1
+	.dd	amod_abs		; 2
+	.dd	amod_zp			; 3
+	.dd	amod_acc		; 4
+	.dd	amod_none		; 5
+	.dd	amod_xi			; 6
+	.dd	amod_yi			; 7
+	.dd	amod_ix			; 8
+	.dd	amod_iy			; 9
+	.dd	amod_zx			; 10
+	.dd	amod_zy			; 11
+	.dd	amod_absx		; 12
+	.dd	amod_absy		; 13
+	.dd	amod_rel		; 14
+	.dd	amod_ind		; 15
+
+amod_inv:
+	push	lr
+	mvzl	ADDR,0
+	pop	pc
+
+amod_imm:
+	push	lr
+	inc	RPC
+	zew	RPC
+	mov	ADDR,RPC
+	inc	RPC
+	zew	RPC
+	pop	pc
+
+amod_abs:
+	push	lr
+	pop	pc
+	
+amod_zp:
+	push	lr
+	pop	pc
+	
+amod_acc:
+	push	lr
+	mvzl	ADDR,0
+	pop	pc
+	
+amod_none::
+	push	lr
+	mvzl	ADDR,0
+	pop	pc
+	
+amod_xi:
+	push	lr
+	pop	pc
+	
+amod_yi:
+	push	lr
+	pop	pc
+	
+amod_ix:
+	push	lr
+	pop	pc
+	
+amod_iy:
+	push	lr
+	pop	pc
+	
+amod_zx:
+	push	lr
+	pop	pc
+	
+amod_zy:
+	push	lr
+	pop	pc
+	
+amod_absx:
+	push	lr
+	pop	pc
+	
+amod_absy:
+	push	lr
+	pop	pc
+	
+amod_rel:
+	push	lr
+	pop	pc
+	
+amod_ind:
+	push	lr
+	pop	pc
+	
+	.ends
+	
 
 ; do one operation accordint to actual state
         .seg    uc_do
@@ -112,8 +219,9 @@ reg_psw::	.dd	0	; register PSW: 8 bit
 
 
         .seg    uc_data
-uc_inst_pc::    .ds     1
-uc_state::      .dd     UC_RUN
+uc_state::      .dd     UC_RUN	; state of CPU
+uc_inst_pc::    .ds     1	; PC of inst (address of 1st byte)
+uc_inst_code::	.ds	1	; code of inst (value of 1st byte)
         .ends
 
 
