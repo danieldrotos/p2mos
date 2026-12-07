@@ -27,7 +27,7 @@
 	  $ca['code']= $code;
 	  $ca['size']= 1;
 	  $ca['tick']= 1;
-	  $ca['amod']= 'none';
+	  $ca['amod']= 'inv';
 	  $w= strtok(" \t,=");
 	  while ($w != '')
 	  {
@@ -72,9 +72,9 @@
     $iw= 0;
     $iw|= $ca['tick']<<16;
     $iw|= $ca['size']<<8;
-    if ($ca['amod'] == 'none')
+    if ($ca['amod'] == 'inv')
       $iw|= 0;
-    
+
     else if ($ca['amod']=='imm' || $ca['amod']=='#' || $ca['amod']=='immed')
     $iw|= 1;
 
@@ -84,6 +84,42 @@
     else if ($ca['amod']=='zp' || $ca['amod']=='z')
     $iw|= 3;
 
+    else if ($ca['amod']=='acc')
+    $iw|= 4;
+    
+    else if ($ca['amod']=='none')
+    $iw|= 5;
+
+    else if ($ca['amod']=='xi') // (ind,x)
+    $iw|= 6;
+    
+    else if ($ca['amod']=='yi') // (ind,y) --not in 6502
+    $iw|= 7;
+    
+    else if ($ca['amod']=='ix') // (ind),x --not in 6502
+    $iw|= 8;
+    
+    else if ($ca['amod']=='iy') // (ind),y
+    $iw|= 9;
+    
+    else if ($ca['amod']=='zx') // zp,x
+    $iw|= 10;
+    
+    else if ($ca['amod']=='zy') // zp,x
+    $iw|= 11;
+    
+    else if ($ca['amod']=='absx') // abs,x
+    $iw|= 12;
+    
+    else if ($ca['amod']=='absy') // abs,y
+    $iw|= 13;
+    
+    else if ($ca['amod']=='rel') // rel
+    $iw|= 14;
+    
+    else if ($ca['amod']=='ind') // indirect
+    $iw|= 15;
+    
     if (($ca['code'] & 0x0f) == 0)
       echo "\n";
     printf("\t.dd\t0x%08x\t; %02x %d %d %s\n",
