@@ -38,6 +38,8 @@
 	      {
 		$ca['tick']= intval($w);
 		$f= false;
+		if ($ca['amod']=='inv')
+		  $ca['amod']= 'none';
 	      }
 	      else
 	      {
