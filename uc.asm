@@ -2,7 +2,26 @@
 
         .include defs.inc
 
+FN	=	0x80
+FS	=	0x80
+FV	=	0x40
+FO	=	0x40
+FB	=	0x10
+FD	=	0x08
+FI	=	0x04
+FZ	=	0x02
+FC	=	0x01
 
+NFN	=	0xff7f
+NFS	=	0xff7f
+NFV	=	0xffbf
+NFO	=	0xffbf
+NFB	=	0xffef
+NFD	=	0xfff7
+NFI	=	0xfffb	
+NFZ	=	0xfffd
+NFC	=	0xfffe
+	
 	.seg	uc_save
 uc_save::
 	st	RA,reg_a
@@ -71,12 +90,24 @@ uc_exec_inst::
 	call	amod_none
 	jmp	jump_exec
 amod_ok:	
-	ld	r0,r0,uc_amod_tab	; call addressing mode calculation
-	call	r0,0
+	ld	r0,r0,uc_amod_tab 	; pick address of amod function 
+	call	r0,0			; call addressing mode calculation
 jump_exec:	
 	ld      pc,IR,uc_itab		; jump to exec part
         .ends
 
+
+	.seg	uc_helpers
+uc_A_nz::
+	sz	RA
+	NZ or	RF,FZ
+	Z and	RF,NFZ
+	test	RF,0x80
+	Z and	RF,NFS
+	NZ or	RF,FS
+	ret
+	.ends
+	
 	
 	.seg	uc_decode
 uc_amod_tab::

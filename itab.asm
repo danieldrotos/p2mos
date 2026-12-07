@@ -172,22 +172,22 @@ uc_itab::
         .dd     inst_NOP
         .dd     inst_NOP
 ; a0-af
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
+        .dd     inst_NOP	; a0
+        .dd     inst_NOP	; a1
+        .dd     inst_NOP	; a2
+        .dd     inst_NOP	; a3
+        .dd     inst_NOP	; a4
+        .dd     inst_NOP	; a5
+        .dd     inst_NOP	; a6
+        .dd     inst_NOP	; a7
+        .dd     inst_NOP	; a8
+        .dd     inst_LDA_imm	; a9
+        .dd     inst_NOP	; aa
+        .dd     inst_NOP	; ab
+        .dd     inst_NOP	; ac
+        .dd     inst_NOP	; ad
+        .dd     inst_NOP	; ae
+        .dd     inst_NOP 	; af
 ; b0-bf
         .dd     inst_NOP
         .dd     inst_NOP
