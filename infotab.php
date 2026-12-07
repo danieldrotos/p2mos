@@ -77,19 +77,21 @@
     if ($ca['amod'] == 'inv')
       $iw|= 0;
 
-    else if ($ca['amod']=='imm' || $ca['amod']=='#' || $ca['amod']=='immed')
+    else if ($ca['amod']=='imm' || // immediate8
+      $ca['amod']=='#' ||
+	$ca['amod']=='immed')
     $iw|= 1;
 
-    else if ($ca['amod']=='abs')
+    else if ($ca['amod']=='abs') // absolute
     $iw|= 2;
 
-    else if ($ca['amod']=='zp' || $ca['amod']=='z')
+    else if ($ca['amod']=='zp' || $ca['amod']=='z') // zero-page
     $iw|= 3;
 
-    else if ($ca['amod']=='acc')
+    else if ($ca['amod']=='acc') // accumulator: no-address
     $iw|= 4;
     
-    else if ($ca['amod']=='none')
+    else if ($ca['amod']=='none') // implied: no-address
     $iw|= 5;
 
     else if ($ca['amod']=='xi') // (ind,x)
@@ -107,7 +109,7 @@
     else if ($ca['amod']=='zx') // zp,x
     $iw|= 10;
     
-    else if ($ca['amod']=='zy') // zp,x
+    else if ($ca['amod']=='zy') // zp,y
     $iw|= 11;
     
     else if ($ca['amod']=='absx') // abs,x
