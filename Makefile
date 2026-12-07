@@ -75,3 +75,4 @@ clean:
 	$(RM) $(APP).p2h $(APP).cdb $(APP).asc $(APP).lst
 	$(RM) *.log *.lst *.p2o
 	$(RM) *~
+	$(RM) infotab.asm
