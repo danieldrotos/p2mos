@@ -15,7 +15,7 @@
 0e 6 3 abs
 0f
 
-10
+10 2 2 rel
 11 5 2 iy
 12
 13
@@ -49,7 +49,7 @@
 2e 6 3 abs
 2f
 
-30
+30 2 2 rel
 31 5 2 iy
 32
 33
@@ -83,7 +83,7 @@
 4e 6 3 abs
 4f
 
-50
+50 2 2 rel
 51 5 2 iy
 52
 53
@@ -112,12 +112,12 @@
 69 2 2 #
 6a 2 1 acc
 6b
-6c
+6c 5 3 ind
 6d 4 3 abs
 6e 6 3 abs
 6f
 
-70
+70 2 2 rel
 71 5 2 iy
 72
 73
@@ -151,13 +151,13 @@
 8e 4 3 abs
 8f
 
-90
+90 2 2 rel
 91 6 2 iy
 92
 93
 94 4 2 zx
 95 4 2 zx
-96
+96 4 2 zy
 97
 98 2 1
 99 5 3 absy
@@ -185,13 +185,13 @@ ad 4 3 abs
 ae 4 3 abs
 af
 
-b0
+b0 2 2 rel
 b1 5 2 iy
 b2
 b3
 b4 4 2 zx
 b5 4 2 zx
-b6
+b6 4 2 zy
 b7
 b8 2 1
 b9 4 3 absy
@@ -219,7 +219,7 @@ cd 4 3 abs
 ce 6 3 abs
 cf
 
-d0
+d0 2 2 rel
 d1 5 2 iy
 d2
 d3
@@ -253,7 +253,7 @@ ed 4 3 abs
 ee 6 3 abs
 ef
 
-f0
+f0 2 2 rel
 f1 5 2 iy
 f2
 f3
