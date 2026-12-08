@@ -204,6 +204,12 @@ amod_absy:
 	
 amod_rel:
 	push	lr
+	ld	ADDR,RPC	; fetch offset
+	inc	RPC
+	zew	RPC
+	seb	ADDR		; offset is int_8
+	add	ADDR,RPC	; added to address of next inst
+	zew	ADDR
 	pop	pc
 	
 amod_ind:
