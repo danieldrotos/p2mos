@@ -149,10 +149,15 @@ amod_abs:
 	inc	RPC
 	zew	RPC
 	putb	ADDR,r0,0
+	zew	ADDR
 	pop	pc
 	
 amod_zp:
 	push	lr
+	ld	ADDR,RPC	; zp address
+	zeb	ADDR		; is always 1 byte
+	inc	RPC
+	zew	RPC
 	pop	pc
 	
 amod_acc:
