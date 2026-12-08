@@ -135,8 +135,6 @@ amod_inv:
 
 amod_imm:
 	push	lr
-	inc	RPC
-	zew	RPC
 	mov	ADDR,RPC
 	inc	RPC
 	zew	RPC
@@ -144,6 +142,13 @@ amod_imm:
 
 amod_abs:
 	push	lr
+	ld	ADDR,RPC	; low byte of addr
+	inc	RPC
+	zew	RPC
+	ld	r0,RPC		; high byte of addr
+	inc	RPC
+	zew	RPC
+	putb	ADDR,r0,0
 	pop	pc
 	
 amod_zp:
