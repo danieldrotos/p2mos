@@ -40,7 +40,7 @@ lib.p2l: $(OBJECTS)
 
 
 emu: all
-	$(EMU) $(APP)
+	"$(EMU)" $(APP)
 
 
 # Dependencies
