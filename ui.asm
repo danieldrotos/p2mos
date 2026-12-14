@@ -47,8 +47,34 @@ ui_interpret::
 
 	mvzl	r0,ui_cmd_line
 
+	ces	estr_eq
+	.dp	"help"
+	C jmp	cmd_help
+	ces	estr_eq
+	.dp	"?"
+	NC jmp	no_help
+cmd_help:
+	ces	eprints
+	.dp	"help,?\n"
+	ces	eprints
+	.dp	"run.start.go\n"
+	ces	eprints
+	.dp	"stop\n"
+	ces	eprints
+	.dp	"pc\n"
+	ces	eprints
+	.dp	"quit,exit\n"
+	pop	pc
+	
+no_help:
 	ces	estr_eq		; RUN, START
 	.dp	"run"
+	C jmp	cmd_run
+	ces	estr_eq
+	.dp	"start"
+	C jmp	cmd_run
+	ces	estr_eq
+	.dp	"go"
 	NC jmp	no_run
 cmd_run:
 	ld	r1,reg_pc
@@ -58,12 +84,6 @@ cmd_run:
 	pop	pc
 
 no_run:	
-	ces	estr_eq
-	.dp	"start"
-	NC jmp	no_start
-	jmp	cmd_run
-
-no_start:	
 	ces	estr_eq		; STOP
 	.dp	"stop"
 	NC jmp	no_stop
@@ -81,7 +101,18 @@ cmd_pc:
 	.dp	"pc 0x%04x\n"
 	pop	pc
 
-no_pc:	
+no_pc:
+	ces	estr_eq
+	.dp	"quit"
+	C jmp	cmd_quit
+	ces	estr_eq
+	.dp	"exit"
+	NC jmp	no_quit
+cmd_quit:
+	call	exit
+	pop	pc
+	
+no_quit:
 	pop	pc
 	.ends
 
