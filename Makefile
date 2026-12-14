@@ -22,7 +22,7 @@ AW		= 16
 
 APP		= p2mos
 
-OBJECTS		= sim.p2o uc.p2o itab.p2o infotab.p2o \
+OBJECTS		= ui.p2o sim.p2o uc.p2o itab.p2o infotab.p2o \
 		  inst_mov.p2o
 LIBS		= plib.p2l
 

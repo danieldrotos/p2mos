@@ -249,7 +249,13 @@ inst_NOP::
         pop     pc
         .ends
         
-        
+
+	.seg	uc_INV
+inst_INV::
+	call	sim_stop
+	pop	pc
+	.ends
+	
         
 	.seg	uc_state
 	;; Content of simulated CPU

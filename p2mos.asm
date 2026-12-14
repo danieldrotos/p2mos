@@ -11,8 +11,9 @@
 	
 	.seg	p2mos_init
 init::
+	call	ui_init
         call    uc_reset
-        call    sim_start
+        call    sim_stop
 	jmp	main
 	.ends
 	
@@ -22,7 +23,12 @@ main::
 main_cycle:
 	mvzl	r0,0
 	call	monitor_by_button
-        call    sim_do
+	ld	r0,sim_run
+	sz	r0
+	getf	r1
+	NZ call	sim_do
+	setf	r1
+	Z call	ui_do
 	jmp	main_cycle
 	.ends
 	

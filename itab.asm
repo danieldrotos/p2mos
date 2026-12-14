@@ -2,276 +2,276 @@
         .seg    uc_itab
 uc_itab::
 ; 00-0f
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
 ; 01-1f
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
 ; 02-2f
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
 ; 03-3f
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
 ; 04-4f
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
 ; 50-5f
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
 ; 60-6f
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
 ; 70-7f
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
 ; 80-8f
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
 ; 90-9f
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
 ; a0-af
-        .dd     inst_NOP	; a0
-        .dd     inst_NOP	; a1
-        .dd     inst_NOP	; a2
-        .dd     inst_NOP	; a3
-        .dd     inst_NOP	; a4
-        .dd     inst_NOP	; a5
-        .dd     inst_NOP	; a6
-        .dd     inst_NOP	; a7
-        .dd     inst_NOP	; a8
+        .dd     inst_INV	; a0
+        .dd     inst_INV	; a1
+        .dd     inst_INV	; a2
+        .dd     inst_INV	; a3
+        .dd     inst_INV	; a4
+        .dd     inst_INV	; a5
+        .dd     inst_INV	; a6
+        .dd     inst_INV	; a7
+        .dd     inst_INV	; a8
         .dd     inst_LDA_imm	; a9
-        .dd     inst_NOP	; aa
-        .dd     inst_NOP	; ab
-        .dd     inst_NOP	; ac
-        .dd     inst_NOP	; ad
-        .dd     inst_NOP	; ae
-        .dd     inst_NOP 	; af
+        .dd     inst_INV	; aa
+        .dd     inst_INV	; ab
+        .dd     inst_INV	; ac
+        .dd     inst_INV	; ad
+        .dd     inst_INV	; ae
+        .dd     inst_INV 	; af
 ; b0-bf
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
 ; c0-cf
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
 ; d0-df
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
 ; e0-ef
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
+        .dd     inst_INV	; e0
+        .dd     inst_INV	; e1
+        .dd     inst_INV	; e2
+        .dd     inst_INV	; e3
+        .dd     inst_INV	; e4
+        .dd     inst_INV	; e5
+        .dd     inst_INV	; e6
+        .dd     inst_INV	; e7
+        .dd     inst_INV	; e8
+        .dd     inst_INV	; e9
+        .dd     inst_NOP	; ea
+        .dd     inst_INV	; eb
+        .dd     inst_INV	; ec
+        .dd     inst_INV	; ed
+        .dd     inst_INV	; ee
+        .dd     inst_INV	; ef
 ; f0-ff
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
-        .dd     inst_NOP
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
+        .dd     inst_INV
         .ends
 
