@@ -47,47 +47,45 @@ ui_interpret::
 
 	mvzl	r0,ui_cmd_line
 
-	ces	estr_eq
+	ces	estr_eq		; RUN, START
 	.dp	"run"
-	C jmp	cmd_run
-
-	ces	estr_eq
-	.dp	"start"
-	C jmp	cmd_run
-
-	ces	estr_eq
-	.dp	"stop"
-	C jmp	cmd_stop
-	
-	ces	estr_eq
-	.dp	"pc"
-	C jmp	cmd_pc
-	
-	pop	pc
-	.ends
-
-
-	.seg	ui_commands
-cmd_run::
+	NC jmp	no_run
+cmd_run:
 	ld	r1,reg_pc
 	ces	eprintf
 	.dp	"Start at 0x%04x\n"
 	call	sim_start
 	pop	pc
 
-cmd_stop::
+no_run:	
+	ces	estr_eq
+	.dp	"start"
+	NC jmp	no_start
+	jmp	cmd_run
+
+no_start:	
+	ces	estr_eq		; STOP
+	.dp	"stop"
+	NC jmp	no_stop
+cmd_stop:
 	call	sim_stop
 	pop	pc
 
-cmd_pc::
+no_stop:	
+	ces	estr_eq		; PC
+	.dp	"pc"
+	NC jmp	no_pc
+cmd_pc:
 	ld	r1,reg_pc
 	ces	eprintf
 	.dp	"pc 0x%04x\n"
 	pop	pc
-	
+
+no_pc:	
+	pop	pc
 	.ends
 
-	
+
 	.seg	ui_data
 ui_inited::
 	.dd	0
