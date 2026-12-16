@@ -155,8 +155,11 @@ cmd_reg:
 	pop	pc
 	
 no_reg:	
-	ces	estr_eq		; QUIT, EXIT
+	ces	estr_eq		; Q, QUIT, EXIT
 	.dp	"quit"
+	C jmp	cmd_quit
+	ces	estr_eq
+	.db	"q"
 	C jmp	cmd_quit
 	ces	estr_eq
 	.dp	"exit"
