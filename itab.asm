@@ -181,7 +181,7 @@ uc_itab::
         .dd     inst_INV	; a6
         .dd     inst_INV	; a7
         .dd     inst_INV	; a8
-        .dd     inst_LDA_imm	; a9
+        .dd     inst_LDA	; a9 LDA imm
         .dd     inst_INV	; aa
         .dd     inst_INV	; ab
         .dd     inst_INV	; ac

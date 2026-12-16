@@ -3,8 +3,8 @@
 	.include defs.inc
 	
 	;; a9 i8
-inst_LDA_imm::
-	ld	RA,BASE,ADDR
+inst_LDA::
+	ld	RA,BASE,ADDR	; read from memory, according to amode
 	call	uc_A_nz
 	pop	pc
 	
