@@ -246,13 +246,33 @@ amod_zy:
 	add	ADDR,RY		; add Y
 	zeb	ADDR		; truncate to 8 bit
 	pop	pc
-	
+
+	;; abs,x
 amod_absx:
 	push	lr
+	ld	ADDR,BASE,RPC	; fetch low byte
+	inc	RPC
+	zew	RPC
+	ld	r0,BASE,RPC	; fetch high byte
+	inc	RPC
+	zew	RPC
+	putb	ADDR,r0,1	; combine them
+	add	ADDR,RX		; index by X
+	zew	ADDR		; result trunced to 16 bits
 	pop	pc
-	
+
+	;; abs,y
 amod_absy:
 	push	lr
+	ld	ADDR,BASE,RPC	; fetch low byte
+	inc	RPC
+	zew	RPC
+	ld	r0,BASE,RPC	; fetch high byte
+	inc	RPC
+	zew	RPC
+	putb	ADDR,r0,1	; combine them
+	add	ADDR,RY		; index by Y
+	zew	ADDR		; result trunced to 16 bits
 	pop	pc
 	
 amod_rel:
