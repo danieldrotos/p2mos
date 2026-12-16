@@ -16,3 +16,9 @@ inst_LDA::
 	call	uc_A_nz
 	pop	pc
 	
+
+inst_LDX::
+	ld	RX,BASE,ADDR	; read from memory, with amode
+	call	uc_X_nz
+	pop	pc
+	

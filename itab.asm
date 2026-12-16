@@ -174,7 +174,7 @@ uc_itab::
 ; a0-af
         .dd     inst_INV	; a0
         .dd     inst_LDA	; a1 LDA (ind,x)
-        .dd     inst_INV	; a2
+        .dd     inst_LDX	; a2 LDX imm
         .dd     inst_INV	; a3
         .dd     inst_INV	; a4
         .dd     inst_LDA	; a5 LDA zp
