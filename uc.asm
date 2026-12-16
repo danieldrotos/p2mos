@@ -226,13 +226,25 @@ amod_iy:
 	add	ADDR,RY		; index by Y
 	zew	ADDR
 	pop	pc
-	
+
+	;; zp,x
 amod_zx:
 	push	lr
+	ld	ADDR,BASE,RPC	; fetch ZP address
+	inc	RPC
+	zew	RPC
+	add	ADDR,RX		; add X
+	zeb	ADDR		; truncate to 8 bit
 	pop	pc
-	
+
+	;; zp,y
 amod_zy:
 	push	lr
+	ld	ADDR,BASE,RPC	; fetch ZP address
+	inc	RPC
+	zew	RPC
+	add	ADDR,RY		; add Y
+	zeb	ADDR		; truncate to 8 bit
 	pop	pc
 	
 amod_absx:
