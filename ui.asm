@@ -40,13 +40,18 @@ ui_do::
 
 
 	.seg	ui_interpret
+delim:	.dp	" \t\r\n"
 ui_interpret::
 	push	lr
 	ces	eprints
 	.dp	"\n"
 
 	mvzl	r0,ui_cmd_line
+	mvzl	r1,delim
+	call	str_tok
+	NC pop	pc
 
+	mov	r0,r4
 	ces	estr_eq
 	.dp	"help"
 	C jmp	cmd_help
@@ -61,7 +66,7 @@ cmd_help:
 	ces	eprints
 	.dp	"stop\n"
 	ces	eprints
-	.dp	"pc\n"
+	.dp	"pc [value]\n"
 	ces	eprints
 	.dp	"quit,exit\n"
 	pop	pc
@@ -96,6 +101,14 @@ no_stop:
 	.dp	"pc"
 	NC jmp	no_pc
 cmd_pc:
+	mvzl	r0,0
+	mvzl	r1,delim
+	call	str_tok
+	NC jmp	pc_noparam
+	mov	r0,r4
+	call	htoi
+	st	r4,reg_pc
+pc_noparam:	
 	ld	r1,reg_pc
 	ces	eprintf
 	.dp	"pc 0x%04x\n"
