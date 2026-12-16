@@ -184,9 +184,19 @@ amod_xi:
 	ld	r0,BASE,r0	; pick high byte
 	putb	ADDR,r0,1	; conbine them
 	pop	pc
-	
+
+	;; (ind,y) -not in 6502
 amod_yi:
 	push	lr
+	ld	r0,BASE,RPC	; read offset
+	inc	RPC
+	zew	RPC
+	add	r0,RY		; add to Y
+	zeb	r0		; truncate to 8 bit
+	ld	ADDR,BASE,r0	; pick low byte
+	inc	r0		; inc addess
+	ld	r0,BASE,r0	; pick high byte
+	putb	ADDR,r0,1	; conbine them
 	pop	pc
 	
 amod_ix:
