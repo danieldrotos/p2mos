@@ -351,18 +351,27 @@ uc_print_regs::
 	mov	r2,r1
 	mov	r3,r1
 	mov	r4,r1
+	mov	r0,r1
+	call	isprint
+	NC mvzl	r4,'.'
 	ces	eprintf
 	.dp	"A= $%02x %3d %+4d %c  "
 	ld	r1,reg_x
 	mov	r2,r1
 	mov	r3,r1
 	mov	r4,r1
+	mov	r0,r1
+	call	isprint
+	NC mvzl	r4,'.'
 	ces	eprintf
 	.dp	"X= $%02x %3d %+4d %c  "
 	ld	r1,reg_y
 	mov	r2,r1
 	mov	r3,r1
 	mov	r4,r1
+	mov	r0,r1
+	call	isprint
+	NC mvzl	r4,'.'
 	ces	eprintf
 	.dp	"Y= $%02x %3d %+4d %c  "
 	ces	eprints
