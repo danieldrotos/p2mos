@@ -52,7 +52,8 @@ ui_interpret::
 	NC pop	pc
 
 	mov	r0,r4
-	ces	estr_eq
+	
+	ces	estr_eq		; HELP
 	.dp	"help"
 	C jmp	cmd_help
 	ces	estr_eq
@@ -62,7 +63,7 @@ cmd_help:
 	ces	eprints
 	.dp	"help,?\n"
 	ces	eprints
-	.dp	"run.start.go [addr]\n"
+	.dp	"run,start,go,r,g [addr]\n"
 	ces	eprints
 	.dp	"stop\n"
 	ces	eprints
@@ -71,8 +72,14 @@ cmd_help:
 	.dp	"quit,exit\n"
 	pop	pc
 	
-no_help:
-	ces	estr_eq		; RUN, START
+no_help:			; RUN, START, GO, R, G
+	ces	estr_eq
+	.db	"r"
+	C jmp	cmd_run
+	ces	estr_eq
+	.db	"g"
+	C jmp	cmd_run
+	ces	estr_eq
 	.dp	"run"
 	C jmp	cmd_run
 	ces	estr_eq
@@ -122,7 +129,7 @@ pc_noparam:
 	.dp	"pc 0x%04x\n"
 	pop	pc
 
-no_pc:
+no_pc:				; QUIT, EXIT
 	ces	estr_eq
 	.dp	"quit"
 	C jmp	cmd_quit
