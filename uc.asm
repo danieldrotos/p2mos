@@ -98,6 +98,7 @@ jump_exec:
 
 
 	.seg	uc_helpers
+	;; Set N.Z flags accouring to A register
 uc_A_nz::
 	sz	RA
 	NZ or	RF,FZ
@@ -148,7 +149,7 @@ amod_abs:
 	ld	r0,RPC		; high byte of addr
 	inc	RPC
 	zew	RPC
-	putb	ADDR,r0,0
+	putb	ADDR,r0,1
 	zew	ADDR
 	pop	pc
 	
