@@ -40,6 +40,15 @@ inst_LDX::
 	pop	pc
 	
 
+	;; 86 zp
+	;; 8e abs
+	;; 96 zp,y
+	
+inst_STX::
+	st	RX,BASE,ADDR	; write to memory at amode address
+	pop	pc
+
+
 	;; a0 imm
 	;; a4 zp
 	;; ac abs
