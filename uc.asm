@@ -287,6 +287,20 @@ amod_rel:
 	
 amod_ind:
 	push	lr
+	ld	r0,BASE,RPC	; fetch low of ind.addr
+	inc	RPC
+	zew	RPC
+	ld	r1,BASE,RPC	; fetch high of ind.addr
+	inc	RPC
+	zew	RPC
+	putb	r0,r1,1		; combine in r0
+	zew	r0
+	ld	ADDR,BASE,r0	; low byte of addr
+	inc	r0
+	zew	r0
+	ld	r0,BASE,r0	; high byte of addr
+	putb	ADDR,r0,1	; combine
+	zew	ADDR
 	pop	pc
 	
 	.ends
