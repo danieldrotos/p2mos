@@ -117,6 +117,16 @@ uc_X_nz::
 	test	RX,0x80
 	NZ or	RF,FS
 	ret
+
+	;; Set N.Z flags accouring to X register
+uc_Y_nz::
+	and	RF,NFZ
+	sz	RY
+	Z or	RF,FZ
+	and	RF,NFS
+	test	RY,0x80
+	NZ or	RF,FS
+	ret
 	.ends
 	
 	

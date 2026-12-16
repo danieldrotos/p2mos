@@ -28,3 +28,14 @@ inst_LDX::
 	call	uc_X_nz
 	pop	pc
 	
+
+	;; a0 imm
+	;; a4 zp
+	;; ac abs
+	;; b4 zp,x
+	;; bc abs,x
+inst_LDY::
+	ld	RY,BASE,ADDR	; read from memory, with amode
+	call	uc_Y_nz
+	pop	pc
+	
