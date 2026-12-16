@@ -103,16 +103,32 @@ run_noparam:
 	call	sim_start
 	pop	pc
 
-no_run:	
-	ces	estr_eq		; STOP
+no_run:				; STEP, S
+	ces	estr_eq
+	.dp	"s"
+	C jmp	cmd_step
+	ces	estr_eq
+	.dp	"step"
+	N jmp	no_step
+cmd_step:
+	ld	r1,reg_pc
+	ces	eprintf
+	.dp	"Step at 0x%04x\n"
+	call	uc_load
+	call	sim_exec_step
+	call	uc_save
+	pop	pc
+	
+no_step:			; STOP
+	ces	estr_eq		
 	.dp	"stop"
 	NC jmp	no_stop
 cmd_stop:
 	call	sim_stop
 	pop	pc
 
-no_stop:	
-	ces	estr_eq		; PC
+no_stop:			; PC
+	ces	estr_eq
 	.dp	"pc"
 	NC jmp	no_pc
 cmd_pc:
