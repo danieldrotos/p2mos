@@ -142,7 +142,7 @@ uc_itab::
         .dd     inst_STA	; 81 STA (ind,x)
         .dd     inst_INV	; 82
         .dd     inst_INV	; 83
-        .dd     inst_INV	; 84
+        .dd     inst_STY	; 84 STY zp
         .dd     inst_INV	; 85
         .dd     inst_STX	; 86 STX zp
         .dd     inst_INV	; 87
@@ -150,7 +150,7 @@ uc_itab::
         .dd     inst_INV	; 89
         .dd     inst_INV	; 8a
         .dd     inst_INV	; 8b
-        .dd     inst_INV	; 8c
+        .dd     inst_STY	; 8c STY abs
         .dd     inst_STA	; 8d STA abs
         .dd     inst_STX	; 8e STX abs
         .dd     inst_INV	; 8f
@@ -159,7 +159,7 @@ uc_itab::
         .dd     inst_STA	; 91 STA (ind),y
         .dd     inst_INV	; 92
         .dd     inst_INV	; 93
-        .dd     inst_INV	; 94
+        .dd     inst_STY	; 94 STY zp,x
         .dd     inst_STA	; 95 STA zp,x
         .dd     inst_STX	; 96 STX zp,y
         .dd     inst_INV	; 97

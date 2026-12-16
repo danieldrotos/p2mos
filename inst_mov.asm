@@ -54,8 +54,18 @@ inst_STX::
 	;; ac abs
 	;; b4 zp,x
 	;; bc abs,x
+	
 inst_LDY::
 	ld	RY,BASE,ADDR	; read from memory, with amode
 	call	uc_Y_nz
 	pop	pc
+
+
+	;; 84 zp
+	;; 86 abs
+	;; 94 zp,x
 	
+inst_STY::
+	st	RY,BASE,ADDR	; write to memory at amode address
+	pop	pc
+
