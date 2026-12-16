@@ -189,22 +189,22 @@ uc_itab::
         .dd     inst_INV	; ae
         .dd     inst_INV 	; af
 ; b0-bf
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
+        .dd     inst_LDA	; b0
+        .dd     inst_LDA	; b1 LDA (ind),y
+        .dd     inst_INV	; b2
+        .dd     inst_INV	; b3
+        .dd     inst_INV	; b4
+        .dd     inst_LDA	; b5 LDA zp,x
+        .dd     inst_INV	; b6
+        .dd     inst_INV	; b7
+        .dd     inst_INV	; b8
+        .dd     inst_LDA	; b9 LDA abs,y
+        .dd     inst_INV	; ba
+        .dd     inst_INV	; bb
+        .dd     inst_INV	; bc
+        .dd     inst_LDA	; bd LDA abs,x
+        .dd     inst_INV	; be
+        .dd     inst_INV	; bf
 ; c0-cf
         .dd     inst_INV
         .dd     inst_INV
