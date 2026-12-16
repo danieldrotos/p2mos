@@ -100,11 +100,11 @@ jump_exec:
 	.seg	uc_helpers
 	;; Set N.Z flags accouring to A register
 uc_A_nz::
+	and	RF,NFZ
 	sz	RA
-	NZ or	RF,FZ
-	Z and	RF,NFZ
-	test	RF,0x80
-	Z and	RF,NFS
+	Z or	RF,FZ
+	and	RF,NFS
+	test	RA,0x80
 	NZ or	RF,FS
 	ret
 	.ends
@@ -343,7 +343,48 @@ inst_INV::
 	pop	pc
 	.ends
 	
-        
+
+        .seg	uc_print_regs
+uc_print_regs::
+	push	lr
+	ld	r1,reg_a
+	mov	r2,r1
+	mov	r3,r1
+	mov	r4,r1
+	ces	eprintf
+	.dp	"A= $%02x %3d %+4d %c  "
+	ld	r1,reg_x
+	mov	r2,r1
+	mov	r3,r1
+	mov	r4,r1
+	ces	eprintf
+	.dp	"X= $%02x %3d %+4d %c  "
+	ld	r1,reg_y
+	mov	r2,r1
+	mov	r3,r1
+	mov	r4,r1
+	ces	eprintf
+	.dp	"Y= $%02x %3d %+4d %c  "
+	ces	eprints
+	.dp	"\n"
+	ld	r1,reg_p
+	ces	eprintf
+	.dp	"P= %8b\n"
+	ces	eprints
+	.dp	"   NV BDIZC\n"
+	ld	r1,reg_s
+	ces	eprintf
+	.dp	"S= $%02x\n"
+	ld	r1,reg_pc
+	ces	eprintf
+	.dp	"PC=$%04x    "
+	ld	r1,BASE,r1
+	zeb	r1
+	ces	eprintf
+	.dp	"$%02x\n"
+	pop	pc
+
+	
 	.seg	uc_state
 	;; Content of simulated CPU
 reg_a::		.dd	0	; register A: 8 bit

@@ -72,8 +72,8 @@ cmd_help:
 	.dp	"quit,exit\n"
 	pop	pc
 	
-no_help:			; RUN, START, GO, R, G
-	ces	estr_eq
+no_help:			
+	ces	estr_eq		; RUN, START, GO, R, G
 	.db	"r"
 	C jmp	cmd_run
 	ces	estr_eq
@@ -103,8 +103,8 @@ run_noparam:
 	call	sim_start
 	pop	pc
 
-no_run:				; STEP, S
-	ces	estr_eq
+no_run:				
+	ces	estr_eq		; STEP, S
 	.dp	"s"
 	C jmp	cmd_step
 	ces	estr_eq
@@ -119,16 +119,16 @@ cmd_step:
 	call	uc_save
 	pop	pc
 	
-no_step:			; STOP
-	ces	estr_eq		
+no_step:			
+	ces	estr_eq		; STOP
 	.dp	"stop"
 	NC jmp	no_stop
 cmd_stop:
 	call	sim_stop
 	pop	pc
 
-no_stop:			; PC
-	ces	estr_eq
+no_stop:		
+	ces	estr_eq		; PC
 	.dp	"pc"
 	NC jmp	no_pc
 cmd_pc:
@@ -145,8 +145,16 @@ pc_noparam:
 	.dp	"pc 0x%04x\n"
 	pop	pc
 
-no_pc:				; QUIT, EXIT
-	ces	estr_eq
+no_pc:
+	ces	estr_eq		; REG
+	.dp	"reg"
+	NC jmp	no_reg
+cmd_reg:
+	call	uc_print_regs
+	pop	pc
+	
+no_reg:	
+	ces	estr_eq		; QUIT, EXIT
 	.dp	"quit"
 	C jmp	cmd_quit
 	ces	estr_eq

@@ -21,15 +21,19 @@ endif
 AW		= 16
 
 APP		= p2mos
+TEST		= test
 
 OBJECTS		= ui.p2o sim.p2o uc.p2o itab.p2o infotab.p2o \
 		  inst_mov.p2o
 LIBS		= plib.p2l
 
 
-all: lib $(APP).asc $(APP).cdb
+all: lib $(APP).asc $(APP).cdb $(TEST).asc $(TEST).cdb
 
 $(APP).p2h: $(APP).asm lib.p2l $(LIBS)
+	php $(TOOLS)/p2as.php -l -o $@ $^
+
+$(TEST).p2h: $(TEST).asm
 	php $(TOOLS)/p2as.php -l -o $@ $^
 
 
@@ -40,11 +44,15 @@ lib.p2l: $(OBJECTS)
 
 
 emu: all
-	"$(EMU)" $(APP)
+	"$(EMU)" $(APP) $(TEST)
+
+iss: all
+	"$(ISS)" $(APP) $(TEST)
 
 
 # Dependencies
 p2mos.p2h: p2mos.asm
+test.p2h: test.asm
 sim.p2o: sim.asm defs.inc
 uc.p2o: uc.asm defs.inc
 itab.p2o: itab.asm
