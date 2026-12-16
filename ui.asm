@@ -62,7 +62,7 @@ cmd_help:
 	ces	eprints
 	.dp	"help,?\n"
 	ces	eprints
-	.dp	"run.start.go\n"
+	.dp	"run.start.go [addr]\n"
 	ces	eprints
 	.dp	"stop\n"
 	ces	eprints
@@ -82,6 +82,14 @@ no_help:
 	.dp	"go"
 	NC jmp	no_run
 cmd_run:
+	mvzl	r0,0
+	mvzl	r1,delim
+	call	str_tok
+	NC jmp	run_noparam
+	mov	r0,r4
+	call	htoi
+	st	r4,reg_pc
+run_noparam:	
 	ld	r1,reg_pc
 	ces	eprintf
 	.dp	"Start at 0x%04x\n"
