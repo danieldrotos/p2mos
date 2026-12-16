@@ -17,6 +17,17 @@ inst_LDA::
 	pop	pc
 	
 
+	;; 81 (ind,x)
+	;; 8d abs
+	;; 95 zp,x
+	;; 99 abs,y
+	;; 9d abs,x
+	
+inst_STA::
+	st	RA,BASE,ADDR	; write to memory at amode address
+	pop	pc
+
+	
 	;; a2 imm
 	;; a6 zp
 	;; ae abs

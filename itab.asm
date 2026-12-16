@@ -138,39 +138,39 @@ uc_itab::
         .dd     inst_INV
         .dd     inst_INV
 ; 80-8f
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
+        .dd     inst_INV	; 80
+        .dd     inst_STA	; 81 STA (ind,x)
+        .dd     inst_INV	; 82
+        .dd     inst_INV	; 83
+        .dd     inst_INV	; 84
+        .dd     inst_INV	; 85
+        .dd     inst_INV	; 86
+        .dd     inst_INV	; 87
+        .dd     inst_INV	; 88
+        .dd     inst_INV	; 89
+        .dd     inst_INV	; 8a
+        .dd     inst_INV	; 8b
+        .dd     inst_INV	; 8c
+        .dd     inst_STA	; 8d STA abs
+        .dd     inst_INV	; 8e
+        .dd     inst_INV	; 8f
 ; 90-9f
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
+        .dd     inst_INV	; 90
+        .dd     inst_STA	; 91 STA (ind),y
+        .dd     inst_INV	; 92
+        .dd     inst_INV	; 93
+        .dd     inst_INV	; 94
+        .dd     inst_STA	; 95 STA zp,x
+        .dd     inst_INV	; 96
+        .dd     inst_INV	; 97
+        .dd     inst_INV	; 98
+        .dd     inst_STA	; 99 STA abs,y
+        .dd     inst_INV	; 9a
+        .dd     inst_INV	; 9b
+        .dd     inst_INV	; 9c
+        .dd     inst_STA	; 9d STA abs,x
+        .dd     inst_INV	; 9e
+        .dd     inst_INV	; 9f
 ; a0-af
         .dd     inst_LDY	; a0 LDY imm
         .dd     inst_LDA	; a1 LDA (ind,x)
