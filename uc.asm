@@ -183,6 +183,7 @@ amod_xi:
 	inc	r0		; inc addess
 	ld	r0,BASE,r0	; pick high byte
 	putb	ADDR,r0,1	; conbine them
+	zew	ADDR
 	pop	pc
 
 	;; (ind,y) -not in 6502
@@ -197,14 +198,33 @@ amod_yi:
 	inc	r0		; inc addess
 	ld	r0,BASE,r0	; pick high byte
 	putb	ADDR,r0,1	; conbine them
+	zew	ADDR
 	pop	pc
-	
+
+	;; (ind),x -not in 6502
 amod_ix:
 	push	lr
+	ld	r0,BASE,RPC	; fetch zp address
+	zeb	r0
+	ld	ADDR,BASE,r0	; pick low byte
+	inc	r0
+	ld	r0,BASE,r0	; pick high byte
+	putb	ADDR,r0,1	; combine them
+	add	ADDR,RX		; index by X
+	zew	ADDR
 	pop	pc
-	
+
+	;; (ind),y
 amod_iy:
 	push	lr
+	ld	r0,BASE,RPC	; fetch zp address
+	zeb	r0
+	ld	ADDR,BASE,r0	; pick low byte
+	inc	r0
+	ld	r0,BASE,r0	; pick high byte
+	putb	ADDR,r0,1	; combine them
+	add	ADDR,RY		; index by Y
+	zew	ADDR
 	pop	pc
 	
 amod_zx:
