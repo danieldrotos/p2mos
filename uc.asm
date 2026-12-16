@@ -143,10 +143,10 @@ amod_imm:
 
 amod_abs:
 	push	lr
-	ld	ADDR,RPC	; low byte of addr
+	ld	ADDR,BASE,RPC	; low byte of addr
 	inc	RPC
 	zew	RPC
-	ld	r0,RPC		; high byte of addr
+	ld	r0,BASE,RPC		; high byte of addr
 	inc	RPC
 	zew	RPC
 	putb	ADDR,r0,1
@@ -155,7 +155,7 @@ amod_abs:
 	
 amod_zp:
 	push	lr
-	ld	ADDR,RPC	; zp address
+	ld	ADDR,BASE,RPC	; zp address
 	zeb	ADDR		; is always 1 byte
 	inc	RPC
 	zew	RPC
@@ -170,7 +170,8 @@ amod_none::
 	push	lr
 	mvzl	ADDR,0
 	pop	pc
-	
+
+	;; (ind,x)
 amod_xi:
 	push	lr
 	pop	pc
@@ -205,7 +206,7 @@ amod_absy:
 	
 amod_rel:
 	push	lr
-	ld	ADDR,RPC	; fetch offset
+	ld	ADDR,BASE,RPC	; fetch offset
 	inc	RPC
 	zew	RPC
 	seb	ADDR		; offset is int_8
