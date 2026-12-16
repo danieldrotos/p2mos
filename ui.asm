@@ -117,6 +117,7 @@ cmd_step:
 	call	uc_load
 	call	sim_exec_step
 	call	uc_save
+	call	uc_print_regs
 	pop	pc
 	
 no_step:			

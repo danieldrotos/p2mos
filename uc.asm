@@ -367,7 +367,7 @@ uc_print_regs::
 	.dp	"Y= $%02x %3d %+4d %c  "
 	ces	eprints
 	.dp	"\n"
-	ld	r1,reg_p
+	ld	r1,reg_f
 	ces	eprintf
 	.dp	"P= %8b\n"
 	ces	eprints
