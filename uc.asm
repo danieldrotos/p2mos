@@ -146,7 +146,7 @@ amod_abs:
 	ld	ADDR,BASE,RPC	; low byte of addr
 	inc	RPC
 	zew	RPC
-	ld	r0,BASE,RPC		; high byte of addr
+	ld	r0,BASE,RPC	; high byte of addr
 	inc	RPC
 	zew	RPC
 	putb	ADDR,r0,1
@@ -174,6 +174,15 @@ amod_none::
 	;; (ind,x)
 amod_xi:
 	push	lr
+	ld	r0,BASE,RPC	; read offset
+	inc	RPC
+	zew	RPC
+	add	r0,RX		; add to X
+	zeb	r0		; truncate to 8 bit
+	ld	ADDR,BASE,r0	; pick low byte
+	inc	r0		; inc addess
+	ld	r0,BASE,r0	; pick high byte
+	putb	ADDR,r0,1	; conbine them
 	pop	pc
 	
 amod_yi:
