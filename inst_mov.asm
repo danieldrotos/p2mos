@@ -4,7 +4,7 @@
 	
 	;; a9 i8
 inst_LDA_imm::
-	ld	RA,ADDR
+	ld	RA,BASE,ADDR
 	call	uc_A_nz
 	pop	pc
 	
