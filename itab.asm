@@ -178,7 +178,7 @@ uc_itab::
         .dd     inst_INV	; a3
         .dd     inst_INV	; a4
         .dd     inst_LDA	; a5 LDA zp
-        .dd     inst_INV	; a6
+        .dd     inst_LDX	; a6 LDX zp
         .dd     inst_INV	; a7
         .dd     inst_INV	; a8
         .dd     inst_LDA	; a9 LDA imm
@@ -186,7 +186,7 @@ uc_itab::
         .dd     inst_INV	; ab
         .dd     inst_INV	; ac
         .dd     inst_LDA	; ad LDA abs
-        .dd     inst_INV	; ae
+        .dd     inst_LDX	; ae LDX abs
         .dd     inst_INV 	; af
 ; b0-bf
         .dd     inst_LDA	; b0
@@ -195,7 +195,7 @@ uc_itab::
         .dd     inst_INV	; b3
         .dd     inst_INV	; b4
         .dd     inst_LDA	; b5 LDA zp,x
-        .dd     inst_INV	; b6
+        .dd     inst_LDX	; b6 LDX zp,y
         .dd     inst_INV	; b7
         .dd     inst_INV	; b8
         .dd     inst_LDA	; b9 LDA abs,y
@@ -203,7 +203,7 @@ uc_itab::
         .dd     inst_INV	; bb
         .dd     inst_INV	; bc
         .dd     inst_LDA	; bd LDA abs,x
-        .dd     inst_INV	; be
+        .dd     inst_LDX	; be LDX abs,y
         .dd     inst_INV	; bf
 ; c0-cf
         .dd     inst_INV

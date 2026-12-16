@@ -4,7 +4,7 @@
 
 	;; a1 (ind,x)
 	;; a5 zp
-	;; a9 i8
+	;; a9 imm
 	;; ad abs
 	;; b1 (ind),y
 	;; b5 zp,x
@@ -17,6 +17,12 @@ inst_LDA::
 	pop	pc
 	
 
+	;; a2 imm
+	;; a6 zp
+	;; ae abs
+	;; b6 zp,y
+	;; be abs,y
+	
 inst_LDX::
 	ld	RX,BASE,ADDR	; read from memory, with amode
 	call	uc_X_nz
