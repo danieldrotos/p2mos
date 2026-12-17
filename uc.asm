@@ -2,6 +2,8 @@
 
         .include defs.inc
 
+	;; NV-B.DIZC
+	;; 8421 8421
 FN	=	0x80
 FS	=	0x80
 FV	=	0x40
@@ -12,6 +14,9 @@ FI	=	0x04
 FZ	=	0x02
 FC	=	0x01
 
+FNZ	=	0x82
+NFNZ	=	0xff7d
+	
 NFN	=	0xff7f
 NFS	=	0xff7f
 NFV	=	0xffbf
@@ -100,30 +105,27 @@ jump_exec:
 	.seg	uc_helpers
 	;; Set N.Z flags accouring to A register
 uc_A_nz::
-	and	RF,NFZ
+	and	RF,NFNZ
 	sz	RA
 	Z or	RF,FZ
-	and	RF,NFS
 	test	RA,0x80
 	NZ or	RF,FS
 	ret
 
 	;; Set N.Z flags accouring to X register
 uc_X_nz::
-	and	RF,NFZ
+	and	RF,NFNZ
 	sz	RX
 	Z or	RF,FZ
-	and	RF,NFS
 	test	RX,0x80
 	NZ or	RF,FS
 	ret
 
 	;; Set N.Z flags accouring to X register
 uc_Y_nz::
-	and	RF,NFZ
+	and	RF,NFNZ
 	sz	RY
 	Z or	RF,FZ
-	and	RF,NFS
 	test	RY,0x80
 	NZ or	RF,FS
 	ret
@@ -351,12 +353,6 @@ no_idle:
         .ends
         
         
-        .seg    uc_NOP
-inst_NOP::
-        pop     pc
-        .ends
-        
-
 	.seg	uc_INV
 inst_INV::
 	call	sim_stop

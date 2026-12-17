@@ -19,22 +19,22 @@ uc_itab::
         .dd     inst_INV
         .dd     inst_INV
 ; 01-1f
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
+        .dd     inst_INV	; 10
+        .dd     inst_INV	; 11
+        .dd     inst_INV	; 12
+        .dd     inst_INV	; 13
+        .dd     inst_INV	; 14
+        .dd     inst_INV	; 15
+        .dd     inst_INV	; 16
+        .dd     inst_INV	; 17
+        .dd     inst_CLC	; 18 CLC
+        .dd     inst_INV	; 19
+        .dd     inst_INV	; 1a
+        .dd     inst_INV	; 1b
+        .dd     inst_INV	; 1c
+        .dd     inst_INV	; 1d
+        .dd     inst_INV	; 1e
+        .dd     inst_INV	; 1f
 ; 02-2f
         .dd     inst_INV
         .dd     inst_INV
