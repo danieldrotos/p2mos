@@ -246,7 +246,7 @@ uc_itab::
         .dd     inst_INV	; e3
         .dd     inst_INV	; e4
         .dd     inst_INV	; e5
-        .dd     inst_INV	; e6
+        .dd     inst_INC	; e6 INC zp
         .dd     inst_INV	; e7
         .dd     inst_INV	; e8
         .dd     inst_INV	; e9
@@ -254,7 +254,7 @@ uc_itab::
         .dd     inst_INV	; eb
         .dd     inst_INV	; ec
         .dd     inst_INV	; ed
-        .dd     inst_INV	; ee
+        .dd     inst_INC	; ee INC abs
         .dd     inst_INV	; ef
 ; f0-ff
         .dd     inst_INV	; f0
@@ -263,7 +263,7 @@ uc_itab::
         .dd     inst_INV	; f3
         .dd     inst_INV	; f4
         .dd     inst_INV	; f5
-        .dd     inst_INV	; f6
+        .dd     inst_INC	; f6 INC zp,x
         .dd     inst_INV	; f7
         .dd     inst_SED	; f8 SED
         .dd     inst_INV	; f9
@@ -271,7 +271,7 @@ uc_itab::
         .dd     inst_INV	; fb
         .dd     inst_INV	; fc
         .dd     inst_INV	; fd
-        .dd     inst_INV	; fe
+        .dd     inst_INC	; fe INC abs,x
         .dd     inst_INV	; ff
         .ends
 

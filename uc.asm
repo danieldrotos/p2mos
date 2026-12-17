@@ -129,6 +129,42 @@ uc_Y_nz::
 	test	RY,0x80
 	NZ or	RF,FS
 	ret
+
+	;; Set N.Z flags accouring to R0 register
+uc_R0_nz::
+	and	RF,NFNZ
+	sz	r0
+	Z or	RF,FZ
+	test	r0,0x80
+	NZ or	RF,FS
+	ret
+
+	;; Set N.Z flags accouring to R1 register
+uc_R1_nz::
+	and	RF,NFNZ
+	sz	r1
+	Z or	RF,FZ
+	test	r1,0x80
+	NZ or	RF,FS
+	ret
+
+	;; Set N.Z flags accouring to R2 register
+uc_R2_nz::
+	and	RF,NFNZ
+	sz	r2
+	Z or	RF,FZ
+	test	r2,0x80
+	NZ or	RF,FS
+	ret
+
+	;; Set N.Z flags accouring to R3 register
+uc_R3_nz::
+	and	RF,NFNZ
+	sz	r3
+	Z or	RF,FZ
+	test	r3,0x80
+	NZ or	RF,FS
+	ret
 	.ends
 	
 	
