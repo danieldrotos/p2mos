@@ -2,22 +2,22 @@
         .seg    uc_itab
 uc_itab::
 ; 00-0f
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
+        .dd     inst_INV	; 00
+        .dd     inst_INV	; 01
+        .dd     inst_INV	; 02
+        .dd     inst_INV	; 03
+        .dd     inst_INV	; 04
+        .dd     inst_INV	; 05
+        .dd     inst_INV	; 06
+        .dd     inst_INV	; 07
+        .dd     inst_INV	; 08
+        .dd     inst_INV	; 09
+        .dd     inst_INV	; 0a
+        .dd     inst_INV	; 0b
+        .dd     inst_INV	; 0c
+        .dd     inst_INV	; 0d
+        .dd     inst_INV	; 0e
+        .dd     inst_INV	; 0f
 ; 01-1f
         .dd     inst_INV	; 10
         .dd     inst_INV	; 11
@@ -36,37 +36,37 @@ uc_itab::
         .dd     inst_INV	; 1e
         .dd     inst_INV	; 1f
 ; 02-2f
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
+        .dd     inst_INV	; 20
+        .dd     inst_AND	; 21 AND (ind,x)
+        .dd     inst_INV	; 22
+        .dd     inst_INV	; 23
+        .dd     inst_INV	; 24
+        .dd     inst_AND	; 25 AND zp
+        .dd     inst_INV	; 26
+        .dd     inst_INV	; 27
+        .dd     inst_INV	; 28
+        .dd     inst_AND	; 29 AND imm
+        .dd     inst_INV	; 2a
+        .dd     inst_INV	; 2b
+        .dd     inst_INV	; 2c
+        .dd     inst_AND	; 2d AND abs
+        .dd     inst_INV	; 2e
+        .dd     inst_INV	; 2f
 ; 03-3f
         .dd     inst_INV	; 30
-        .dd     inst_INV	; 31
+        .dd     inst_AND	; 31 AND (ind),y
         .dd     inst_INV	; 32
         .dd     inst_INV	; 33
         .dd     inst_INV	; 34
-        .dd     inst_INV	; 35
+        .dd     inst_AND	; 35 AND zp,x
         .dd     inst_INV	; 36
         .dd     inst_INV	; 37
         .dd     inst_SEC	; 38 SEC
-        .dd     inst_INV	; 39
+        .dd     inst_AND	; 39 AND abs,y
         .dd     inst_INV	; 3a
         .dd     inst_INV	; 3b
         .dd     inst_INV	; 3c
-        .dd     inst_INV	; 3d
+        .dd     inst_INV	; 3d AND abs,x
         .dd     inst_INV	; 3e
         .dd     inst_INV	; 3f
 ; 04-4f

@@ -68,7 +68,14 @@ inst_DEY::
 	pop	pc
 
 
-	;;
+	;; 21 (ind,x)
+	;; 25 zp
+	;; 29 imm
+	;; 2d abs
+	;; 31 (ind),y
+	;; 35 zp,x
+	;; 39 abs,y
+	;; 3d abs,x
 
 inst_AND::
 	ld	r0,BASE,ADDR
