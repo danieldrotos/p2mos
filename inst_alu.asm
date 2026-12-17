@@ -3,9 +3,11 @@
 	.include defs.inc
 
 
-	;; ea zp
+	;; e6 zp
 	;; ee abs
 	;; f6 zp,x
+	;; fe abs,x
+	
 inst_INC::
 	ld	r0,BASE,ADDR
 	inc	r0
