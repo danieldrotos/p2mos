@@ -70,22 +70,22 @@ uc_itab::
         .dd     inst_INV	; 3e
         .dd     inst_INV	; 3f
 ; 04-4f
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
+        .dd     inst_INV	; 40
+        .dd     inst_INV	; 41
+        .dd     inst_INV	; 42
+        .dd     inst_INV	; 43
+        .dd     inst_INV	; 44
+        .dd     inst_INV	; 45
+        .dd     inst_INV	; 46
+        .dd     inst_INV	; 47
+        .dd     inst_INV	; 48
+        .dd     inst_INV	; 49
+        .dd     inst_INV	; 4a
+        .dd     inst_INV	; 4b
+        .dd     inst_INV	; 4c
+        .dd     inst_INV	; 4d
+        .dd     inst_INV	; 4e
+        .dd     inst_INV	; 4f
 ; 50-5f
         .dd     inst_INV	; 50
         .dd     inst_INV	; 51
@@ -104,22 +104,22 @@ uc_itab::
         .dd     inst_INV	; 5e
         .dd     inst_INV	; 5f
 ; 60-6f
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
+        .dd     inst_INV	; 60
+        .dd     inst_INV	; 61
+        .dd     inst_INV	; 62
+        .dd     inst_INV	; 63
+        .dd     inst_INV	; 64
+        .dd     inst_INV	; 65
+        .dd     inst_INV	; 66
+        .dd     inst_INV	; 67
+        .dd     inst_INV	; 68
+        .dd     inst_INV	; 69
+        .dd     inst_INV	; 6a
+        .dd     inst_INV	; 6b
+        .dd     inst_INV	; 6c
+        .dd     inst_INV	; 6d
+        .dd     inst_INV	; 6e
+        .dd     inst_INV	; 6f
 ; 70-7f
         .dd     inst_INV	; 70
         .dd     inst_INV	; 71
