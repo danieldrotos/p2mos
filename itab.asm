@@ -53,22 +53,22 @@ uc_itab::
         .dd     inst_INV
         .dd     inst_INV
 ; 03-3f
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
+        .dd     inst_INV	; 30
+        .dd     inst_INV	; 31
+        .dd     inst_INV	; 32
+        .dd     inst_INV	; 33
+        .dd     inst_INV	; 34
+        .dd     inst_INV	; 35
+        .dd     inst_INV	; 36
+        .dd     inst_INV	; 37
+        .dd     inst_SEC	; 38 SEC
+        .dd     inst_INV	; 39
+        .dd     inst_INV	; 3a
+        .dd     inst_INV	; 3b
+        .dd     inst_INV	; 3c
+        .dd     inst_INV	; 3d
+        .dd     inst_INV	; 3e
+        .dd     inst_INV	; 3f
 ; 04-4f
         .dd     inst_INV
         .dd     inst_INV
@@ -87,22 +87,22 @@ uc_itab::
         .dd     inst_INV
         .dd     inst_INV
 ; 50-5f
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
+        .dd     inst_INV	; 50
+        .dd     inst_INV	; 51
+        .dd     inst_INV	; 52
+        .dd     inst_INV	; 53
+        .dd     inst_INV	; 54
+        .dd     inst_INV	; 55
+        .dd     inst_INV	; 56
+        .dd     inst_INV	; 57
+        .dd     inst_CLI	; 58 CLI
+        .dd     inst_INV	; 59
+        .dd     inst_INV	; 5a
+        .dd     inst_INV	; 5b
+        .dd     inst_INV	; 5c
+        .dd     inst_INV	; 5d
+        .dd     inst_INV	; 5e
+        .dd     inst_INV	; 5f
 ; 60-6f
         .dd     inst_INV
         .dd     inst_INV
@@ -121,22 +121,22 @@ uc_itab::
         .dd     inst_INV
         .dd     inst_INV
 ; 70-7f
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
+        .dd     inst_INV	; 70
+        .dd     inst_INV	; 71
+        .dd     inst_INV	; 72
+        .dd     inst_INV	; 73
+        .dd     inst_INV	; 74
+        .dd     inst_INV	; 75
+        .dd     inst_INV	; 76
+        .dd     inst_INV	; 77
+        .dd     inst_SEI	; 78 SEI
+        .dd     inst_INV	; 79
+        .dd     inst_INV	; 7a
+        .dd     inst_INV	; 7b
+        .dd     inst_INV	; 7c
+        .dd     inst_INV	; 7d
+        .dd     inst_INV	; 7e
+        .dd     inst_INV	; 7f
 ; 80-8f
         .dd     inst_INV	; 80
         .dd     inst_STA	; 81 STA (ind,x)
@@ -197,7 +197,7 @@ uc_itab::
         .dd     inst_LDA	; b5 LDA zp,x
         .dd     inst_LDX	; b6 LDX zp,y
         .dd     inst_INV	; b7
-        .dd     inst_INV	; b8
+        .dd     inst_CLV	; b8 CLV
         .dd     inst_LDA	; b9 LDA abs,y
         .dd     inst_TSX	; ba TSX
         .dd     inst_INV	; bb
@@ -223,22 +223,22 @@ uc_itab::
         .dd     inst_INV
         .dd     inst_INV
 ; d0-df
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
+        .dd     inst_INV	; d0
+        .dd     inst_INV	; d1
+        .dd     inst_INV	; d2
+        .dd     inst_INV	; d3
+        .dd     inst_INV	; d4
+        .dd     inst_INV	; d5
+        .dd     inst_INV	; d6
+        .dd     inst_INV	; d7
+        .dd     inst_CLD	; d8 CLD
+        .dd     inst_INV	; d9
+        .dd     inst_INV	; da
+        .dd     inst_INV	; db
+        .dd     inst_INV	; dc
+        .dd     inst_INV	; dd
+        .dd     inst_INV	; de
+        .dd     inst_INV	; df
 ; e0-ef
         .dd     inst_INV	; e0
         .dd     inst_INV	; e1
@@ -257,21 +257,21 @@ uc_itab::
         .dd     inst_INV	; ee
         .dd     inst_INV	; ef
 ; f0-ff
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
+        .dd     inst_INV	; f0
+        .dd     inst_INV	; f1
+        .dd     inst_INV	; f2
+        .dd     inst_INV	; f3
+        .dd     inst_INV	; f4
+        .dd     inst_INV	; f5
+        .dd     inst_INV	; f6
+        .dd     inst_INV	; f7
+        .dd     inst_SED	; f8 SED
+        .dd     inst_INV	; f9
+        .dd     inst_INV	; fa
+        .dd     inst_INV	; fb
+        .dd     inst_INV	; fc
+        .dd     inst_INV	; fd
+        .dd     inst_INV	; fe
+        .dd     inst_INV	; ff
         .ends
 
