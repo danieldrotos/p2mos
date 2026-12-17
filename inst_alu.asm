@@ -66,3 +66,33 @@ inst_DEY::
 	zeb	RY
 	call	uc_Y_nz
 	pop	pc
+
+
+	;;
+
+inst_AND::
+	ld	r0,BASE,ADDR
+	and	RA,r0
+	zeb	RA
+	call	uc_A_nz
+	pop	pc
+
+	
+	;;
+
+inst_EOR::
+	ld	r0,BASE,ADDR
+	xor	RA,r0
+	zeb	RA
+	call	uc_A_nz
+	pop	pc
+
+
+	;;
+
+inst_ORA::
+	ld	r0,BASE,ADDR
+	or	RA,r0
+	zeb	RA
+	call	uc_A_nz
+	pop	pc
