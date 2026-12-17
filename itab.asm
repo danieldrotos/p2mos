@@ -206,22 +206,22 @@ uc_itab::
         .dd     inst_LDX	; be LDX abs,y
         .dd     inst_INV	; bf
 ; c0-cf
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
-        .dd     inst_INV
+        .dd     inst_INV	; c0
+        .dd     inst_INV	; c1
+        .dd     inst_INV	; c2
+        .dd     inst_INV	; c3
+        .dd     inst_INV	; c4
+        .dd     inst_INV	; c5
+        .dd     inst_INV	; c6
+        .dd     inst_INV	; c7
+        .dd     inst_INY	; c8 INY
+        .dd     inst_INV	; c9
+        .dd     inst_INV	; ca
+        .dd     inst_INV	; cb
+        .dd     inst_INV	; cc
+        .dd     inst_INV	; cd
+        .dd     inst_INV	; ce
+        .dd     inst_INV	; cf
 ; d0-df
         .dd     inst_INV	; d0
         .dd     inst_INV	; d1
@@ -248,7 +248,7 @@ uc_itab::
         .dd     inst_INV	; e5
         .dd     inst_INC	; e6 INC zp
         .dd     inst_INV	; e7
-        .dd     inst_INV	; e8
+        .dd     inst_INX	; e8 INX
         .dd     inst_INV	; e9
         .dd     inst_NOP	; ea
         .dd     inst_INV	; eb

@@ -16,3 +16,20 @@ inst_INC::
 	call	uc_R0_nz
 	pop	pc
 	
+
+	;; e8
+
+inst_INX::
+	inc	RX
+	zeb	RX
+	call	uc_X_nz
+	pop	pc
+
+	
+	;; c8
+
+inst_INY::
+	inc	RY
+	zeb	RY
+	call	uc_Y_nz
+	pop	pc
