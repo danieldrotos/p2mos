@@ -102,8 +102,15 @@ inst_EOR::
 	pop	pc
 
 
+	;; 01 (ind,x)
+	;; 05 zp
 	;; 09 imm
-
+	;; 0d abs
+	;; 11 (ind),y
+	;; 15 zp,x
+	;; 19 abs,y
+	;; 1d abs,x
+	
 inst_ORA::
 	ld	r0,BASE,ADDR
 	or	RA,r0

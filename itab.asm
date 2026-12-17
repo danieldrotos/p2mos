@@ -3,36 +3,36 @@
 uc_itab::
 ; 00-0f
         .dd     inst_INV	; 00
-        .dd     inst_INV	; 01
+        .dd     inst_ORA	; 01 ORA (ind,x)
         .dd     inst_INV	; 02
         .dd     inst_INV	; 03
         .dd     inst_INV	; 04
-        .dd     inst_INV	; 05
+        .dd     inst_ORA	; 05 ORA zp
         .dd     inst_INV	; 06
         .dd     inst_INV	; 07
         .dd     inst_INV	; 08
-        .dd     inst_INV	; 09
+        .dd     inst_ORA	; 09 ORA imm
         .dd     inst_INV	; 0a
         .dd     inst_INV	; 0b
         .dd     inst_INV	; 0c
-        .dd     inst_INV	; 0d
+        .dd     inst_ORA	; 0d ORA abs
         .dd     inst_INV	; 0e
         .dd     inst_INV	; 0f
 ; 01-1f
         .dd     inst_INV	; 10
-        .dd     inst_INV	; 11
+        .dd     inst_ORA	; 11 ORA (ind),y
         .dd     inst_INV	; 12
         .dd     inst_INV	; 13
         .dd     inst_INV	; 14
-        .dd     inst_INV	; 15
+        .dd     inst_ORA	; 15 ORA zp,x
         .dd     inst_INV	; 16
         .dd     inst_INV	; 17
         .dd     inst_CLC	; 18 CLC
-        .dd     inst_INV	; 19
+        .dd     inst_ORA	; 19 ORA abs,y
         .dd     inst_INV	; 1a
         .dd     inst_INV	; 1b
         .dd     inst_INV	; 1c
-        .dd     inst_INV	; 1d
+        .dd     inst_ORA	; 1d ORA abs,x
         .dd     inst_INV	; 1e
         .dd     inst_INV	; 1f
 ; 02-2f
