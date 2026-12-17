@@ -148,7 +148,7 @@ uc_itab::
         .dd     inst_INV	; 87
         .dd     inst_INV	; 88
         .dd     inst_INV	; 89
-        .dd     inst_INV	; 8a
+        .dd     inst_TXA	; 8a TXA
         .dd     inst_INV	; 8b
         .dd     inst_STY	; 8c STY abs
         .dd     inst_STA	; 8d STA abs
@@ -163,9 +163,9 @@ uc_itab::
         .dd     inst_STA	; 95 STA zp,x
         .dd     inst_STX	; 96 STX zp,y
         .dd     inst_INV	; 97
-        .dd     inst_INV	; 98
+        .dd     inst_TYA	; 98 TYA
         .dd     inst_STA	; 99 STA abs,y
-        .dd     inst_INV	; 9a
+        .dd     inst_TXS	; 9a TXS
         .dd     inst_INV	; 9b
         .dd     inst_INV	; 9c
         .dd     inst_STA	; 9d STA abs,x
@@ -182,7 +182,7 @@ uc_itab::
         .dd     inst_INV	; a7
         .dd     inst_INV	; a8
         .dd     inst_LDA	; a9 LDA imm
-        .dd     inst_INV	; aa
+        .dd     inst_TAX	; aa TAX
         .dd     inst_INV	; ab
         .dd     inst_LDY	; ac LDY abs
         .dd     inst_LDA	; ad LDA abs
@@ -199,7 +199,7 @@ uc_itab::
         .dd     inst_INV	; b7
         .dd     inst_INV	; b8
         .dd     inst_LDA	; b9 LDA abs,y
-        .dd     inst_INV	; ba
+        .dd     inst_TSX	; ba TSX
         .dd     inst_INV	; bb
         .dd     inst_LDY	; bc LDY abs,x
         .dd     inst_LDA	; bd LDA abs,x

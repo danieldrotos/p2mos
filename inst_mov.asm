@@ -69,3 +69,41 @@ inst_STY::
 	st	RY,BASE,ADDR	; write to memory at amode address
 	pop	pc
 
+
+	;; 98
+
+inst_TYA::
+	mov	RA,RY
+	call	uc_A_nz
+	pop	pc
+
+
+	;; aa
+
+inst_TAX::
+	mov	RX,RA
+	call	uc_X_nz
+	pop	pc
+
+
+	;; ba
+
+inst_TSX::
+	mov	RX,RS
+	call	uc_X_nz
+	pop	pc
+
+
+	;; 8a
+
+inst_TXA::
+	mov	RA,RX
+	call	uc_A_nz
+	pop	pc
+
+
+	;; 9a
+
+inst_TXS::
+	mov	RS,RX
+	pop	pc
