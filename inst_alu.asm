@@ -33,3 +33,36 @@ inst_INY::
 	zeb	RY
 	call	uc_Y_nz
 	pop	pc
+
+	
+
+	;; c6 zp
+	;; ce abs
+	;; d6 zp,x
+	;; de abs,x
+	
+inst_DEC::
+	ld	r0,BASE,ADDR
+	dec	r0
+	zeb	r0
+	st	r0,BASE,ADDR
+	call	uc_R0_nz
+	pop	pc
+	
+
+	;; ca
+
+inst_DEX::
+	dec	RX
+	zeb	RX
+	call	uc_X_nz
+	pop	pc
+
+	
+	;; 88
+
+inst_DEY::
+	dec	RY
+	zeb	RY
+	call	uc_Y_nz
+	pop	pc
