@@ -84,8 +84,15 @@ inst_AND::
 	call	uc_A_nz
 	pop	pc
 
-	
-	;;
+
+	;; 41 (ind,x)
+	;; 45 zp
+	;; 49 imm
+	;; 4d abs
+	;; 51 (ind),y
+	;; 55 zp,x
+	;; 59 abs,y
+	;; 5d abs,x
 
 inst_EOR::
 	ld	r0,BASE,ADDR
@@ -95,7 +102,7 @@ inst_EOR::
 	pop	pc
 
 
-	;;
+	;; 09 imm
 
 inst_ORA::
 	ld	r0,BASE,ADDR

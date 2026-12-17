@@ -71,36 +71,36 @@ uc_itab::
         .dd     inst_INV	; 3f
 ; 04-4f
         .dd     inst_INV	; 40
-        .dd     inst_INV	; 41
+        .dd     inst_EOR	; 41 EOR (ind,x)
         .dd     inst_INV	; 42
         .dd     inst_INV	; 43
         .dd     inst_INV	; 44
-        .dd     inst_INV	; 45
+        .dd     inst_EOR	; 45 EOR zp
         .dd     inst_INV	; 46
         .dd     inst_INV	; 47
         .dd     inst_INV	; 48
-        .dd     inst_INV	; 49
+        .dd     inst_EOR	; 49 EOR imm
         .dd     inst_INV	; 4a
         .dd     inst_INV	; 4b
         .dd     inst_INV	; 4c
-        .dd     inst_INV	; 4d
+        .dd     inst_EOR	; 4d EOR abs
         .dd     inst_INV	; 4e
         .dd     inst_INV	; 4f
 ; 50-5f
         .dd     inst_INV	; 50
-        .dd     inst_INV	; 51
+        .dd     inst_EOR	; 51 EOR (ind),y
         .dd     inst_INV	; 52
         .dd     inst_INV	; 53
         .dd     inst_INV	; 54
-        .dd     inst_INV	; 55
+        .dd     inst_EOR	; 55 EOR zp,x
         .dd     inst_INV	; 56
         .dd     inst_INV	; 57
         .dd     inst_CLI	; 58 CLI
-        .dd     inst_INV	; 59
+        .dd     inst_EOR	; 59 EOR abs,y
         .dd     inst_INV	; 5a
         .dd     inst_INV	; 5b
         .dd     inst_INV	; 5c
-        .dd     inst_INV	; 5d
+        .dd     inst_EOR	; 5d EOR abs,x
         .dd     inst_INV	; 5e
         .dd     inst_INV	; 5f
 ; 60-6f
