@@ -117,3 +117,65 @@ inst_ORA::
 	zeb	RA
 	call	uc_A_nz
 	pop	pc
+
+
+inst_ADC::
+	ld	r0,BASE,ADDR
+	test	RF,FD
+	jnz	adc_bcd
+adc_bin:
+	test	RF,FC
+	Z clc
+	NZ sec
+	mov	r1,RA		; op1= R1
+	adc	RA,r0		; op2= R0
+
+	and	RF,NFSOZC
+	test	RA,0x100
+	NZ or	RF,FC
+
+	;; O = ~(op1 ^ op2) & (op1 ^ res)
+	xor	R0,R1		; op2= op2^op1 -> R0
+	not	R0		; ~R0
+	xor	R1,RA		; op1= op1^res -> R1
+	and	R0,R1		; R0[7] -> O
+	test	R0,0x80
+	NZ or	RF,FO
+
+	jmp	adc_ret
+
+adc_bcd:
+	mov	r1,RA
+	and	r0,0xff0f
+	and	r1,0xff0f
+	test	RF,FC
+	Z clc
+	NZ sec
+	adc	r0,r1
+	mvzl	r3,0
+	cmp	r0,9
+	UGT plus r0,6
+	UGT mvzl r3,0x10
+	and	r0,0xf
+	mov	r2,r0
+	ld	r0,BASE,ADDR
+	mov	r1,RA
+	and	r0,0xfff0
+	and	r1,0xfff0
+	add	r0,r1
+	add	r0,r3
+	and	r0,0xfff0
+	cmp	r0,0x90
+	UGT plus r0,0x60
+	and	r0,r2
+	mov	RA,r0
+
+	and	RF,NFSOZC
+	test	r0,0x100
+	NZ or	RF,FC
+	;; TODO: set O flag
+adc_ret:
+	zeb	RA
+	call	uc_A_nz
+	pop	pc
+	
