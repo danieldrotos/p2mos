@@ -1,271 +1,271 @@
-00 7 1
-01 6 2 xi
+00 7 1 BRK
+01 6 2 ORA xi
 02
 03
 04
-05 3 2 zp
-06 5 2 zp
+05 3 2 ORA zp
+06 5 2 ASL zp
 07
-08 3 1
-09 2 2 #
-0a 2 1 acc
+08 3 1 PHP
+09 2 2 ORA #
+0a 2 1 ASL acc
 0b
 0c
-0d 4 3 abs
-0e 6 3 abs
+0d 4 3 ORA abs
+0e 6 3 ASL abs
 0f
 
-10 2 2 rel
-11 5 2 iy
+10 2 2 BPL rel
+11 5 2 ORA iy
 12
 13
 14
-15 4 2 zx
-16 6 2 zx
+15 4 2 ORA zx
+16 6 2 ASL zx
 17
-18 2 1
-19 4 3 absy
+18 2 1 CLC
+19 4 3 ORA absy
 1a
 1b
 1c
-1d 4 3 absx
-1e 7 3 absx
+1d 4 3 ORA absx
+1e 7 3 ASL absx
 1f
 
-20 6 3 abs
-21 6 2 xi
+20 6 3 JSR abs
+21 6 2 AND xi
 22
 23
-24 3 2 zp
-25 3 2 zp
-26 5 2 zp
+24 3 2 BIT zp
+25 3 2 AND zp
+26 5 2 ROL zp
 27
-28 4 1
-29 2 2 
-2a 2 1 acc
+28 4 1 PLP
+29 2 2 AND #
+2a 2 1 ROL acc
 2b
-2c 4 3 abs
-2d 4 3 abs
-2e 6 3 abs
+2c 4 3 BIT abs
+2d 4 3 AND abs
+2e 6 3 ROL abs
 2f
 
-30 2 2 rel
-31 5 2 iy
+30 2 2 BMI rel
+31 5 2 AND iy
 32
 33
 34
-35 4 2 zx
-36 6 2 zx
+35 4 2 AND zx
+36 6 2 ROL zx
 37
-38 2 1
-39 4 3 absy
+38 2 1 SEC
+39 4 3 AND absy
 3a
 3b
 3c
-3d 4 3 absx
-3e 7 3 absx
+3d 4 3 AND absx
+3e 7 3 ROL absx
 3f
 
-40 6 1
-41 6 2 xi
+40 6 1 RTI
+41 6 2 EOR xi
 42
 43
 44
-45 3 2 zp
-46
+45 3 2 EOR zp
+46 5 2 LSR zp
 47
-48 3 1
-49 2 2 #
-4a 2 1 acc
+48 3 1 PHA
+49 2 2 EOR #
+4a 2 1 LSR acc
 4b
-4c 3 3 abs
-4d 4 3 abs
-4e 6 3 abs
+4c 3 3 JMP abs
+4d 4 3 EOR abs
+4e 6 3 LSR abs
 4f
 
-50 2 2 rel
-51 5 2 iy
+50 2 2 BVC rel
+51 5 2 EOR iy
 52
 53
 54
-55 4 2 zx
-56 6 2 zx
+55 4 2 EOR zx
+56 6 2 LSR zx
 57
-58 2 1
-59 4 3 absy
+58 2 1 CLI
+59 4 3 EOR absy
 5a
 5b
 5c
-5d 4 3 absx
-5e 7 3 absx
+5d 4 3 EOR absx
+5e 7 3 LSR absx
 5f
 
-60 6 1
-61 6 2 xi
+60 6 1 RTS
+61 6 2 ADC xi
 62
 63
 64
-65 3 2 zp
-66 5 2 zp
+65 3 2 ADC zp
+66 5 2 ROR zp
 67
-68 4 1
-69 2 2 #
-6a 2 1 acc
+68 4 1 PLA
+69 2 2 ADC #
+6a 2 1 ROR acc
 6b
-6c 5 3 ind
-6d 4 3 abs
-6e 6 3 abs
+6c 5 3 JMP ind
+6d 4 3 ADC abs
+6e 6 3 ROR abs
 6f
 
-70 2 2 rel
-71 5 2 iy
+70 2 2 BVS rel
+71 5 2 ADC iy
 72
 73
 74
-75 4 2 zx
-76 6 2 zx
+75 4 2 ADC zx
+76 6 2 ROR zx
 77
-78 2 1
-79 4 3 absy
+78 2 1 SEI
+79 4 3 ADC absy
 7a
 7b
 7c
-7d 4 3 absx
-7e 7 3 absx
+7d 4 3 ADC absx
+7e 7 3 ROR absx
 7f
 
 80
-81 6 2 xi
+81 6 2 STA xi
 82
 83
-84 3 2 zp
-85 3 2 zp
-86 3 2 zp
+84 3 2 STY zp
+85 3 2 STA zp
+86 3 2 STY zp
 87
-88 2 1
+88 2 1 DEY
 89
-8a 2 1
+8a 2 1 TXA
 8b
-8c 4 3 abs
-8d 4 3 abs
-8e 4 3 abs
+8c 4 3 STY abs
+8d 4 3 STA abs
+8e 4 3 STY abs
 8f
 
-90 2 2 rel
-91 6 2 iy
+90 2 2 BCC rel
+91 6 2 STA iy
 92
 93
-94 4 2 zx
-95 4 2 zx
-96 4 2 zy
+94 4 2 STY zx
+95 4 2 STA zx
+96 4 2 STY zy
 97
-98 2 1
-99 5 3 absy
-9a 2 1
+98 2 1 TYA
+99 5 3 STA absy
+9a 2 1 TXS
 9b
 9c
-9d 5 3 absx
+9d 5 3 STA absx
 9e
 9f
 
-a0 2 2 #
-a1 6 2 xi
-a2 2 2 #
+a0 2 2 LDY #
+a1 6 2 LDA xi
+a2 2 2 LDX #
 a3
-a4 3 2 zp
-a5 3 2 zp
-a6 3 2 zp
+a4 3 2 LDY zp
+a5 3 2 LDA zp
+a6 3 2 LDX zp
 a7
-a8 2 1
-a9 2 2 #
-aa 2 1
+a8 2 1 TAY
+a9 2 2 LDA #
+aa 2 1 TAX
 ab
-ac 4 3 abs
-ad 4 3 abs
-ae 4 3 abs
+ac 4 3 LDY abs
+ad 4 3 LDA abs
+ae 4 3 LDX abs
 af
 
-b0 2 2 rel
-b1 5 2 iy
+b0 2 2 BCS rel
+b1 5 2 LDA iy
 b2
 b3
-b4 4 2 zx
-b5 4 2 zx
-b6 4 2 zy
+b4 4 2 LDY zx
+b5 4 2 LDA zx
+b6 4 2 LDX zy
 b7
-b8 2 1
-b9 4 3 absy
-ba 2 1
+b8 2 1 CLV
+b9 4 3 LDA absy
+ba 2 1 TSX
 bb
-bc 4 3 absx
-bd 4 3 absx
-be 4 3 absy
+bc 4 3 LDY absx
+bd 4 3 LDA absx
+be 4 3 LDX absy
 bf
 
-c0 2 2 #
-c1 6 2 xi
+c0 2 2 CPY #
+c1 6 2 CMP xi
 c2
 c3
-c4 3 2 zp
-c5 3 2 zp
-c6 5 2 zp
+c4 3 2 CPY zp
+c5 3 2 CMP zp
+c6 5 2 DEC zp
 c7
-c8 2 1
-c9 2 2 #
-ca 2 1
+c8 2 1 INY
+c9 2 2 CMP #
+ca 2 1 DEX
 cb
-cc 4 3 abs
-cd 4 3 abs
-ce 6 3 abs
+cc 4 3 CPY abs
+cd 4 3 CMP abs
+ce 6 3 DEC abs
 cf
 
-d0 2 2 rel
-d1 5 2 iy
+d0 2 2 BNE rel
+d1 5 2 CMP iy
 d2
 d3
 d4
-d5 4 2 zx
-d6 6 2 zx
+d5 4 2 CMP zx
+d6 6 2 DEC zx
 d7
-d8 2 1
-d9 4 3 absy
+d8 2 1 CLD
+d9 4 3 CMP absy
 da
 db
 dc
-dd 4 3 absx
-de 7 3 absx
+dd 4 3 CMP absx
+de 7 3 DEC absx
 df
 
-e0 2 2 #
-e1 6 2 xi
+e0 2 2 CPX #
+e1 6 2 SBC xi
 e2
 e3
-e4 3 2 zp
-e5 3 2 zp
-e6 5 2 zp
+e4 3 2 CPX zp
+e5 3 2 SBC zp
+e6 5 2 INC zp
 e7
-e8 2 1
-e9 2 2 #
-ea 2 1
+e8 2 1 INX
+e9 2 2 SBC #
+ea 2 1 NOP
 eb
-ec 4 3 abs
-ed 4 3 abs
-ee 6 3 abs
+ec 4 3 CPX abs
+ed 4 3 SBC abs
+ee 6 3 INC abs
 ef
 
-f0 2 2 rel
-f1 5 2 iy
+f0 2 2 BEQ rel
+f1 5 2 SBC iy
 f2
 f3
 f4
-f5 4 2 zx
-f6 6 2 zx
+f5 4 2 SBC zx
+f6 6 2 INC zx
 f7
-f8 2 1
-f9 4 3 absy
+f8 2 1 SED
+f9 4 3 SBC absy
 fa
 fb
 fc
-fd 4 3 absx
-fe 7 3 absx
+fd 4 3 SBC absx
+fe 7 3 INC absx
 ff

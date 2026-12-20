@@ -23,15 +23,18 @@
 	if ($code >= 0 && $code <= 255)
 	{
 	  $ca= array();
+	  $ca['mnem']= '';
 	  $ca['line']= $l;
 	  $ca['code']= $code;
 	  $ca['size']= 1;
 	  $ca['tick']= 1;
 	  $ca['amod']= 'inv';
 	  $w= strtok(" \t,=");
+	  $wnr= 0;
 	  while ($w != '')
 	  {
 	    //echo "; {$li}.  word=$w\n";
+	    $wnr++;
 	    if (is_numeric($w))
 	    {
 	      if ($f)
@@ -48,7 +51,11 @@
 	    }
 	    else
 	    {
-	      $ca['amod']= $w;
+	      $c= $w[0];
+	      if (ctype_upper($c))
+		$ca['mnem']= $w;
+	      else
+		$ca['amod']= $w;
 	    }
 	    $w= strtok(" \t,=");
 	  }
@@ -126,11 +133,43 @@
     
     if (($ca['code'] & 0x0f) == 0)
       echo "\n";
-    printf("\t.dd\t0x%08x\t; %02x %d %d %s\n",
+    printf("\t.dd\t0x%08x\t; %02x %d %d %s %s\n",
       $iw,
       $ca['code'],
       $ca['tick'],
       $ca['size'],
+      ($ca['mnem']=='')?"   ":$ca['mnem'],
+      $ca['amod']
+    );
+  }
+  echo "\n\t.ends\n";
+
+  echo "\n\n\n";
+  echo "\t.seg\tdisasstab_segment\n\n";
+  echo "disasstab::\n";
+  for ($c= 0; $c <= 255; $c++)
+  {
+    $ca= $info[$c];
+    if (!isset($info[$c]))
+    {
+      echo "; $c missing\n";
+      continue;
+    }
+    if (($c > 1) && (($c % 16) == 0)) echo "\n";
+    echo "\t.dd\t";
+    $iw= 0;
+    $s= $ca['mnem'];
+    $l= strlen($s);
+    if ($l>0) $iw= $iw | (ord($s[0]) << 0*8);
+    if ($l>1) $iw= $iw | (ord($s[1]) << 1*8);
+    if ($l>2) $iw= $iw | (ord($s[2]) << 2*8);
+    if ($l>3) $iw= $iw | (ord($s[3]) << 3*8);
+    printf("0x%08x", $iw);
+    printf("\t; %02x %d %d %s %s\n",
+      $ca['code'],
+      $ca['tick'],
+      $ca['size'],
+      ($ca['mnem']=='')?"   ":$ca['mnem'],
       $ca['amod']
     );
   }
