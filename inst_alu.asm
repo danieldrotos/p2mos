@@ -119,6 +119,15 @@ inst_ORA::
 	pop	pc
 
 
+	;; 61 (ind,x)
+	;; 65 zp
+	;; 69 imm
+	;; 6d abs
+	;; 71 (ind),y
+	;; 75 zp,x
+	;; 79 abs,y
+	;; 7d abs,x
+	
 inst_ADC::
 	ld	r0,BASE,ADDR
 	test	RF,FD

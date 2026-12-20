@@ -105,36 +105,36 @@ uc_itab::
         .dd     inst_INV	; 5f
 ; 60-6f
         .dd     inst_INV	; 60
-        .dd     inst_INV	; 61
+        .dd     inst_ADC	; 61 ADC (ind,x)
         .dd     inst_INV	; 62
         .dd     inst_INV	; 63
         .dd     inst_INV	; 64
-        .dd     inst_INV	; 65
+        .dd     inst_ADC	; 65 ADC zp
         .dd     inst_INV	; 66
         .dd     inst_INV	; 67
         .dd     inst_INV	; 68
-        .dd     inst_INV	; 69
+        .dd     inst_ADC	; 69 ADC imm
         .dd     inst_INV	; 6a
         .dd     inst_INV	; 6b
         .dd     inst_INV	; 6c
-        .dd     inst_INV	; 6d
+        .dd     inst_ADC	; 6d ADC abs
         .dd     inst_INV	; 6e
         .dd     inst_INV	; 6f
 ; 70-7f
         .dd     inst_INV	; 70
-        .dd     inst_INV	; 71
+        .dd     inst_ADC	; 71 ADC (ind),y
         .dd     inst_INV	; 72
         .dd     inst_INV	; 73
         .dd     inst_INV	; 74
-        .dd     inst_INV	; 75
+        .dd     inst_ADC	; 75 ADC zp,x
         .dd     inst_INV	; 76
         .dd     inst_INV	; 77
         .dd     inst_SEI	; 78 SEI
-        .dd     inst_INV	; 79
+        .dd     inst_ADC	; 79 ADC abs,y
         .dd     inst_INV	; 7a
         .dd     inst_INV	; 7b
         .dd     inst_INV	; 7c
-        .dd     inst_INV	; 7d
+        .dd     inst_ADC	; 7d ADC abs,x
         .dd     inst_INV	; 7e
         .dd     inst_INV	; 7f
 ; 80-8f
