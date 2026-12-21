@@ -41,10 +41,10 @@ ui_do::
 
 
 	.seg	ui_interpret
-;cmd_tab_item:	.ds	1	; use R7
-cmd_tab_str:	.ds	1
-;cmd_tab_idx:	.ds	1	; use R5
-cmd_str:	.ds	1
+;tab_item:	.ds	1	; use R7
+;tab_str:	.ds	1	; use R8
+;tab_idx:	.ds	1	; use R5
+;cmd_str:	.ds	1	; use R9
 ;cmd_idx:	.ds	1	; use R6
 ui_interpret::
 	push	lr
@@ -57,7 +57,7 @@ ui_interpret::
 	NC pop	pc
 
 	mov	r0,r4
-	st	r0,cmd_str
+	mov	r9,r0
 	mvzl	r0,cmd_tab	; start with first tab item
 	mov	r7,r0
 	mvzl	r5,0		; tab_idx= 0
@@ -65,7 +65,7 @@ tab_cyc:
 	mvzl	r6,0		; cmd_idx= 0
 	mov	r0,r7		; start of item string
 	inc	r0		; is after item address
-	st	r0,cmd_tab_str
+	mov	r8,r0
 tab_compare:	
 	call	get_chars
 	call	both_eos
@@ -88,7 +88,7 @@ tab_compare:
 next_substr:
 	mvzl	r6,0		; rewind cmd string
 nss_cyc:
-	ld	r0,cmd_tab_str
+	mov	r0,r8
 	mov	r1,r5
 	call	str_getchar
 	cmp	r4,44
@@ -109,7 +109,7 @@ nss_zero:
 	;; start scan a new item
 next_item:
 	mvzl	r5,0		; tab_idx= 0
-	ld	r0,cmd_tab_str	; next item= tab_str+len
+	mov	r0,r8		; next item= tab_str+len
 	call	str_size
 	add	r0,r4
 	mov	r7,r0
@@ -128,11 +128,11 @@ tab_found:
 
 get_chars:
 	push	lr
-	ld	r0,cmd_str
+	mov	r0,r9		; cmd_str
 	mov	r1,r6		; cmd_idx
 	call	str_getchar
 	mov	r2,r4
-	ld	r0,cmd_tab_str
+	mov	r0,r8		; tab_str
 	mov	r1,r5		; tab_idx
 	call	str_getchar
 	mov	r3,r4
