@@ -34,8 +34,9 @@ ui_do::
 
 	call	le_read
 	NC pop	pc
-	
-	call	ui_interpret
+
+	mov	r0,r4
+	call	ui_interpret2
 	call	ui_prompt
 	pop	pc
 	.ends
@@ -45,82 +46,126 @@ ui_do::
 delim:	.dp	" \t\r\n"
 cmd_tab_item:	.ds	1
 cmd_tab_str:	.ds	1
-cmd_tab_idx:	.ds	1
+;cmd_tab_idx:	.ds	1	; use R5
 cmd_str:	.ds	1
-cmd_idx:	.ds	1
-ui_interpret2:
+;cmd_idx:	.ds	1	; use R6
+ui_interpret2::
 	push	lr
+	ces	eprints
+	.dp	"\n"
+	
+	mvzl	r0,ui_cmd_line
+	mvzl	r1,delim
+	call	str_tok
+	NC pop	pc
+
+	mov	r0,r4
 	st	r0,cmd_str
-	mvzl	r0,0
-	st	r0,cmd_idx
-	mvzl	r0,cmd_tab
+	mvzl	r0,cmd_tab	; start with first tab item
 	st	r0,cmd_tab_item
+	mvzl	r5,0		; tab_idx= 0
 cmd_tab_cyc:
-	ld	r0,cmd_tab_item
-	inc	r0
+	mvzl	r6,0		; cmd_idx= 0
+	ld	r0,cmd_tab_item	; start of item string
+	inc	r0		; is after item address
 	st	r0,cmd_tab_str
-	mvzl	r0,0
-	st	r0,cmd_tab_idx
 cmd_tab_compare:	
 	call	cmd_get_chars
 	call	cmd_both_eos
 	C jmp	cmd_tab_found
-	call	cmd_any_eos
-	C jmp	cmd_tab_next_item
-	cmp	r2,r3
-	NEQ jmp	cmd_tab_next_item
-	jmp	cmd_tab_compare
+
+	cmp	r3,10
+	EQ jmp	cmd_tab_next_item
+	cmp	r3,13
+	EQ jmp	cmd_tab_next_item
+	cmp	r3,0
+	EQ jmp	cmd_tab_next_item
 	
-cmd_tab_next_item:	
-cmd_tab_found:	
-cmd_tab_end:	
+	call	cmd_any_eos
+	C jmp	cmd_tab_next_substr
+	cmp	r2,r3
+	NE jmp	cmd_tab_next_substr
+	inc	r6
+	inc	r5
+	jmp	cmd_tab_compare
+
+	;; forward to next substring in actual item
+cmd_tab_next_substr:
+	mvzl	r6,0		; rewind cmd string
+cmd_tab_nss_cyc:
+	ld	r0,cmd_tab_str
+	mov	r1,r5
+	call	str_getchar
+	cmp	r4,44
+	EQ jmp	cmd_tab_nss_comma
+	sz	r4
+	Z jmp	cmd_tab_nss_zero
+	;; no comma or zero, just go forward
+	inc	r5		; tab_idx++
+	jmp	cmd_tab_nss_cyc
+	;; comma: one more step and jump back
+cmd_tab_nss_comma:
+	inc	r5		; tab_idx++
+	;; zero: just go back and main cycle
+	;; will step to next item
+cmd_tab_nss_zero:
+	jmp	cmd_tab_compare
+
+	;; start scan a new item
+cmd_tab_next_item:
+	mvzl	r5,0		; tab_idx= 0
+	ld	r0,cmd_tab_str	; next item= tab_str+len
+	call	str_size
+	add	r0,r4
+	st	r0,cmd_tab_item
+	ld	r0,r0		; check item address
+	sz	r0
+	NZ jmp	cmd_tab_cyc	; non-zero: go on
+cmd_tab_unknown:
+	ces	eprints		; if item address is zero
+	.dp	"unknown command\n"
 	pop	pc
+
+	;; command name found in item string
+cmd_tab_found:	
+	ld	r0,cmd_tab_item	; jump to command
+	ld	pc,r0		; and finish interpreter there
 
 cmd_get_chars:
 	push	lr
 	ld	r0,cmd_str
-	ld	r1,cmd_idx
+	mov	r1,r6		; cmd_idx
 	call	str_getchar
 	mov	r2,r4
 	ld	r0,cmd_tab_str
-	ld	r1,cmd_tab_idx
+	mov	r1,r5		; tab_idx
 	call	str_getchar
 	mov	r3,r4
 	pop	pc
 
 cmd_both_eos:
-	push	lr
-	push	r0
-	sz	r2
-	NZ jmp	cmd_be_false
+	sz	r2		; check cmd eos?
+	NZ jmp	cmd_be_false	; if no, then false
+cmd_tab_eos:			; check tab_str eos?
 	cmp	r3,44 		; comma
 	EQ jmp	cmd_be_true
-	sz	r3
-	NZ jmp	cmd_be_false
-cmd_be_true:
-	sec
-	jmp	cmd_be_ret
+	cmp	r3,10		; any NL
+	EQ jmp	cmd_be_true
+	cmp	r3,13
+	EQ jmp	cmd_be_true
+	cmp	r3,0		; or zero
+	EQ jmp	cmd_be_true
 cmd_be_false:
 	clc
-cmd_be_ret:	
-	pop	r0
-	pop	pc
+	ret
+cmd_be_true:
+	sec
+	ret
 
 cmd_any_eos:
-	push	lr
-	sz	r2
-	Z jmp	cmd_ae_true
-	cmp	r3,44
-	EQ jmp	cmd_ae_true
-	sz	r3
-	Z jmp	cmd_ae_true
-cmd_ae_false:
-	clc
-	jmp	cmd_ae_ret
-cmd_ae_true:
-	sec
-cmd_ae_ret:	
-	pop	pc
+	sz	r2		; check cmd eos?
+	Z jmp	cmd_be_true	; yes, true
+	jmp	cmd_tab_eos	; otherwise check tab_str
 	
 ui_interpret::
 	push	lr
@@ -141,16 +186,6 @@ ui_interpret::
 	.dp	"?"
 	NC jmp	no_help
 cmd_help::
-	ces	eprints
-	.dp	"help,?\n"
-	ces	eprints
-	.dp	"run,start,go,r,g [addr]\n"
-	ces	eprints
-	.dp	"stop\n"
-	ces	eprints
-	.dp	"pc [value]\n"
-	ces	eprints
-	.dp	"quit,exit\n"
 	pop	pc
 	
 no_help:			
@@ -272,24 +307,23 @@ no_quit:
 	.seg	ui_data
 cmd_tab::
 	.dd	cmd_help
-	.dp	"help,?"
+	.dp	"help,?\n"
 	.dd	cmd_run
-	.dp	"run,go,g"
+	.dp	"run,start,go,g\n"
 	.dd	cmd_stop
-	.dp	"stop"
+	.dp	"stop\n"
 	.dd	cmd_step
-	.dp	"step,s"
+	.dp	"step,s\n"
 	.dd	cmd_pc
-	.dp	"pc"
-	.dd	cmd_pc
-	.dp	"pc"
+	.dp	"pc\n"
 	.dd	cmd_reg
-	.dp	"reg,r"
+	.dp	"reg,r\n"
 	.dd	cmd_dis
-	.dp	"dis,dc"
+	.dp	"dis,dc\n"
 	.dd	cmd_quit
-	.dp	"exit,quit,q"
+	.dp	"exit,quit,q\n"
 	.dd	0
+
 	
 ui_inited::
 	.dd	0
