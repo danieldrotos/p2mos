@@ -24,6 +24,7 @@ APP		= p2mos
 TEST		= test
 
 OBJECTS		= ui.p2o sim.p2o uc.p2o itab.p2o infotab.p2o \
+		  disass.p2o \
 		  inst.p2o inst_mov.p2o inst_alu.p2o
 LIBS		= plib.p2l
 
@@ -60,6 +61,7 @@ infotab.p2o: infotab.asm
 inst.p2o: inst.asm defs.inc
 inst_mov.p2o: inst_mov.asm defs.inc
 inst_alu.p2o: inst_alu.asm defs.inc
+disass.p20: disass.asm defs.inc
 
 
 infotab.asm: infotab.php infotab.txt

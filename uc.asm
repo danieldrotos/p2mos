@@ -438,14 +438,16 @@ uc_print_regs::
 	ld	r1,reg_s
 	ces	eprintf
 	.dp	"S= $%02x\n"
-	ld	r1,reg_pc
-	ces	eprintf
-	.dp	"PC=$%04x    "
-	ld	BASE,base_addr
-	ld	r1,BASE,r1
-	zeb	r1
-	ces	eprintf
-	.dp	"$%02x\n"
+	;ld	r1,reg_pc
+	;ces	eprintf
+	;.dp	"PC=$%04x    "
+	;ld	BASE,base_addr
+	;ld	r1,BASE,r1
+	;zeb	r1
+	;ces	eprintf
+	;.dp	"$%02x\n"
+	ld	r0,reg_pc
+	call	disass
 	pop	pc
 
 	
