@@ -163,6 +163,9 @@ any_eos:
 
 
 	.seg	cmd_help
+;;;
+;;; HELP
+;;; 
 cmd_help::
 	mvzl	r5,cmd_tab
 	inc	r5
@@ -193,6 +196,9 @@ cmd_help_eos:
 
 	
 	.seg	cmd_run
+;;;
+;;; RUN
+;;; 
 cmd_run::
 	mvzl	r0,0
 	mvzl	r1,delim
@@ -211,6 +217,9 @@ run_noparam:
 
 
 	.seg	cmd_step
+;;;
+;;; STEP
+;;; 
 cmd_step::
 	ld	r1,reg_pc
 	ces	eprintf
@@ -231,6 +240,9 @@ cmd_stop::
 	
 
 	.seg	cmd_pc
+;;;
+;;; PC
+;;; 
 cmd_pc::
 	mvzl	r0,0
 	mvzl	r1,delim
@@ -248,6 +260,9 @@ pc_noparam:
 
 	
 	.seg	cmd_reg
+;;;
+;;; REG
+;;; 
 cmd_reg::
 	call	uc_print_regs
 	pop	pc
@@ -255,6 +270,9 @@ cmd_reg::
 
 	
 	.seg	cmd_dis
+;;;
+;;; DIS
+;;; 
 cmd_dis::
 	ld	r0,reg_pc
 	call	disass
@@ -263,6 +281,9 @@ cmd_dis::
 	
 
 	.seg	cmd_quit
+;;;
+;;; QUIT
+;;; 
 cmd_quit::
 	call	exit
 	pop	pc
