@@ -24,6 +24,8 @@ ui_prompt::
 
 	
 	.seg	ui_do_ui
+
+	
 ui_do::
 	push	lr
 	ld	r0,ui_inited
@@ -41,6 +43,85 @@ ui_do::
 
 	.seg	ui_interpret
 delim:	.dp	" \t\r\n"
+cmd_tab_item:	.ds	1
+cmd_tab_str:	.ds	1
+cmd_tab_idx:	.ds	1
+cmd_str:	.ds	1
+cmd_idx:	.ds	1
+ui_interpret2:
+	push	lr
+	st	r0,cmd_str
+	mvzl	r0,0
+	st	r0,cmd_idx
+	mvzl	r0,cmd_tab
+	st	r0,cmd_tab_item
+cmd_tab_cyc:
+	ld	r0,cmd_tab_item
+	inc	r0
+	st	r0,cmd_tab_str
+	mvzl	r0,0
+	st	r0,cmd_tab_idx
+cmd_tab_compare:	
+	call	cmd_get_chars
+	call	cmd_both_eos
+	C jmp	cmd_tab_found
+	call	cmd_any_eos
+	C jmp	cmd_tab_next_item
+	cmp	r2,r3
+	NEQ jmp	cmd_tab_next_item
+	jmp	cmd_tab_compare
+	
+cmd_tab_next_item:	
+cmd_tab_found:	
+cmd_tab_end:	
+	pop	pc
+
+cmd_get_chars:
+	push	lr
+	ld	r0,cmd_str
+	ld	r1,cmd_idx
+	call	str_getchar
+	mov	r2,r4
+	ld	r0,cmd_tab_str
+	ld	r1,cmd_tab_idx
+	call	str_getchar
+	mov	r3,r4
+	pop	pc
+
+cmd_both_eos:
+	push	lr
+	push	r0
+	sz	r2
+	NZ jmp	cmd_be_false
+	cmp	r3,44 		; comma
+	EQ jmp	cmd_be_true
+	sz	r3
+	NZ jmp	cmd_be_false
+cmd_be_true:
+	sec
+	jmp	cmd_be_ret
+cmd_be_false:
+	clc
+cmd_be_ret:	
+	pop	r0
+	pop	pc
+
+cmd_any_eos:
+	push	lr
+	sz	r2
+	Z jmp	cmd_ae_true
+	cmp	r3,44
+	EQ jmp	cmd_ae_true
+	sz	r3
+	Z jmp	cmd_ae_true
+cmd_ae_false:
+	clc
+	jmp	cmd_ae_ret
+cmd_ae_true:
+	sec
+cmd_ae_ret:	
+	pop	pc
+	
 ui_interpret::
 	push	lr
 	ces	eprints
@@ -59,7 +140,7 @@ ui_interpret::
 	ces	estr_eq
 	.dp	"?"
 	NC jmp	no_help
-cmd_help:
+cmd_help::
 	ces	eprints
 	.dp	"help,?\n"
 	ces	eprints
@@ -88,7 +169,7 @@ no_help:
 	ces	estr_eq
 	.dp	"go"
 	NC jmp	no_run
-cmd_run:
+cmd_run::
 	mvzl	r0,0
 	mvzl	r1,delim
 	call	str_tok
@@ -110,7 +191,7 @@ no_run:
 	ces	estr_eq
 	.dp	"step"
 	N jmp	no_step
-cmd_step:
+cmd_step::
 	ld	r1,reg_pc
 	ces	eprintf
 	.dp	"Step at 0x%04x\n"
@@ -124,7 +205,7 @@ no_step:
 	ces	estr_eq		; STOP
 	.dp	"stop"
 	NC jmp	no_stop
-cmd_stop:
+cmd_stop::
 	call	sim_stop
 	pop	pc
 
@@ -132,7 +213,7 @@ no_stop:
 	ces	estr_eq		; PC
 	.dp	"pc"
 	NC jmp	no_pc
-cmd_pc:
+cmd_pc::
 	mvzl	r0,0
 	mvzl	r1,delim
 	call	str_tok
@@ -150,7 +231,7 @@ no_pc:
 	ces	estr_eq		; REG
 	.dp	"reg"
 	NC jmp	no_reg
-cmd_reg:
+cmd_reg::
 	call	uc_print_regs
 	pop	pc
 	
@@ -164,7 +245,7 @@ no_reg:
 	ces	estr_eq
 	.dp	"d"
 	NC jmp	no_dis
-cmd_dis:
+cmd_dis::
 	ld	r0,reg_pc
 	call	disass
 	pop	pc
@@ -179,7 +260,7 @@ no_dis:
 	ces	estr_eq
 	.dp	"exit"
 	NC jmp	no_quit
-cmd_quit:
+cmd_quit::
 	call	exit
 	pop	pc
 	
@@ -189,6 +270,27 @@ no_quit:
 
 
 	.seg	ui_data
+cmd_tab::
+	.dd	cmd_help
+	.dp	"help,?"
+	.dd	cmd_run
+	.dp	"run,go,g"
+	.dd	cmd_stop
+	.dp	"stop"
+	.dd	cmd_step
+	.dp	"step,s"
+	.dd	cmd_pc
+	.dp	"pc"
+	.dd	cmd_pc
+	.dp	"pc"
+	.dd	cmd_reg
+	.dp	"reg,r"
+	.dd	cmd_dis
+	.dp	"dis,dc"
+	.dd	cmd_quit
+	.dp	"exit,quit,q"
+	.dd	0
+	
 ui_inited::
 	.dd	0
 ui_cmd_line::
