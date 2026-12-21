@@ -32,6 +32,18 @@ dump_next:
 	inc	r2
 	cmp	r2,r0
 	ULE jmp	dump_cyc
+
+	ld	r3,IR,disasstab ; pick mnemonic
+	mvzl	r2,0
+mnem_cyc:	
+	getbz	r0,r3,r2
+	sz	r0
+	Z mvzl	r0,0x20
+	call	putchar
+
+	inc	r2
+	cmp	r2,4
+	ULT jmp	mnem_cyc
 	
 	ces	eprints
 	.db	"\n"
