@@ -3,15 +3,28 @@
 	.include defs.inc
 	
 	.seg	disass_seg
-	;; In: R0 address
+	;; In : R0 address
+	;; Out: R0 address of next instruction
 disass::
 	push	lr
-	call	uc_load
+	;push	r0
+	push	r1
+	push	r2
+	push	r3
+	push	BASE
+	push	RPC
+	push	IR
+	ld	BASE,base_addr
+	
 	mov	RPC,r0		; save address in PC
 	ld	IR,BASE,RPC	; pick first byte
-	mov	r1,RPC
+	mov	r1,RPC		; save it in IR
+
+	;; dump address of instruction
 	ces	eprintf
 	.db	"%04x "
+
+	;; dump code according to inst length
 	ld	r0,RPC,infotab	; load info word
 	getbz	r0,r0,1		; pick length
 	mvzl	r2,0
@@ -33,6 +46,7 @@ dump_next:
 	cmp	r2,r0
 	ULE jmp	dump_cyc
 
+	;; dump mnemonic
 	ld	r3,IR,disasstab ; pick mnemonic
 	mvzl	r2,0
 mnem_cyc:	
@@ -47,6 +61,19 @@ mnem_cyc:
 	
 	ces	eprints
 	.db	"\n"
+
+	;; calculate output value
+	ld	r0,RPC,infotab
+	getbz	r0,r0,1
+	add	r0,RPC
+	
+	pop	IR
+	pop	RPC
+	pop	BASE
+	pop	r3
+	pop	r2
+	pop	r1
+	;pop	r0
 	pop	pc
 	.ends
 	
