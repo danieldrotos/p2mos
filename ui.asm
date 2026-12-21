@@ -182,7 +182,31 @@ ui_interpret::
 	.dp	"?"
 	NC jmp	no_help
 cmd_help::
-	pop	pc
+	mvzl	r5,cmd_tab
+	inc	r5
+	mvzl	r1,0
+cmd_help_cycle:	
+	mov	r0,r5
+	call	str_getchar
+	mov	r0,r4
+	sz	r0
+	Z jmp	cmd_help_eos
+	cmp	r0,7
+	NE call	putchar
+	inc	r1
+	jmp	cmd_help_cycle
+cmd_help_eos:
+	ces	eprints
+	.db	"\n"
+	mov	r0,r5
+	call	str_size
+	add	r5,r4
+	inc	r5
+	ld	r0,r5
+	sz	r0
+	Z pop	pc
+	mvzl	r1,0
+	jmp	cmd_help_cycle
 	
 no_help:			
 	ces	estr_eq		; RUN, START, GO, R, G
@@ -303,21 +327,21 @@ no_quit:
 	.seg	ui_data
 cmd_tab::
 	.dd	cmd_help
-	.dp	"help,?\a"
+	.dp	"help,?\a         print this help"
 	.dd	cmd_run
-	.dp	"run,start,go,g\a"
+	.dp	"run,start,go,g\a start simulation"
 	.dd	cmd_stop
-	.dp	"stop\a"
+	.dp	"stop\a           stop simulation"
 	.dd	cmd_step
-	.dp	"step,s\a"
+	.dp	"step,s\a         execute one instruction"
 	.dd	cmd_pc
-	.dp	"pc\a"
+	.dp	"pc\a [value]     get/set PC value"
 	.dd	cmd_reg
-	.dp	"reg,r\a"
+	.dp	"reg,r\a          print registers"
 	.dd	cmd_dis
-	.dp	"dis,dc\a"
+	.dp	"dis,dc\a         disassemble"
 	.dd	cmd_quit
-	.dp	"exit,quit,q\a"
+	.dp	"exit,quit,q\a    quit simulator"
 	.dd	0
 
 	
