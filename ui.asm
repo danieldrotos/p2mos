@@ -74,9 +74,7 @@ cmd_tab_compare:
 	call	cmd_both_eos
 	C jmp	cmd_tab_found
 
-	cmp	r3,10
-	EQ jmp	cmd_tab_next_item
-	cmp	r3,13
+	cmp	r3,7
 	EQ jmp	cmd_tab_next_item
 	cmp	r3,0
 	EQ jmp	cmd_tab_next_item
@@ -149,9 +147,7 @@ cmd_both_eos:
 cmd_tab_eos:			; check tab_str eos?
 	cmp	r3,44 		; comma
 	EQ jmp	cmd_be_true
-	cmp	r3,10		; any NL
-	EQ jmp	cmd_be_true
-	cmp	r3,13
+	cmp	r3,7		; eos in tab_str
 	EQ jmp	cmd_be_true
 	cmp	r3,0		; or zero
 	EQ jmp	cmd_be_true
@@ -307,21 +303,21 @@ no_quit:
 	.seg	ui_data
 cmd_tab::
 	.dd	cmd_help
-	.dp	"help,?\n"
+	.dp	"help,?\a"
 	.dd	cmd_run
-	.dp	"run,start,go,g\n"
+	.dp	"run,start,go,g\a"
 	.dd	cmd_stop
-	.dp	"stop\n"
+	.dp	"stop\a"
 	.dd	cmd_step
-	.dp	"step,s\n"
+	.dp	"step,s\a"
 	.dd	cmd_pc
-	.dp	"pc\n"
+	.dp	"pc\a"
 	.dd	cmd_reg
-	.dp	"reg,r\n"
+	.dp	"reg,r\a"
 	.dd	cmd_dis
-	.dp	"dis,dc\n"
+	.dp	"dis,dc\a"
 	.dd	cmd_quit
-	.dp	"exit,quit,q\n"
+	.dp	"exit,quit,q\a"
 	.dd	0
 
 	
