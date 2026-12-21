@@ -36,20 +36,19 @@ ui_do::
 	NC pop	pc
 
 	mov	r0,r4
-	call	ui_interpret2
+	call	ui_interpret
 	call	ui_prompt
 	pop	pc
 	.ends
 
 
 	.seg	ui_interpret
-delim:	.dp	" \t\r\n"
 cmd_tab_item:	.ds	1
 cmd_tab_str:	.ds	1
 ;cmd_tab_idx:	.ds	1	; use R5
 cmd_str:	.ds	1
 ;cmd_idx:	.ds	1	; use R6
-ui_interpret2::
+ui_interpret::
 	push	lr
 	ces	eprints
 	.dp	"\n"
@@ -162,25 +161,10 @@ cmd_any_eos:
 	sz	r2		; check cmd eos?
 	Z jmp	cmd_be_true	; yes, true
 	jmp	cmd_tab_eos	; otherwise check tab_str
-	
-ui_interpret::
-	push	lr
-	ces	eprints
-	.dp	"\n"
+	.ends
 
-	mvzl	r0,ui_cmd_line
-	mvzl	r1,delim
-	call	str_tok
-	NC pop	pc
 
-	mov	r0,r4
-	
-	ces	estr_eq		; HELP
-	.dp	"help"
-	C jmp	cmd_help
-	ces	estr_eq
-	.dp	"?"
-	NC jmp	no_help
+	.seg	cmd_help
 cmd_help::
 	mvzl	r5,cmd_tab
 	inc	r5
@@ -207,23 +191,10 @@ cmd_help_eos:
 	Z pop	pc
 	mvzl	r1,0
 	jmp	cmd_help_cycle
+	.ends
+
 	
-no_help:			
-	ces	estr_eq		; RUN, START, GO, R, G
-	.db	"r"
-	C jmp	cmd_run
-	ces	estr_eq
-	.db	"g"
-	C jmp	cmd_run
-	ces	estr_eq
-	.dp	"run"
-	C jmp	cmd_run
-	ces	estr_eq
-	.dp	"start"
-	C jmp	cmd_run
-	ces	estr_eq
-	.dp	"go"
-	NC jmp	no_run
+	.seg	cmd_run
 cmd_run::
 	mvzl	r0,0
 	mvzl	r1,delim
@@ -238,14 +209,10 @@ run_noparam:
 	.dp	"Start at 0x%04x\n"
 	call	sim_start
 	pop	pc
+	.ends
 
-no_run:				
-	ces	estr_eq		; STEP, S
-	.dp	"s"
-	C jmp	cmd_step
-	ces	estr_eq
-	.dp	"step"
-	N jmp	no_step
+
+	.seg	cmd_step
 cmd_step::
 	ld	r1,reg_pc
 	ces	eprintf
@@ -255,19 +222,17 @@ cmd_step::
 	call	uc_save
 	call	uc_print_regs
 	pop	pc
+	.ends
 	
-no_step:			
-	ces	estr_eq		; STOP
-	.dp	"stop"
-	NC jmp	no_stop
+
+	.seg	cmd_stop
 cmd_stop::
 	call	sim_stop
 	pop	pc
+	.ends
+	
 
-no_stop:		
-	ces	estr_eq		; PC
-	.dp	"pc"
-	NC jmp	no_pc
+	.seg	cmd_pc
 cmd_pc::
 	mvzl	r0,0
 	mvzl	r1,delim
@@ -281,50 +246,35 @@ pc_noparam:
 	ces	eprintf
 	.dp	"pc 0x%04x\n"
 	pop	pc
+	.ends
 
-no_pc:
-	ces	estr_eq		; REG
-	.dp	"reg"
-	NC jmp	no_reg
+	
+	.seg	cmd_reg
 cmd_reg::
 	call	uc_print_regs
 	pop	pc
+	.ends
+
 	
-no_reg:
-	ces	estr_eq
-	.dp	"dis"
-	C jmp	cmd_dis
-	ces	estr_eq
-	.dp	"dc"
-	C jmp	cmd_dis
-	ces	estr_eq
-	.dp	"d"
-	NC jmp	no_dis
+	.seg	cmd_dis
 cmd_dis::
 	ld	r0,reg_pc
 	call	disass
 	pop	pc
+	.ends
 	
-no_dis:	
-	ces	estr_eq		; Q, QUIT, EXIT
-	.dp	"quit"
-	C jmp	cmd_quit
-	ces	estr_eq
-	.db	"q"
-	C jmp	cmd_quit
-	ces	estr_eq
-	.dp	"exit"
-	NC jmp	no_quit
+
+	.seg	cmd_quit
 cmd_quit::
 	call	exit
 	pop	pc
-	
-no_quit:
-	pop	pc
 	.ends
-
+	
 
 	.seg	ui_data
+delim::
+	.dp	" \t\r\n"
+	
 cmd_tab::
 	.dd	cmd_help
 	.dp	"help,?\a         print this help"
@@ -344,7 +294,6 @@ cmd_tab::
 	.dp	"exit,quit,q\a    quit simulator"
 	.dd	0
 
-	
 ui_inited::
 	.dd	0
 ui_cmd_line::
