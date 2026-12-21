@@ -24,8 +24,6 @@ ui_prompt::
 
 	
 	.seg	ui_do_ui
-
-	
 ui_do::
 	push	lr
 	ld	r0,ui_inited
@@ -43,7 +41,7 @@ ui_do::
 
 
 	.seg	ui_interpret
-cmd_tab_item:	.ds	1
+;cmd_tab_item:	.ds	1	; use R7
 cmd_tab_str:	.ds	1
 ;cmd_tab_idx:	.ds	1	; use R5
 cmd_str:	.ds	1
@@ -61,11 +59,13 @@ ui_interpret::
 	mov	r0,r4
 	st	r0,cmd_str
 	mvzl	r0,cmd_tab	; start with first tab item
-	st	r0,cmd_tab_item
+	;st	r0,cmd_tab_item
+	mov	r7,r0
 	mvzl	r5,0		; tab_idx= 0
 cmd_tab_cyc:
 	mvzl	r6,0		; cmd_idx= 0
-	ld	r0,cmd_tab_item	; start of item string
+	;ld	r0,cmd_tab_item	; start of item string
+	mov	r0,r7
 	inc	r0		; is after item address
 	st	r0,cmd_tab_str
 cmd_tab_compare:	
@@ -114,7 +114,8 @@ cmd_tab_next_item:
 	ld	r0,cmd_tab_str	; next item= tab_str+len
 	call	str_size
 	add	r0,r4
-	st	r0,cmd_tab_item
+	;st	r0,cmd_tab_item
+	mov	r7,r0
 	ld	r0,r0		; check item address
 	sz	r0
 	NZ jmp	cmd_tab_cyc	; non-zero: go on
@@ -125,7 +126,8 @@ cmd_tab_unknown:
 
 	;; command name found in item string
 cmd_tab_found:	
-	ld	r0,cmd_tab_item	; jump to command
+	;ld	r0,cmd_tab_item	; jump to command
+	mov	r0,r7
 	ld	pc,r0		; and finish interpreter there
 
 cmd_get_chars:
