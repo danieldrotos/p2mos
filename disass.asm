@@ -27,37 +27,37 @@ disass::
 	;; dump code according to inst length
 	ld	r0,RPC,infotab	; load info word
 	getbz	r0,r0,1		; pick length
-	mvzl	r2,0
-	mov	r3,RPC
+	mvzl	r2,0		; byte count
+	mov	r3,RPC		; start at PC (input address)
 dump_cyc:	
-	ld	r1,BASE,r3
-	cmp	r2,r0
-	ULE jmp	dump_code
-	ces	eprints
+	ld	r1,BASE,r3	; load code byte
+	cmp	r2,r0		; check if length passed
+	ULE jmp	dump_code	; if not, print byte
+	ces	eprints		; otherwise print space
 	.db	"   "
 	jmp	dump_next
 dump_code:
-	ces	eprintf
+	ces	eprintf		; dump code byte in hex
 	.dp	"%02x "
 dump_next:
-	inc	r3
+	inc	r3		; advance address
 	zew	r3
-	inc	r2
-	cmp	r2,r0
+	inc	r2		; advance byte counter
+	cmp	r2,3		; longest inst is 3 bytes
 	ULE jmp	dump_cyc
 
 	;; dump mnemonic
 	ld	r3,IR,disasstab ; pick mnemonic
-	mvzl	r2,0
+	mvzl	r2,0		; char index
 mnem_cyc:	
-	getbz	r0,r3,r2
-	sz	r0
+	getbz	r0,r3,r2	; get char
+	sz	r0		; replace 0 with space
 	Z mvzl	r0,0x20
-	call	putchar
+	call	putchar		; print
 
-	inc	r2
-	cmp	r2,4
-	ULT jmp	mnem_cyc
+	inc	r2		; advance index
+	cmp	r2,4		; check if 4 chars was proced
+	ULT jmp	mnem_cyc	; if not, continue
 	
 	ces	eprints
 	.db	"\n"
