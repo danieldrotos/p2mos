@@ -154,7 +154,22 @@ cmd_reg:
 	call	uc_print_regs
 	pop	pc
 	
-no_reg:	
+no_reg:
+	ces	estr_eq
+	.dp	"dis"
+	C jmp	cmd_dis
+	ces	estr_eq
+	.dp	"dc"
+	C jmp	cmd_dis
+	ces	estr_eq
+	.dp	"d"
+	NC jmp	no_dis
+cmd_dis:
+	ld	r0,reg_pc
+	call	disass
+	pop	pc
+	
+no_dis:	
 	ces	estr_eq		; Q, QUIT, EXIT
 	.dp	"quit"
 	C jmp	cmd_quit

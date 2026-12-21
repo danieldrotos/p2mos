@@ -23,16 +23,16 @@ disass::
 	;; dump address of instruction
 	ces	eprintf
 	.db	"%04x "
-
+dis_code:	
 	;; dump code according to inst length
-	ld	r0,RPC,infotab	; load info word
+	ld	r0,IR,infotab	; load info word
 	getbz	r0,r0,1		; pick length
 	mvzl	r2,0		; byte count
 	mov	r3,RPC		; start at PC (input address)
 dump_cyc:	
 	ld	r1,BASE,r3	; load code byte
 	cmp	r2,r0		; check if length passed
-	ULE jmp	dump_code	; if not, print byte
+	ULT jmp	dump_code	; if not, print byte
 	ces	eprints		; otherwise print space
 	.db	"   "
 	jmp	dump_next
