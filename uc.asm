@@ -54,6 +54,31 @@ uc_load::
 	.ends
 
 
+; do one operation according to actual state
+        .seg    uc_do
+uc_do::
+        push    lr
+        ld      r0,uc_state
+        cmp     r0,UC_RUN
+        jnz     no_run
+do_run:
+        call    uc_exec_inst
+        pop     pc
+no_run:
+        cmp     r0,UC_HALT
+        jnz     no_halt
+do_halt:
+        pop     pc
+no_halt:
+        cmp     r0,UC_IDLE
+        jnz     no_idle
+do_idle:
+        pop     pc
+no_idle:
+        pop     pc
+        .ends
+        
+        
 ; reset CPU
         .seg    uc_reset
 uc_reset::
@@ -104,72 +129,6 @@ jump_exec:
         .ends
 
 
-	.seg	uc_helpers
-	;; Set N.Z flags accouring to A register
-uc_A_nz::
-	and	RF,NFNZ
-	sz	RA
-	Z or	RF,FZ
-	test	RA,0x80
-	NZ or	RF,FS
-	ret
-
-	;; Set N.Z flags accouring to X register
-uc_X_nz::
-	and	RF,NFNZ
-	sz	RX
-	Z or	RF,FZ
-	test	RX,0x80
-	NZ or	RF,FS
-	ret
-
-	;; Set N.Z flags accouring to X register
-uc_Y_nz::
-	and	RF,NFNZ
-	sz	RY
-	Z or	RF,FZ
-	test	RY,0x80
-	NZ or	RF,FS
-	ret
-
-	;; Set N.Z flags accouring to R0 register
-uc_R0_nz::
-	and	RF,NFNZ
-	sz	r0
-	Z or	RF,FZ
-	test	r0,0x80
-	NZ or	RF,FS
-	ret
-
-	;; Set N.Z flags accouring to R1 register
-uc_R1_nz::
-	and	RF,NFNZ
-	sz	r1
-	Z or	RF,FZ
-	test	r1,0x80
-	NZ or	RF,FS
-	ret
-
-	;; Set N.Z flags accouring to R2 register
-uc_R2_nz::
-	and	RF,NFNZ
-	sz	r2
-	Z or	RF,FZ
-	test	r2,0x80
-	NZ or	RF,FS
-	ret
-
-	;; Set N.Z flags accouring to R3 register
-uc_R3_nz::
-	and	RF,NFNZ
-	sz	r3
-	Z or	RF,FZ
-	test	r3,0x80
-	NZ or	RF,FS
-	ret
-	.ends
-	
-	
 	.seg	uc_decode
 uc_amod_tab::
 	.dd	amod_inv		; 0 
@@ -366,31 +325,72 @@ amod_ind:
 	.ends
 	
 
-; do one operation accordint to actual state
-        .seg    uc_do
-uc_do::
-        push    lr
-        ld      r0,uc_state
-        cmp     r0,UC_RUN
-        jnz     no_run
-do_run:
-        call    uc_exec_inst
-        pop     pc
-no_run:
-        cmp     r0,UC_HALT
-        jnz     no_halt
-do_halt:
-        pop     pc
-no_halt:
-        cmp     r0,UC_IDLE
-        jnz     no_idle
-do_idle:
-        pop     pc
-no_idle:
-        pop     pc
-        .ends
-        
-        
+	.seg	uc_helpers
+	;; Set N.Z flags accouring to A register
+uc_A_nz::
+	and	RF,NFNZ
+	sz	RA
+	Z or	RF,FZ
+	test	RA,0x80
+	NZ or	RF,FS
+	ret
+
+	;; Set N.Z flags accouring to X register
+uc_X_nz::
+	and	RF,NFNZ
+	sz	RX
+	Z or	RF,FZ
+	test	RX,0x80
+	NZ or	RF,FS
+	ret
+
+	;; Set N.Z flags accouring to X register
+uc_Y_nz::
+	and	RF,NFNZ
+	sz	RY
+	Z or	RF,FZ
+	test	RY,0x80
+	NZ or	RF,FS
+	ret
+
+	;; Set N.Z flags accouring to R0 register
+uc_R0_nz::
+	and	RF,NFNZ
+	sz	r0
+	Z or	RF,FZ
+	test	r0,0x80
+	NZ or	RF,FS
+	ret
+
+	;; Set N.Z flags accouring to R1 register
+uc_R1_nz::
+	and	RF,NFNZ
+	sz	r1
+	Z or	RF,FZ
+	test	r1,0x80
+	NZ or	RF,FS
+	ret
+
+	;; Set N.Z flags accouring to R2 register
+uc_R2_nz::
+	and	RF,NFNZ
+	sz	r2
+	Z or	RF,FZ
+	test	r2,0x80
+	NZ or	RF,FS
+	ret
+
+	;; Set N.Z flags accouring to R3 register
+uc_R3_nz::
+	and	RF,NFNZ
+	sz	r3
+	Z or	RF,FZ
+	test	r3,0x80
+	NZ or	RF,FS
+	ret
+	.ends
+	
+	
 	.seg	uc_INV
 inst_INV::
 	call	sim_stop
