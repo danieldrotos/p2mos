@@ -59,78 +59,74 @@ ui_interpret::
 	mov	r0,r4
 	st	r0,cmd_str
 	mvzl	r0,cmd_tab	; start with first tab item
-	;st	r0,cmd_tab_item
 	mov	r7,r0
 	mvzl	r5,0		; tab_idx= 0
-cmd_tab_cyc:
+tab_cyc:
 	mvzl	r6,0		; cmd_idx= 0
-	;ld	r0,cmd_tab_item	; start of item string
-	mov	r0,r7
+	mov	r0,r7		; start of item string
 	inc	r0		; is after item address
 	st	r0,cmd_tab_str
-cmd_tab_compare:	
-	call	cmd_get_chars
-	call	cmd_both_eos
-	C jmp	cmd_tab_found
+tab_compare:	
+	call	get_chars
+	call	both_eos
+	C jmp	tab_found
 
 	cmp	r3,7
-	EQ jmp	cmd_tab_next_item
+	EQ jmp	next_item
 	cmp	r3,0
-	EQ jmp	cmd_tab_next_item
+	EQ jmp	next_item
 	
-	call	cmd_any_eos
-	C jmp	cmd_tab_next_substr
+	call	any_eos
+	C jmp	next_substr
 	cmp	r2,r3
-	NE jmp	cmd_tab_next_substr
+	NE jmp	next_substr
 	inc	r6
 	inc	r5
-	jmp	cmd_tab_compare
+	jmp	tab_compare
 
 	;; forward to next substring in actual item
-cmd_tab_next_substr:
+next_substr:
 	mvzl	r6,0		; rewind cmd string
-cmd_tab_nss_cyc:
+nss_cyc:
 	ld	r0,cmd_tab_str
 	mov	r1,r5
 	call	str_getchar
 	cmp	r4,44
-	EQ jmp	cmd_tab_nss_comma
+	EQ jmp	nss_comma
 	sz	r4
-	Z jmp	cmd_tab_nss_zero
+	Z jmp	nss_zero
 	;; no comma or zero, just go forward
 	inc	r5		; tab_idx++
-	jmp	cmd_tab_nss_cyc
+	jmp	nss_cyc
 	;; comma: one more step and jump back
-cmd_tab_nss_comma:
+nss_comma:
 	inc	r5		; tab_idx++
 	;; zero: just go back and main cycle
 	;; will step to next item
-cmd_tab_nss_zero:
-	jmp	cmd_tab_compare
+nss_zero:
+	jmp	tab_compare
 
 	;; start scan a new item
-cmd_tab_next_item:
+next_item:
 	mvzl	r5,0		; tab_idx= 0
 	ld	r0,cmd_tab_str	; next item= tab_str+len
 	call	str_size
 	add	r0,r4
-	;st	r0,cmd_tab_item
 	mov	r7,r0
 	ld	r0,r0		; check item address
 	sz	r0
-	NZ jmp	cmd_tab_cyc	; non-zero: go on
-cmd_tab_unknown:
+	NZ jmp	tab_cyc		; non-zero: go on
+unknown_command:
 	ces	eprints		; if item address is zero
 	.dp	"unknown command\n"
 	pop	pc
 
 	;; command name found in item string
-cmd_tab_found:	
-	;ld	r0,cmd_tab_item	; jump to command
-	mov	r0,r7
-	ld	pc,r0		; and finish interpreter there
+tab_found:	
+				; jump to command
+	ld	pc,r7		; and finish interpreter there
 
-cmd_get_chars:
+get_chars:
 	push	lr
 	ld	r0,cmd_str
 	mov	r1,r6		; cmd_idx
@@ -142,27 +138,27 @@ cmd_get_chars:
 	mov	r3,r4
 	pop	pc
 
-cmd_both_eos:
+both_eos:
 	sz	r2		; check cmd eos?
-	NZ jmp	cmd_be_false	; if no, then false
-cmd_tab_eos:			; check tab_str eos?
+	NZ jmp	be_false	; if no, then false
+tab_eos:			; check tab_str eos?
 	cmp	r3,44 		; comma
-	EQ jmp	cmd_be_true
+	EQ jmp	be_true
 	cmp	r3,7		; eos in tab_str
-	EQ jmp	cmd_be_true
+	EQ jmp	be_true
 	cmp	r3,0		; or zero
-	EQ jmp	cmd_be_true
-cmd_be_false:
+	EQ jmp	be_true
+be_false:
 	clc
 	ret
-cmd_be_true:
+be_true:
 	sec
 	ret
 
-cmd_any_eos:
+any_eos:
 	sz	r2		; check cmd eos?
-	Z jmp	cmd_be_true	; yes, true
-	jmp	cmd_tab_eos	; otherwise check tab_str
+	Z jmp	be_true		; yes, true
+	jmp	tab_eos		; otherwise check tab_str
 	.ends
 
 
