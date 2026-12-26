@@ -285,7 +285,7 @@ cmd_dis::
 ;;; QUIT
 ;;; 
 cmd_quit::
-	call	exit
+	call	monitor
 	pop	pc
 	.ends
 	
