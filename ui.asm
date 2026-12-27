@@ -273,20 +273,75 @@ cmd_reg::
 ;;;
 ;;; DIS
 ;;; 
+dis_lines:	.ds	1	; nuof lines to print (or 0)
+dis_start:	.ds	1	; start address
+dis_end:	.ds	1	; end address (if lines==0)
+dis_printed:	.ds	1	; nuof lines printed so far
+dis_last:	.dd	0	; address to continue on
 cmd_dis::
+	mvzl	r1,20		; 20 lines by default
+	st	r1,dis_lines
+	mvzl	r1,0		; end address is unused by default
+	st	r1,dis_end
+	st	r1,dis_printed	; nothing printed yet
+	;; check parameters
 	mvzl	r0,0
 	mvzl	r1,delim
 	call	str_tok
 	NC jmp	dis_noparam
+	;; we have some parameters
 dis_param:
 	mov	r0,r4
-	call	htoi
-	mov	r0,r4
-	jmp	dis_do
-dis_noparam:	
+	ces	estr_eq
+	.dp	"pc"
+	NC jmp	dis_got_number
+dis_got_pc:
 	ld	r0,reg_pc
-dis_do:	
+	st	r0,dis_start
+	jmp	dis_check_second
+dis_got_number:	
+	mov	r0,r4
+	call	htoi
+	st	r4,dis_start
+	;; check for second parameter
+dis_check_second:	
+	mvzl	r0,0
+	mvzl	r1,delim
+	call	str_tok
+	NC jmp	dis_do
+dis_got_second:
+	mov	r0,r4		; convert to number
+	call	htoi
+	st	r4,dis_end	; and use as end address
+	mvzl	r0,0		; lines will skipped this case
+	st	r0,dis_lines
+	jmp	dis_do
+dis_noparam:
+	ld	r0,dis_last
+	sz	r0
+	Z ld	r0,reg_pc
+	st	r0,dis_start
+	;jmp	dis_do
+dis_do:
+	ld	r0,dis_start
+dis_cycle:
 	call	disass
+	ld	r2,dis_printed
+	inc	r2
+	st	r2,dis_printed
+	ld	r1,dis_lines
+	sz	r1
+	Z jmp	dis_chk_end
+	cmp	r2,r1
+	ULT jmp	dis_cycle
+dis_chk_end:
+	ld	r2,dis_end
+	sz	r2
+	Z jmp	dis_done
+	cmp	r0,r2
+	ULE jmp	dis_cycle
+dis_done:
+	st	r0,dis_last
 	pop	pc
 	.ends
 	
@@ -309,7 +364,7 @@ cmd_tab::
 	.dd	cmd_help
 	.dp	"help,?\a         print this help"
 	.dd	cmd_run
-	.dp	"run,start,go,g\a start simulation"
+	.dp	"run,start,go,g\a [addr]\n               start simulation"
 	.dd	cmd_stop
 	.dp	"stop\a           stop simulation"
 	.dd	cmd_step
@@ -319,7 +374,7 @@ cmd_tab::
 	.dd	cmd_reg
 	.dp	"reg,r\a          print registers"
 	.dd	cmd_dis
-	.dp	"dis,dc\a [start] disassemble"
+	.dp	"dis,dc\a [start|pc [end]]\n               disassemble"
 	.dd	cmd_quit
 	.dp	"exit,quit,q\a    quit simulator"
 	.dd	0
