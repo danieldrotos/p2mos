@@ -274,7 +274,18 @@ cmd_reg::
 ;;; DIS
 ;;; 
 cmd_dis::
+	mvzl	r0,0
+	mvzl	r1,delim
+	call	str_tok
+	NC jmp	dis_noparam
+dis_param:
+	mov	r0,r4
+	call	htoi
+	mov	r0,r4
+	jmp	dis_do
+dis_noparam:	
 	ld	r0,reg_pc
+dis_do:	
 	call	disass
 	pop	pc
 	.ends
@@ -308,7 +319,7 @@ cmd_tab::
 	.dd	cmd_reg
 	.dp	"reg,r\a          print registers"
 	.dd	cmd_dis
-	.dp	"dis,dc\a         disassemble"
+	.dp	"dis,dc\a [start] disassemble"
 	.dd	cmd_quit
 	.dp	"exit,quit,q\a    quit simulator"
 	.dd	0
