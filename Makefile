@@ -50,6 +50,14 @@ emu: all
 iss: all
 	"$(ISS)" $(APP) $(TEST)
 
+ft: all
+	$(MAKE) -C ft ft.p2h
+	"$(ISS)" $(APP) "ft/ft.p2h:0x10000"
+
+ftc: all
+	$(MAKE) -C ft ftc.p2h
+	"$(ISS)" $(APP) "ft/ftc.p2h:0x10000"
+
 
 # Dependencies
 p2mos.p2h: p2mos.asm
