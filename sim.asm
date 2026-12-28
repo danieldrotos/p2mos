@@ -43,6 +43,9 @@ step:
         z pop   pc
         dec     r0
         st      r0,step_nr
+	ld	r0,sim_run	; check if stopped inside an inst
+	sz	r0
+	Z pop	pc
         call    sim_exec_step
         jmp     step
         pop     pc
