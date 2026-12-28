@@ -155,7 +155,7 @@ uc_itab::
         .dd     inst_STX	; 8e STX abs
         .dd     inst_INV	; 8f
 ; 90-9f
-        .dd     inst_INV	; 90
+        .dd     inst_BCC	; 90 BCC rel
         .dd     inst_STA	; 91 STA (ind),y
         .dd     inst_INV	; 92
         .dd     inst_INV	; 93
@@ -189,7 +189,7 @@ uc_itab::
         .dd     inst_LDX	; ae LDX abs
         .dd     inst_INV 	; af
 ; b0-bf
-        .dd     inst_LDA	; b0
+        .dd     inst_BCS	; b0 BCS rel
         .dd     inst_LDA	; b1 LDA (ind),y
         .dd     inst_INV	; b2
         .dd     inst_INV	; b3

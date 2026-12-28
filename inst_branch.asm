@@ -18,3 +18,25 @@ inst_JMP:
 	mov	RPC,ADDR
 	pop	pc
 	
+
+	;; 90 rel
+inst_BCC:
+	clc
+	test	RF,FC
+	Z sec
+	jmp	inst_branch
+
+
+	;; b0 rel
+inst_BCS:
+	clc
+	test	RF,FC
+	NZ sec
+	jmp	inst_branch
+
+	
+inst_branch:
+	NC pop	pc
+	call	self_jump_check
+	mov	RPC,ADDR
+	pop	pc
