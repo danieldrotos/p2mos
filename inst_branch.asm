@@ -67,6 +67,22 @@ inst_BPL:
 	jmp	inst_branch
 
 
+	;; 50 rel
+inst_BVC:
+	clc
+	test	RF,FV
+	Z sec
+	jmp	inst_branch
+
+
+	;; 70 rel
+inst_BVS:
+	clc
+	test	RF,FV
+	NZ sec
+	jmp	inst_branch
+
+
 inst_branch:
 	NC pop	pc
 	call	self_jump_check

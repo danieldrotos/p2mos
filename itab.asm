@@ -87,7 +87,7 @@ uc_itab::
         .dd     inst_INV	; 4e
         .dd     inst_INV	; 4f
 ; 50-5f
-        .dd     inst_INV	; 50
+        .dd     inst_BVC	; 50 BVC rel
         .dd     inst_EOR	; 51 EOR (ind),y
         .dd     inst_INV	; 52
         .dd     inst_INV	; 53
@@ -121,7 +121,7 @@ uc_itab::
         .dd     inst_INV	; 6e
         .dd     inst_INV	; 6f
 ; 70-7f
-        .dd     inst_INV	; 70
+        .dd     inst_BVS	; 70 BVS rel
         .dd     inst_ADC	; 71 ADC (ind),y
         .dd     inst_INV	; 72
         .dd     inst_INV	; 73
