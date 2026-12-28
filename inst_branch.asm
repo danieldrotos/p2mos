@@ -88,3 +88,39 @@ inst_branch:
 	call	self_jump_check
 	mov	RPC,ADDR
 	pop	pc
+
+
+	;; 20 abs
+inst_JSR:
+	mov	r0,RPC		; push PC-1
+	dec	r0
+	zew	r0
+	getbz	r1,r0,1		; high byte first
+	st	r1,BASE,RSP
+	dec	RSP
+	zeb	RSP
+	getbz	r1,r0,0		; low byte next
+	st	r1,BASE,RSP
+	dec	RSP
+	zeb	RSP
+	mov	RPC,ADDR	; jump
+	pop	pc
+
+
+	;; 60
+inst_RTS:
+	inc	RSP
+	zeb	RSP
+	ld	r1,BASE,RSP	; low byte
+	putb	r0,r1,0
+	inc	RSP
+	zeb	RSP
+	ld	r0,BASE,RSP	; high byte
+	putb	r0,r0,1
+	putb	r0,r1,0
+	zew	r0
+	inc	r0		; jump to poped address +1
+	zew	r0
+	mov	RPC,r0
+	pop	pc
+	

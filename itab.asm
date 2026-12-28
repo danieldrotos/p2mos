@@ -36,7 +36,7 @@ uc_itab::
         .dd     inst_INV	; 1e
         .dd     inst_INV	; 1f
 ; 02-2f
-        .dd     inst_INV	; 20
+        .dd     inst_JSR	; 20 JSR abs
         .dd     inst_AND	; 21 AND (ind,x)
         .dd     inst_INV	; 22
         .dd     inst_INV	; 23
@@ -104,7 +104,7 @@ uc_itab::
         .dd     inst_INV	; 5e
         .dd     inst_INV	; 5f
 ; 60-6f
-        .dd     inst_INV	; 60
+        .dd     inst_RTS	; 60 RTS
         .dd     inst_ADC	; 61 ADC (ind,x)
         .dd     inst_INV	; 62
         .dd     inst_INV	; 63
