@@ -51,6 +51,22 @@ inst_BNE:
 	jmp	inst_branch
 
 
+	;; 30 rel
+inst_BMI:
+	clc
+	test	RF,FN
+	NZ sec
+	jmp	inst_branch
+
+
+	;; 10 rel
+inst_BPL:
+	clc
+	test	RF,FN
+	Z sec
+	jmp	inst_branch
+
+
 inst_branch:
 	NC pop	pc
 	call	self_jump_check

@@ -19,7 +19,7 @@ uc_itab::
         .dd     inst_INV	; 0e
         .dd     inst_INV	; 0f
 ; 01-1f
-        .dd     inst_INV	; 10
+        .dd     inst_BPL	; 10 BPL rel
         .dd     inst_ORA	; 11 ORA (ind),y
         .dd     inst_INV	; 12
         .dd     inst_INV	; 13
@@ -53,7 +53,7 @@ uc_itab::
         .dd     inst_INV	; 2e
         .dd     inst_INV	; 2f
 ; 03-3f
-        .dd     inst_INV	; 30
+        .dd     inst_BMI	; 30 BMI rel
         .dd     inst_AND	; 31 AND (ind),y
         .dd     inst_INV	; 32
         .dd     inst_INV	; 33
