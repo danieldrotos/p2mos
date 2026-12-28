@@ -10,7 +10,7 @@ uc_itab::
         .dd     inst_ORA	; 05 ORA zp
         .dd     inst_INV	; 06
         .dd     inst_INV	; 07
-        .dd     inst_INV	; 08
+        .dd     inst_PHP	; 08 PHP
         .dd     inst_ORA	; 09 ORA imm
         .dd     inst_INV	; 0a
         .dd     inst_INV	; 0b
@@ -44,7 +44,7 @@ uc_itab::
         .dd     inst_AND	; 25 AND zp
         .dd     inst_INV	; 26
         .dd     inst_INV	; 27
-        .dd     inst_INV	; 28
+        .dd     inst_PLP	; 28 PLP
         .dd     inst_AND	; 29 AND imm
         .dd     inst_INV	; 2a
         .dd     inst_INV	; 2b
@@ -78,7 +78,7 @@ uc_itab::
         .dd     inst_EOR	; 45 EOR zp
         .dd     inst_INV	; 46
         .dd     inst_INV	; 47
-        .dd     inst_INV	; 48
+        .dd     inst_PHA	; 48 PHA
         .dd     inst_EOR	; 49 EOR imm
         .dd     inst_INV	; 4a
         .dd     inst_INV	; 4b
@@ -112,7 +112,7 @@ uc_itab::
         .dd     inst_ADC	; 65 ADC zp
         .dd     inst_INV	; 66
         .dd     inst_INV	; 67
-        .dd     inst_INV	; 68
+        .dd     inst_PLA	; 68 PLA
         .dd     inst_ADC	; 69 ADC imm
         .dd     inst_INV	; 6a
         .dd     inst_INV	; 6b

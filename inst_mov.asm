@@ -107,3 +107,52 @@ inst_TXA::
 inst_TXS::
 	mov	RS,RX
 	pop	pc
+
+
+	;; 48
+	
+inst_PHA:
+	mov	r2,BASE
+	or	r2,0x0100
+	st	RA,r2,RSP
+	dec	RSP
+	zeb	RSP
+	pop	pc
+
+
+	;; 08
+	
+inst_PHP:
+	mov	r2,BASE
+	or	r2,0x0100
+	st	RF,r2,RSP
+	dec	RSP
+	zeb	RSP
+	pop	pc
+	
+
+	;; 68
+
+inst_PLA:
+	mov	r2,BASE
+	or	r2,0x0100
+	inc	RSP
+	zeb	RSP
+	ld	RA,r2,RSP
+	zeb	RA
+	call	uc_A_nz
+	pop	pc
+
+
+	;; 28
+
+inst_PLP:
+	mov	r2,BASE
+	or	r2,0x0100
+	inc	RSP
+	zeb	RSP
+	ld	RF,r2,RSP
+	zeb	RF
+	and	RF,0xffdf
+	pop	pc
+	
