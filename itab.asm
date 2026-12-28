@@ -223,7 +223,7 @@ uc_itab::
         .dd     inst_DEC	; ce DEC abs
         .dd     inst_INV	; cf
 ; d0-df
-        .dd     inst_INV	; d0
+        .dd     inst_BNE	; d0 BNE rel
         .dd     inst_INV	; d1
         .dd     inst_INV	; d2
         .dd     inst_INV	; d3
@@ -257,7 +257,7 @@ uc_itab::
         .dd     inst_INC	; ee INC abs
         .dd     inst_INV	; ef
 ; f0-ff
-        .dd     inst_INV	; f0
+        .dd     inst_BEQ	; f0 BEQ rel
         .dd     inst_INV	; f1
         .dd     inst_INV	; f2
         .dd     inst_INV	; f3

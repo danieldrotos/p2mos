@@ -34,7 +34,23 @@ inst_BCS:
 	NZ sec
 	jmp	inst_branch
 
-	
+
+	;; f0 rel
+inst_BEQ:
+	clc
+	test	RF,FZ
+	NZ sec
+	jmp	inst_branch
+
+
+	;; d0 rel
+inst_BNE:
+	clc
+	test	RF,FZ
+	Z sec
+	jmp	inst_branch
+
+
 inst_branch:
 	NC pop	pc
 	call	self_jump_check
