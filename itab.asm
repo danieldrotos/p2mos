@@ -82,7 +82,7 @@ uc_itab::
         .dd     inst_EOR	; 49 EOR imm
         .dd     inst_INV	; 4a
         .dd     inst_INV	; 4b
-        .dd     inst_INV	; 4c
+        .dd     inst_JMP	; 4c JMP abs
         .dd     inst_EOR	; 4d EOR abs
         .dd     inst_INV	; 4e
         .dd     inst_INV	; 4f
@@ -116,7 +116,7 @@ uc_itab::
         .dd     inst_ADC	; 69 ADC imm
         .dd     inst_INV	; 6a
         .dd     inst_INV	; 6b
-        .dd     inst_INV	; 6c
+        .dd     inst_JMP	; 6c JMP (ind)
         .dd     inst_ADC	; 6d ADC abs
         .dd     inst_INV	; 6e
         .dd     inst_INV	; 6f
