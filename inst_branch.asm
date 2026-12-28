@@ -13,6 +13,7 @@ self_jump_check:
 	
 	;; 4c abs
 	;; 6c (ind)
+	
 inst_JMP:
 	call	self_jump_check
 	mov	RPC,ADDR
@@ -20,6 +21,7 @@ inst_JMP:
 	
 
 	;; 90 rel
+	
 inst_BCC:
 	clc
 	test	RF,FC
@@ -28,6 +30,7 @@ inst_BCC:
 
 
 	;; b0 rel
+	
 inst_BCS:
 	clc
 	test	RF,FC
@@ -36,6 +39,7 @@ inst_BCS:
 
 
 	;; f0 rel
+	
 inst_BEQ:
 	clc
 	test	RF,FZ
@@ -44,6 +48,7 @@ inst_BEQ:
 
 
 	;; d0 rel
+	
 inst_BNE:
 	clc
 	test	RF,FZ
@@ -52,6 +57,7 @@ inst_BNE:
 
 
 	;; 30 rel
+	
 inst_BMI:
 	clc
 	test	RF,FN
@@ -60,6 +66,7 @@ inst_BMI:
 
 
 	;; 10 rel
+	
 inst_BPL:
 	clc
 	test	RF,FN
@@ -68,6 +75,7 @@ inst_BPL:
 
 
 	;; 50 rel
+	
 inst_BVC:
 	clc
 	test	RF,FV
@@ -76,6 +84,7 @@ inst_BVC:
 
 
 	;; 70 rel
+	
 inst_BVS:
 	clc
 	test	RF,FV
@@ -83,6 +92,7 @@ inst_BVS:
 	jmp	inst_branch
 
 
+	;; Common part of conditional branches
 inst_branch:
 	NC pop	pc
 	call	self_jump_check
@@ -91,6 +101,7 @@ inst_branch:
 
 
 	;; 20 abs
+	
 inst_JSR:
 	mov	r2,BASE
 	or	r2,0x0100
@@ -110,6 +121,7 @@ inst_JSR:
 
 
 	;; 60
+	
 inst_RTS:
 	mov	r2,BASE
 	or	r2,0x0100
