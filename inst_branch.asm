@@ -92,15 +92,17 @@ inst_branch:
 
 	;; 20 abs
 inst_JSR:
+	mov	r2,BASE
+	or	r2,0x0100
 	mov	r0,RPC		; push PC-1
 	dec	r0
 	zew	r0
 	getbz	r1,r0,1		; high byte first
-	st	r1,BASE,RSP
+	st	r1,r2,RSP
 	dec	RSP
 	zeb	RSP
 	getbz	r1,r0,0		; low byte next
-	st	r1,BASE,RSP
+	st	r1,r2,RSP
 	dec	RSP
 	zeb	RSP
 	mov	RPC,ADDR	; jump
@@ -109,13 +111,15 @@ inst_JSR:
 
 	;; 60
 inst_RTS:
+	mov	r2,BASE
+	or	r2,0x0100
 	inc	RSP
 	zeb	RSP
-	ld	r1,BASE,RSP	; low byte
+	ld	r1,r2,RSP	; low byte
 	putb	r0,r1,0
 	inc	RSP
 	zeb	RSP
-	ld	r0,BASE,RSP	; high byte
+	ld	r0,r2,RSP	; high byte
 	putb	r0,r0,1
 	putb	r0,r1,0
 	zew	r0
