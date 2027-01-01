@@ -188,3 +188,48 @@ adc_ret:
 	call	uc_A_nz
 	pop	pc
 	
+
+	;; e1 (ind,x)
+	;; e5 zp
+	;; e9 imm
+	;; ed abs
+	;; f1 (ind),y
+	;; f5 zp,x
+	;; f9 abs,y
+	;; fd abs,x
+	
+inst_SBC:
+	ld	r0,BASE,ADDR
+	test	RF,FD
+	NZ jmp	sbc_bcd
+sbc_bin:
+	mov	r1,RA		; res (R1)= RA-Op
+	sub	r1,r0
+	test	RF,FC		; res= RA-Op-1+C
+	Z sub	r1,1
+	mov	r2,RA		; R2= ~RA
+	not	r2
+	and	r2,r0		; ~RA & Op
+	and	r2,r1		; ~RA & Op & Res --> R2
+	mov	r3,r1		; R3= ~res
+	not	r3
+	mov	r4,r0		; R4= ~Op
+	not	r4
+	and	r3,r4		; R3= ~res & ~Op
+	and	r3,RA		; R3= ~res & ~Op & RA
+	or	r2,r3		; R2= (~RA & Op & Res) | (~res & ~Op & RA)
+	and	RF,NFSOZC	; Clear all alu flags
+	test	r2,0x80		; Set V according to R2
+	NZ or	RF,FV
+	cmp	r1,0x100	; C= res<0x100
+	ULT or	RF,FC
+	zeb	r1		; truncate result to 8 bits
+	sz	r1		; Z= res==0
+	Z or	RF,FZ
+	test	r1,0x80		; S= res&0x80
+	NZ or	RF,FS
+	mov	RA,r1		; store res to ACC
+	pop	pc
+sbc_bcd:
+	pop	pc
+	
