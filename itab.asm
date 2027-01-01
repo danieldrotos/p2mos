@@ -206,44 +206,44 @@ uc_itab::
         .dd     inst_LDX	; be LDX abs,y
         .dd     inst_INV	; bf
 ; c0-cf
-        .dd     inst_INV	; c0
-        .dd     inst_INV	; c1
+        .dd     inst_CPY	; c0 CPY imm
+        .dd     inst_CMP	; c1 CMP (ind,x)
         .dd     inst_INV	; c2
         .dd     inst_INV	; c3
-        .dd     inst_INV	; c4
-        .dd     inst_INV	; c5
+        .dd     inst_CMP	; c4 CMP zp
+        .dd     inst_CMP	; c5 CMP zp
         .dd     inst_DEC	; c6 DEC zp
         .dd     inst_INV	; c7
         .dd     inst_INY	; c8 INY
-        .dd     inst_INV	; c9
+        .dd     inst_CMP	; c9 CMP imm
         .dd     inst_DEX	; ca DEX
         .dd     inst_INV	; cb
-        .dd     inst_INV	; cc
-        .dd     inst_INV	; cd
+        .dd     inst_CPY	; cc CPY abs
+        .dd     inst_CMP	; cd CMP abs
         .dd     inst_DEC	; ce DEC abs
         .dd     inst_INV	; cf
 ; d0-df
         .dd     inst_BNE	; d0 BNE rel
-        .dd     inst_INV	; d1
+        .dd     inst_CMP	; d1 CMP (ind),y
         .dd     inst_INV	; d2
         .dd     inst_INV	; d3
         .dd     inst_INV	; d4
-        .dd     inst_INV	; d5
+        .dd     inst_CMP	; d5 CMP zp,x
         .dd     inst_DEC	; d6 DEC zp
         .dd     inst_INV	; d7
         .dd     inst_CLD	; d8 CLD
-        .dd     inst_INV	; d9
+        .dd     inst_CMP	; d9 CMP abs,y
         .dd     inst_INV	; da
         .dd     inst_INV	; db
         .dd     inst_INV	; dc
-        .dd     inst_INV	; dd
+        .dd     inst_CMP	; dd CMP abs,x
         .dd     inst_DEC	; de DEC abs,x
         .dd     inst_INV	; df
 ; e0-ef
-        .dd     inst_INV	; e0
+        .dd     inst_CPX	; e0 CPX imm
         .dd     inst_SBC	; e1 SBC (ind,x)
         .dd     inst_INV	; e2
-        .dd     inst_INV	; e3
+        .dd     inst_CPX	; e3 CPX zp
         .dd     inst_INV	; e4
         .dd     inst_SBC	; e5 SBC zp
         .dd     inst_INC	; e6 INC zp
@@ -252,7 +252,7 @@ uc_itab::
         .dd     inst_SBC	; e9 SBC imm
         .dd     inst_NOP	; ea
         .dd     inst_INV	; eb
-        .dd     inst_INV	; ec
+        .dd     inst_CPX	; ec CPX abs
         .dd     inst_SBC	; ed SBC abs
         .dd     inst_INC	; ee INC abs
         .dd     inst_INV	; ef

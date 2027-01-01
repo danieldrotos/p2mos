@@ -233,3 +233,52 @@ sbc_bin:
 sbc_bcd:
 	pop	pc
 	
+
+	;; r0: op1
+	;; r0: res
+	
+inst_cmp:
+	ld	r1,BASE,ADDR
+	and	RF,NFSZC	; V flag is not changed
+	sub	r0,r1
+	cmp	r0,0x100
+	ULT or	RF,FC
+	zeb	r0
+	sz	r0
+	Z or	RF,FZ
+	test	r0,0x80
+	NZ or	RF,FS
+	pop	pc
+
+
+	;; c1 (ind,x)
+	;; c5 zp
+	;; c9 imm
+	;; cd abs
+	;; d1 (ind),y
+	;; d5 zp,x
+	;; d9 abs,y
+	;; dd abs,x
+	
+inst_CMP:
+	mov	r0,RA
+	jmp	inst_cmp
+
+	;; e0 imm
+	;; e3 zp
+	;; ec abs
+
+inst_CPX:
+	mov	r0,RX
+	jmp	inst_cmp
+
+
+	;; c0 imm
+	;; c4 zp
+	;; cc abs
+
+inst_CPY:
+	mov	r0,RY
+	jmp	inst_cmp
+	
+	
